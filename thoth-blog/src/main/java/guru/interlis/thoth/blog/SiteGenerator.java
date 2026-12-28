@@ -64,9 +64,6 @@ public final class SiteGenerator implements AutoCloseable {
 
     private static List<String> bundledAssets() {
         List<String> result = new java.util.ArrayList<>();
-        for (String file : guru.interlis.thoth.core.InterlisLabHtmlSupport.ASSETS) {
-            result.add("site-assets/interlis-lab/" + file + "::assets/interlis-lab/" + file);
-        }
         result.addAll(List.of(
         "site-assets/zurich.css::assets/zurich.css",
         "site-assets/styles-light.css::assets/styles-light.css",
@@ -113,6 +110,7 @@ public final class SiteGenerator implements AutoCloseable {
         .map(descriptor -> descriptor.split("::", 2))
         .collect(Collectors.toUnmodifiableMap(parts -> parts[1], parts -> parts[0]));
 
+    private guru.interlis.thoth.core.WebComponents components;
     private final Path inputRoot;
     private final Path contentRoot;
     private final Path templateOverrideRoot;
@@ -153,6 +151,7 @@ public final class SiteGenerator implements AutoCloseable {
         }
 
         Files.createDirectories(outputRoot);
+        components = new guru.interlis.thoth.core.WebComponents(inputRoot, outputRoot.resolve("assets/components"));
         reloadConfig();
         reloadTemplateService();
         loadAllPosts();
@@ -175,6 +174,10 @@ public final class SiteGenerator implements AutoCloseable {
                 return;
             }
 
+            if (guru.interlis.thoth.core.WebComponents.isDistribution(inputRoot, absolutePath)) {
+                buildAll(false);
+                return;
+            }
             if (SiteConfig.FILE_NAME.equals(relativePath.toString())) {
                 if (!"DELETE".equals(eventType)) {
                     buildAll(false);
@@ -557,10 +560,12 @@ public final class SiteGenerator implements AutoCloseable {
         postModel.put("author", post.author());
         postModel.put("date", formatDate(post.date(), post.language()));
         postModel.put("status", post.status());
-        postModel.put("html", post.htmlContent());
+        String prefix = "../".repeat(post.outputRelativePath().getNameCount() - 1);
+        postModel.put("html", components.relativeBlogSources(post.htmlContent(), prefix));
         postModel.put("tags", tagsForTemplate(post.tags(), post.language()));
         postModel.put("url", post.url());
-        postModel.put("usesInterlisLab", post.usesInterlisLab());
+        postModel.put("componentModules", components.publish(post.htmlContent(), null, outputRoot).stream()
+            .map(m -> prefix + "assets/components/" + m).toList());
         model.put("post", postModel);
         renderPage("post.ftl", model, post.outputRelativePath());
         System.out.println("[render] " + toUnixPath(post.sourceRelativePath()) + " -> " + toUnixPath(post.outputRelativePath()));

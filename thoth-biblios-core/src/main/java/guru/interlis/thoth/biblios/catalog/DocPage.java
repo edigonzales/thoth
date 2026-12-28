@@ -23,13 +23,13 @@ public final class DocPage {
     private final String sourceUrl;
     private final String imagesDir;
     private final String sourceBaseDir;
-    private final boolean usesInterlisLab;
+
 
     public DocPage(String componentId, String version, String sourcePath, String sourceUri,
                    String pageId, String title, String navTitle, String route, String html,
                    List<Breadcrumb> breadcrumbs, DocPage prev, DocPage next) {
         this(componentId, version, sourcePath, sourceUri, pageId, title, navTitle, route, html,
-             breadcrumbs, prev, next, null, null, "", "", false);
+             breadcrumbs, prev, next, null, null, "", "");
     }
 
     public DocPage(String componentId, String version, String sourcePath, String sourceUri,
@@ -37,22 +37,13 @@ public final class DocPage {
                    List<Breadcrumb> breadcrumbs, DocPage prev, DocPage next,
                    String editUrl, String sourceUrl) {
         this(componentId, version, sourcePath, sourceUri, pageId, title, navTitle, route, html,
-            breadcrumbs, prev, next, editUrl, sourceUrl, "", "", false);
+            breadcrumbs, prev, next, editUrl, sourceUrl, "", "");
     }
 
     public DocPage(String componentId, String version, String sourcePath, String sourceUri,
                    String pageId, String title, String navTitle, String route, String html,
                    List<Breadcrumb> breadcrumbs, DocPage prev, DocPage next,
                    String editUrl, String sourceUrl, String imagesDir, String sourceBaseDir) {
-        this(componentId, version, sourcePath, sourceUri, pageId, title, navTitle, route, html,
-            breadcrumbs, prev, next, editUrl, sourceUrl, imagesDir, sourceBaseDir, false);
-    }
-
-    public DocPage(String componentId, String version, String sourcePath, String sourceUri,
-                   String pageId, String title, String navTitle, String route, String html,
-                   List<Breadcrumb> breadcrumbs, DocPage prev, DocPage next,
-                   String editUrl, String sourceUrl, String imagesDir, String sourceBaseDir,
-                   boolean usesInterlisLab) {
         this.componentId = Objects.requireNonNull(componentId, "componentId is required");
         this.version = Objects.requireNonNull(version, "version is required");
         this.sourcePath = Objects.requireNonNull(sourcePath, "sourcePath is required");
@@ -69,7 +60,6 @@ public final class DocPage {
         this.sourceUrl = sourceUrl;
         this.imagesDir = imagesDir != null ? imagesDir.trim() : "";
         this.sourceBaseDir = sourceBaseDir != null ? sourceBaseDir.trim() : "";
-        this.usesInterlisLab = usesInterlisLab;
     }
 
     public String componentId() {
@@ -152,9 +142,6 @@ public final class DocPage {
         return sourceBaseDir;
     }
 
-    public boolean usesInterlisLab() {
-        return usesInterlisLab;
-    }
 
     @Override
     public String toString() {

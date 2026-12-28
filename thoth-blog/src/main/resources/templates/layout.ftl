@@ -34,7 +34,7 @@
   </nav>
 </#macro>
 
-<#macro page pageTitle pageClass="" homeHero=false heroTitle="" interlisLabEnabled=false>
+<#macro page pageTitle pageClass="" homeHero=false heroTitle="" componentModules=[]>
 <!DOCTYPE html>
 <html lang="${locale?html}">
 <head>
@@ -81,9 +81,9 @@
   <script src="/assets/image-lightbox.js" defer></script>
   <script src="/assets/lunr.min.js" defer></script>
   <script src="/assets/search.js" defer></script>
-  <#if interlisLabEnabled>
-  <script type="module" src="/assets/interlis-lab/interlis-lab.js"></script>
-  </#if>
+  <#list componentModules as module>
+    <script type="module" src="${module}"></script>
+    </#list>
 </head>
 <body data-copy-code="${messages.copyCode?html}"
       data-copied-code="${messages.copiedCode?html}"

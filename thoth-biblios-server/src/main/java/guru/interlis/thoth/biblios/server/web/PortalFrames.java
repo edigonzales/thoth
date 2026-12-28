@@ -88,7 +88,7 @@ public class PortalFrames {
         model.put("sourceUrl", page.sourceUrl());
         model.put("showEditLink", publicationPackage.catalog().ui().showEditLink());
         model.put("showSourceLink", publicationPackage.catalog().ui().showSourceLink());
-        model.put("interlisLabEnabled", page.usesInterlisLab());
+        model.put("componentModules", page.componentModules());
         if (page.prevRoute() != null) {
             model.put("prevPage", Map.of("route", page.prevRoute(),
                 "title", page.prevTitle() != null ? page.prevTitle() : ""));
@@ -148,8 +148,6 @@ public class PortalFrames {
         model.put("syntaxHighlightingEnabled", ui.syntaxHighlightingEnabled());
         model.put("prismCustomComponentUrls",
             ui.prismCustomComponentHrefs() != null ? ui.prismCustomComponentHrefs() : List.of());
-        model.put("interlisLabEnabled", false);
-        model.put("interlisLabScriptHref", ui.interlisLabScriptHref());
         boolean authenticated = session != null && session.principal() != null;
         boolean csrfAvailable = session != null
             && session.csrfParameterName() != null

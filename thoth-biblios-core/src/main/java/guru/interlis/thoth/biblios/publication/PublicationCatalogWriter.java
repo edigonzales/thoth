@@ -23,7 +23,7 @@ import java.util.Map;
  * against the access rules of the current user and renders the FreeMarker frames.</p>
  */
 public final class PublicationCatalogWriter {
-    public static final int FORMAT_VERSION = 1;
+    public static final int FORMAT_VERSION = 2;
 
     private PublicationCatalogWriter() {
     }
@@ -34,13 +34,18 @@ public final class PublicationCatalogWriter {
 
     public static String write(BibliosConfig config, SiteCatalog catalog, String siteLogoReference,
                                SiteViewModelFactory view) {
+        return write(config, catalog, siteLogoReference, view, Map.of());
+    }
+
+    public static String write(BibliosConfig config, SiteCatalog catalog, String siteLogoReference,
+                               SiteViewModelFactory view, Map<String,List<String>> modules) {
         Map<String, Object> root = new LinkedHashMap<>();
         root.put("version", FORMAT_VERSION);
         root.put("site", siteModel(config, siteLogoReference));
         root.put("ui", uiModel(config, view));
         root.put("sources", sourcesModel(config));
         root.put("home", homeModel(view));
-        root.put("components", componentModels(catalog, view));
+        root.put("components", componentModels(catalog, view, modules));
         return JsonSupport.write(root);
     }
 
@@ -60,7 +65,6 @@ public final class PublicationCatalogWriter {
         ui.put("searchLanguageMode", view.searchLanguageMode());
         ui.put("syntaxHighlightingEnabled", view.syntaxHighlightingEnabled());
         ui.put("prismCustomComponentHrefs", view.prismCustomComponentHrefs(""));
-        ui.put("interlisLabScriptHref", "/site-assets/interlis-lab/interlis-lab.js");
         return ui;
     }
 
@@ -82,7 +86,7 @@ public final class PublicationCatalogWriter {
         return home;
     }
 
-    private static List<Map<String, Object>> componentModels(SiteCatalog catalog, SiteViewModelFactory view) {
+    private static List<Map<String, Object>> componentModels(SiteCatalog catalog, SiteViewModelFactory view, Map<String,List<String>> modules) {
         List<Map<String, Object>> components = new ArrayList<>();
         for (DocComponent component : catalog.components()) {
             Map<String, Object> entry = new LinkedHashMap<>();
@@ -91,7 +95,7 @@ public final class PublicationCatalogWriter {
             entry.put("versionSwitcher", view.versionSwitcher(component));
             List<Map<String, Object>> versions = new ArrayList<>();
             for (ComponentVersion version : component.versions()) {
-                versions.add(versionModel(component, version, view));
+                versions.add(versionModel(component, version, view, modules));
             }
             entry.put("versions", versions);
             components.add(entry);
@@ -100,7 +104,7 @@ public final class PublicationCatalogWriter {
     }
 
     private static Map<String, Object> versionModel(DocComponent component, ComponentVersion version,
-                                                    SiteViewModelFactory view) {
+                                                    SiteViewModelFactory view, Map<String,List<String>> modules) {
         Map<String, Object> entry = new LinkedHashMap<>();
         entry.put("version", version.version());
         entry.put("displayVersion", version.displayVersion());
@@ -117,7 +121,9 @@ public final class PublicationCatalogWriter {
 
         List<Map<String, Object>> pages = new ArrayList<>();
         for (DocPage page : version.pages()) {
-            pages.add(pageEntry(page, version));
+            var entryForPage = pageEntry(page, version);
+            entryForPage.put("componentModules", modules.getOrDefault(page.route(), List.of()));
+            pages.add(entryForPage);
         }
         entry.put("pages", pages);
         return entry;
@@ -127,7 +133,6 @@ public final class PublicationCatalogWriter {
         Map<String, Object> entry = new LinkedHashMap<>();
         entry.put("route", page.route());
         entry.put("fragment", fragmentPath(page.route()));
-        entry.put("usesInterlisLab", page.usesInterlisLab());
         entry.put("editUrl", page.editUrl());
         entry.put("sourceUrl", page.sourceUrl());
         Map<String, Object> model = new LinkedHashMap<>();

@@ -5,6 +5,7 @@ plugins {
 description = 'Common technical infrastructure for Thoth products'
 
 dependencies {
+    implementation 'org.snakeyaml:snakeyaml-engine:2.9'
     // Shared dependencies - technical infrastructure only.
     // Intentionally not exposed as 'api' so that product modules declare the
     // libraries they use directly. This keeps the dependency surface small for

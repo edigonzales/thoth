@@ -152,7 +152,7 @@ public final class TestRepoBuilder {
         return this;
     }
 
-    public TestRepoBuilder withInterlisLabInGuide() throws Exception {
+    public TestRepoBuilder withBookToggleInGuide() throws Exception {
         withBasicDocs();
 
         try (Git git = Git.open(repoDir.toFile())) {
@@ -165,19 +165,24 @@ public final class TestRepoBuilder {
 
                 == Installation
 
-                interlis-lab::labs/simple.json[storage-key=biblios-simple,title="Simple Lab"]
+                include::partials/toggle.adoc[]
                 """);
+            Files.createDirectories(docsDir.resolve("partials/nested"));
+            Files.writeString(docsDir.resolve("partials/toggle.adoc"), "include::nested/component.adoc[]");
+            Files.writeString(docsDir.resolve("partials/nested/component.adoc"),
+                "web-component::book-toggle[src=\"simple.json\",label=\"Simple Lab\"]");
+            Files.writeString(docsDir.resolve("partials/nested/simple.json"), "opaque resource");
             Files.createDirectories(docsDir.resolve("labs"));
-            Files.writeString(docsDir.resolve("labs/simple.json"), "{\"id\": \"simple\", \"entry\": \"Test.ili\", \"question\": \"Was?\", \"mode\": \"exercise\", \"initialCode\": \"Test\", \"solution\": \"Test\", \"goals\": [{\"name\": \"Name\"}], \"hints\": [\"Tipp\"], \"explanation\": \"OK\"}");
+            Files.writeString(docsDir.resolve("labs/simple.json"), "opaque resource");
 
             git.add().addFilepattern("docs/").call();
-            git.commit().setMessage("Add INTERLIS lab fixture").call();
+            git.commit().setMessage("Add web component fixture").call();
         }
 
         return this;
     }
 
-    public TestRepoBuilder withGermanInterlisLabInGuide() throws Exception {
+    public TestRepoBuilder withGermanBookToggleInGuide() throws Exception {
         withBasicDocs();
 
         try (Git git = Git.open(repoDir.toFile())) {
@@ -188,13 +193,13 @@ public final class TestRepoBuilder {
 
                 Ziel: eine einfache Klasse mit Attribut ergänzen.
 
-                interlis-lab::labs/erste-klasse.json[storage-key=demo-ili-lab-01-erste-klasse,title="Übung 1: Deine erste Klasse"]
+                web-component::book-toggle[src="labs/erste-klasse.json",label="Übung 1: Deine erste Klasse"]
                 """);
             Files.createDirectories(docsDir.resolve("labs"));
-            Files.writeString(docsDir.resolve("labs/erste-klasse.json"), "{\"id\": \"erste-klasse\", \"entry\": \"Test.ili\", \"question\": \"Was?\", \"mode\": \"exercise\", \"initialCode\": \"Test\", \"solution\": \"Test\", \"goals\": [{\"name\": \"Name\"}], \"hints\": [\"Tipp\"], \"explanation\": \"OK\"}");
+            Files.writeString(docsDir.resolve("labs/erste-klasse.json"), "opaque resource");
 
             git.add().addFilepattern("docs/").call();
-            git.commit().setMessage("Add German INTERLIS lab fixture").call();
+            git.commit().setMessage("Add German web component fixture").call();
         }
 
         return this;

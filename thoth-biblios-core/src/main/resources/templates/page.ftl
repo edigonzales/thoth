@@ -8,8 +8,7 @@
     searchLanguageMode=(searchLanguageMode)!"multilingual_safe"
     syntaxHighlightingEnabled=(syntaxHighlightingEnabled)!true
     prismCustomComponentUrls=(prismCustomComponentUrls)![]
-    interlisLabEnabled=(interlisLabEnabled)!false
-    interlisLabScriptHref=(interlisLabScriptHref)!""
+    componentModules=(componentModules)![]
     singlePageMode=(singlePageMode)!false
     chapterBreadcrumbEnabled=(chapterBreadcrumbEnabled)!false
     initialChapterId=(initialChapterId)!"">

@@ -66,8 +66,6 @@ public final class SiteViewModelFactory {
         model.put("searchLanguageMode", searchLanguageMode());
         model.put("syntaxHighlightingEnabled", syntaxHighlightingEnabled());
         model.put("prismCustomComponentUrls", prismCustomComponentHrefs(basePath));
-        model.put("interlisLabEnabled", false);
-        model.put("interlisLabScriptHref", assetHref(basePath, "site-assets/interlis-lab/interlis-lab.js"));
         return model;
     }
 

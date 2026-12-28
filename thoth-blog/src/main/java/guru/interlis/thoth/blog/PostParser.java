@@ -1,7 +1,6 @@
 package guru.interlis.thoth.blog;
 
-import guru.interlis.thoth.core.InterlisLabHtmlSupport;
-import guru.interlis.thoth.core.InterlisLabMacroProcessor;
+import guru.interlis.thoth.core.WebComponents;
 import guru.interlis.thoth.core.LanguageSupport;
 import org.asciidoctor.Asciidoctor;
 import org.asciidoctor.AttributesBuilder;
@@ -34,6 +33,7 @@ public final class PostParser {
 
     public PostParser(Asciidoctor asciidoctor) {
         this.asciidoctor = asciidoctor;
+        WebComponents.install(asciidoctor);
     }
 
     public Post parse(Path sourceFile, Path inputRoot) throws IOException {
@@ -69,17 +69,12 @@ public final class PostParser {
         Map<String, String> attributes = parseAttributes(headerLines.subList(3, headerLines.size()));
 
         String body = String.join("\n", lines.subList(secondDelimiter + 1, lines.size()));
-        InterlisLabMacroProcessor.Result interlisLabMacros = InterlisLabMacroProcessor.processHtml(
-            body,
-            InterlisLabMacroProcessor.HtmlOptions.defaults()
-        );
         List<Boolean> sourceBlockLineNumbers = detectSourceBlockLineNumbers(body);
-        String renderedHtml = renderAsciiDoc(interlisLabMacros.content(), sourceFile);
+        String renderedHtml = renderAsciiDoc(body, sourceFile);
         String normalizedHtml = rewriteRelativeLinks(renderedHtml, sourceRelativePath.getParent(), sourceBlockLineNumbers, languages);
 
         Document document = Jsoup.parseBodyFragment(normalizedHtml);
         String plainText = collapseWhitespace(document.text());
-        boolean usesInterlisLab = interlisLabMacros.usesInterlisLab() || InterlisLabHtmlSupport.hasInterlisLab(normalizedHtml);
 
         String teaser = resolveTeaser(attributes.get("thoth-teaser"), plainText);
         String coverImage = resolveCover(attributes.get("thoth-cover-image"), document, sourceRelativePath.getParent(), languages);
@@ -108,7 +103,6 @@ public final class PostParser {
             coverImage,
             normalizedHtml,
             plainText,
-            usesInterlisLab,
             url,
             guid,
             outputRelativePath,
@@ -140,6 +134,7 @@ public final class PostParser {
 
     private String renderAsciiDoc(String body, Path sourceFile) {
         AttributesBuilder attributes = org.asciidoctor.Attributes.builder();
+        attributes.attribute("thoth-components", "");
         attributes.attribute("source-highlighter", "null");
 
         OptionsBuilder options = org.asciidoctor.Options.builder()

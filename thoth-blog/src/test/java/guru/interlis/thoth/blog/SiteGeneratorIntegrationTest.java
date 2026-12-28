@@ -241,7 +241,7 @@ public class SiteGeneratorIntegrationTest {
     }
 
     @Test
-    public void rendersInterlisLabMacroAndLoadsScriptOnlyForLabPosts() throws Exception {
+    public void rendersBookToggleMacroAndLoadsScriptOnlyForLabPosts() throws Exception {
         Path input = Files.createTempDirectory("thoth-input");
         Path output = Files.createTempDirectory("thoth-output");
 
@@ -252,13 +252,16 @@ public class SiteGeneratorIntegrationTest {
             site.language=en-gb
             site.dateFormat=yyyy-MM-dd
             """);
+        write(input.resolve("web-components.yml"), "root: components\nelements:\n  book-toggle: {module: toggle/register.js, assets: [toggle], files: [src]}\n");
+        write(input.resolve("components/toggle/register.js"), "// test");
+        write(input.resolve("components/toggle/example.txt"), "test");
         write(input.resolve("blog/2026/lab-post.adoc"), """
             ---
             = Lab Post
             Alice Author
             2026-05-12
             ---
-            interlis-lab::labs/simple.json[storage-key=blog-simple,title="Simple Lab"]
+            web-component::book-toggle[src="labs/simple.json",label="Simple Lab"]
             """);
         write(input.resolve("blog/2026/plain-post.adoc"), """
             ---
@@ -274,20 +277,20 @@ public class SiteGeneratorIntegrationTest {
             generator.buildAll(true);
         }
 
-        assertTrue(Files.exists(output.resolve("assets/interlis-lab/interlis-lab.js")));
-        assertTrue(Files.exists(output.resolve("assets/interlis-lab/interlis-compiler.wasm")));
+        assertTrue(Files.exists(output.resolve("assets/components/toggle/register.js")));
+        assertTrue(Files.exists(output.resolve("assets/components/toggle/example.txt")));
         assertTrue(Files.exists(output.resolve("2026/labs/simple.json")));
 
         String labHtml = Files.readString(output.resolve("2026/lab-post/index.html"), StandardCharsets.UTF_8);
         Document labDoc = Jsoup.parse(labHtml);
-        Element lab = labDoc.selectFirst("interlis-lab");
+        Element lab = labDoc.selectFirst("book-toggle");
         assertNotNull(lab);
-        assertEquals("/2026/labs/simple.json", lab.attr("src"));
+        assertEquals("../../2026/labs/simple.json", lab.attr("src"));
         assertFalse(lab.hasAttr("runner"));
-        assertEquals("/assets/interlis-lab/interlis-lab.js", labDoc.selectFirst("script[type=module]").attr("src"));
+        assertEquals("../../assets/components/toggle/register.js", labDoc.selectFirst("script[type=module]").attr("src"));
 
         String plainHtml = Files.readString(output.resolve("2026/plain-post/index.html"), StandardCharsets.UTF_8);
-        assertFalse(plainHtml.contains("assets/interlis-lab/interlis-lab.js"));
+        assertFalse(plainHtml.contains("assets/components/toggle/register.js"));
     }
 
     private void assertCommonSiteArtifacts(Path output) throws Exception {
@@ -310,8 +313,8 @@ public class SiteGeneratorIntegrationTest {
         assertTrue(Files.exists(output.resolve("assets/theme.js")));
         assertTrue(Files.exists(output.resolve("assets/code-copy.js")));
         assertTrue(Files.exists(output.resolve("assets/image-lightbox.js")));
-        assertTrue(Files.exists(output.resolve("assets/interlis-lab/interlis-lab.js")));
-        assertTrue(Files.exists(output.resolve("assets/interlis-lab/interlis-compiler.wasm")));
+        assertFalse(Files.exists(output.resolve("assets/components/toggle/register.js")));
+        assertFalse(Files.exists(output.resolve("assets/components/toggle/example.txt")));
         assertTrue(Files.exists(output.resolve("assets/home-hero.jpg")));
         assertFalse(Files.exists(output.resolve("assets/home-hero.png")));
         assertTrue(Files.exists(output.resolve("assets/search.js")));

@@ -670,7 +670,7 @@ When a document already defines `:revnumber:`, the Biblios config value wins (co
 ## Content Assets
 
 The HTML generator copies local relative images referenced by rendered pages and
-lesson JSON files referenced by INTERLIS Lab components. Generated PDF/DOCX files
+content files referenced by registered web components. Generated PDF/DOCX files
 are placed under their component/version. Merely putting an arbitrary attachment
 in a source repository, or linking to it with `link:`, does not copy that file.
 Publication packages contain the files produced by these generation steps, with
@@ -703,16 +703,10 @@ Common build and editor directories inside `assets/` are skipped (`.git`, `.hg`,
 
 If `site.logo` is configured, that explicit logo is copied after asset overrides and wins over any `assets/site-logo.*` file.
 
-### Bundled Interlis Lab Assets
+### Web components
 
-Build the Web Component with its pinned INTERLIS Web runtime first.
-Use `./gradlew :thoth-biblios:fatJar -PinterlisLabDist=../interlis-lab-web-component/dist`
-for a local build. The packaged version is selected via `interlisLabVersion`.
-Pages with `interlis-lab::labs/simple.json[title="Ausprobieren"]` load the small
-entry module. The compiler runs on demand in a worker. Serve the entire
-`site-assets/interlis-lab/` directory with `application/wasm` for WASM.
-Keep the lesson and its static explanation readable without scripts.
-
+See [registration and publishing](../README.md#web-components). Custom layouts
+should render a module script for each entry in `componentModules` on the page.
 
 ### Replacing the Default CSS
 

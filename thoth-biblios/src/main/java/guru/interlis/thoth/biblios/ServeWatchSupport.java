@@ -114,7 +114,8 @@ public final class ServeWatchSupport {
             return false;
         }
         Path normalizedChangedPath = changedPath.toAbsolutePath().normalize();
-        return normalizedChangedPath.startsWith(configDirectory.resolve("assets").normalize())
+        return guru.interlis.thoth.core.WebComponents.isDistribution(configDirectory, normalizedChangedPath)
+            || normalizedChangedPath.startsWith(configDirectory.resolve("assets").normalize())
             || normalizedChangedPath.startsWith(configDirectory.resolve("templates").normalize());
     }
 

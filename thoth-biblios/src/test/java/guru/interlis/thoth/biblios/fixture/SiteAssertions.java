@@ -107,8 +107,6 @@ public final class SiteAssertions {
         assertFileExists("site-assets/styles.css");
         assertFileExists("site-assets/lunr.min.js");
         assertFileExists("site-assets/search.js");
-        assertFileExists("site-assets/interlis-lab/interlis-lab.js");
-        assertFileExists("site-assets/interlis-lab/interlis-compiler.wasm");
         assertFileExists("site-assets/prism/components/prism-groovy.min.js");
         assertFileExists("site-assets/prism/components/prism-gradle.min.js");
     }

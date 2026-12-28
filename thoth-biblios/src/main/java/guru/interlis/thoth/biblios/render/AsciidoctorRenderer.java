@@ -1,7 +1,6 @@
 package guru.interlis.thoth.biblios.render;
 
-import guru.interlis.thoth.core.InterlisLabHtmlSupport;
-import guru.interlis.thoth.core.InterlisLabMacroProcessor;
+import guru.interlis.thoth.core.WebComponents;
 import org.asciidoctor.Asciidoctor;
 import org.asciidoctor.AttributesBuilder;
 import org.asciidoctor.Options;
@@ -73,6 +72,7 @@ public final class AsciidoctorRenderer implements AutoCloseable {
 
     AsciidoctorRenderer(Asciidoctor asciidoctor, List<String> bundledRubyRequires) {
         this.asciidoctor = asciidoctor;
+        WebComponents.install(asciidoctor);
         try {
             loadBundledRubyRequires(bundledRubyRequires);
         } catch (IOException e) {
@@ -98,17 +98,14 @@ public final class AsciidoctorRenderer implements AutoCloseable {
     public RenderedDocument renderDocument(Path sourcePath, RenderOptions options, Map<String, Object> additionalAttributes) throws IOException {
         try {
             RenderOptions resolvedOptions = options != null ? options : RenderOptions.legacyDefaults();
-            InterlisLabMacroProcessor.Result interlisLabMacros = processInterlisLabHtml(sourcePath);
             LoadedDocument loaded = loadDocument(sourcePath, resolvedOptions, additionalAttributes);
             Document document = loaded.document();
-            // Only the interactive HTML pass includes labs from nested chapter files.
+            // Only the interactive HTML pass includes web components from nested chapter files.
             var htmlAttributes = new java.util.HashMap<String, Object>();
             if (additionalAttributes != null) htmlAttributes.putAll(additionalAttributes);
-            htmlAttributes.put("thoth-lab", "");
+            htmlAttributes.put("thoth-components", "");
             Options asciidoctorOptions = buildOptions(sourcePath, resolvedOptions, htmlAttributes);
-            String html = interlisLabMacros.usesInterlisLab()
-                ? asciidoctor.convert(interlisLabMacros.content(), asciidoctorOptions)
-                : asciidoctor.convertFile(sourcePath.toFile(), asciidoctorOptions, String.class);
+            String html = asciidoctor.convertFile(sourcePath.toFile(), asciidoctorOptions, String.class);
             List<Boolean> sourceBlockLineNumbers = detectSourceBlockLineNumbers(
                 Files.readString(sourcePath, StandardCharsets.UTF_8)
             );
@@ -122,16 +119,13 @@ public final class AsciidoctorRenderer implements AutoCloseable {
                     resolvedOptions.sectionNumberDepth()
                 )
                 : List.of();
-            boolean usesInterlisLab = interlisLabMacros.usesInterlisLab()
-                || InterlisLabHtmlSupport.hasInterlisLab(normalizedHtml);
 
             return new RenderedDocument(
                 normalizedHtml,
                 title != null ? title : "",
                 List.copyOf(headings),
                 loaded.imagesDir(),
-                loaded.baseDir(),
-                usesInterlisLab
+                loaded.baseDir()
             );
         } catch (Exception e) {
             throw new IOException("Failed to render AsciiDoc file: " + sourcePath, e);
@@ -142,10 +136,7 @@ public final class AsciidoctorRenderer implements AutoCloseable {
         try {
             RenderOptions resolvedOptions = options != null ? options : RenderOptions.legacyDefaults();
             Options asciidoctorOptions = buildOptions(sourcePath, resolvedOptions, additionalAttributes);
-            InterlisLabMacroProcessor.Result fallback = processInterlisLabFallback(sourcePath);
-            Document document = fallback.usesInterlisLab()
-                ? asciidoctor.load(fallback.content(), asciidoctorOptions)
-                : asciidoctor.loadFile(sourcePath.toFile(), asciidoctorOptions);
+            Document document = asciidoctor.loadFile(sourcePath.toFile(), asciidoctorOptions);
             String title = document.getDoctitle();
             String imagesDir = attributeAsString(document.getAttribute("imagesdir"));
             String baseDir = sourcePath.getParent() != null
@@ -252,28 +243,10 @@ public final class AsciidoctorRenderer implements AutoCloseable {
             Files.createDirectories(targetPath.toAbsolutePath().normalize().getParent());
             loadRubyRequires(rubyRequires);
             Options options = buildPdfOptions(sourcePath, targetPath, pdfAttributes, language, additionalAttributes);
-            InterlisLabMacroProcessor.Result fallback = processInterlisLabFallback(sourcePath);
-            if (fallback.usesInterlisLab()) {
-                asciidoctor.convert(fallback.content(), options);
-            } else {
-                asciidoctor.convertFile(sourcePath.toFile(), options);
-            }
+            asciidoctor.convertFile(sourcePath.toFile(), options);
         } catch (Exception e) {
             throw new IOException("Failed to render PDF from AsciiDoc file: " + sourcePath, e);
         }
-    }
-
-    private InterlisLabMacroProcessor.Result processInterlisLabHtml(Path sourcePath) throws IOException {
-        String content = Files.readString(sourcePath, StandardCharsets.UTF_8);
-        return InterlisLabMacroProcessor.processHtml(
-            content,
-            InterlisLabMacroProcessor.HtmlOptions.defaults()
-        );
-    }
-
-    private InterlisLabMacroProcessor.Result processInterlisLabFallback(Path sourcePath) throws IOException {
-        String content = Files.readString(sourcePath, StandardCharsets.UTF_8);
-        return InterlisLabMacroProcessor.processFallback(content);
     }
 
     private Options buildOptions(Path sourcePath, RenderOptions options, Map<String, Object> additionalAttributes) {
@@ -1001,8 +974,7 @@ public final class AsciidoctorRenderer implements AutoCloseable {
         String title,
         List<Heading> headings,
         String imagesDir,
-        String baseDir,
-        boolean usesInterlisLab
+        String baseDir
     ) {
     }
 

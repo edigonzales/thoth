@@ -24,8 +24,7 @@ public record PackageCatalog(
         boolean showSourceLink,
         String searchLanguageMode,
         boolean syntaxHighlightingEnabled,
-        List<String> prismCustomComponentHrefs,
-        String interlisLabScriptHref
+        List<String> prismCustomComponentHrefs
     ) {
     }
 
@@ -60,7 +59,7 @@ public record PackageCatalog(
     public record PageEntry(
         String route,
         String fragment,
-        boolean usesInterlisLab,
+        List<String> componentModules,
         String editUrl,
         String sourceUrl,
         Map<String, Object> model,

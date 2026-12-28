@@ -83,36 +83,36 @@ class BibliosSiteGeneratorPortableHtmlTest {
     }
 
     @Test
-    void rendersInterlisLabMacroWithPortableAssetUrls(@TempDir Path tempDir) throws Exception {
+    void rendersBookToggleMacroWithPortableAssetUrls(@TempDir Path tempDir) throws Exception {
         Path repoDir = tempDir.resolve("repo");
-        new TestRepoBuilder(repoDir).withInterlisLabInGuide();
+        new TestRepoBuilder(repoDir).withBookToggleInGuide();
 
         Path outputDir = tempDir.resolve("site");
         generateSite(tempDir, repoDir, outputDir);
 
         SiteAssertions site = new SiteAssertions(outputDir);
-        site.assertFileExists("site-assets/interlis-lab/interlis-lab.js");
-        site.assertFileExists("site-assets/interlis-lab/interlis-compiler.wasm");
-        site.assertFileExists("docs/main/guide/labs/simple.json");
+        site.assertFileExists("site-assets/components/toggle/register.js");
+        site.assertFileExists("site-assets/components/toggle/example.txt");
+        site.assertFileExists("docs/main/guide/partials/nested/simple.json");
 
         Document guidePage = Jsoup.parse(Files.readString(outputDir.resolve("docs/main/guide/index.html")));
         assertEquals(
-            "../../../site-assets/interlis-lab/interlis-lab.js",
-            attr(guidePage, "script[src$='interlis-lab.js']", "src")
+            "../../../site-assets/components/toggle/register.js",
+            attr(guidePage, "script[src$='register.js']", "src")
         );
-        Element lab = guidePage.selectFirst("interlis-lab");
+        Element lab = guidePage.selectFirst("book-toggle");
         assertTrue(lab != null);
-        assertEquals("labs/simple.json", lab.attr("src"));
+        assertEquals("partials/nested/simple.json", lab.attr("src"));
         assertFalse(lab.hasAttr("runner"));
 
         String indexHtml = Files.readString(outputDir.resolve("docs/main/index.html"));
-        assertFalse(indexHtml.contains("site-assets/interlis-lab/interlis-lab.js"));
+        assertFalse(indexHtml.contains("site-assets/components/toggle/register.js"));
     }
 
     @Test
-    void rendersGermanInterlisLabMacroWithoutRawFallback(@TempDir Path tempDir) throws Exception {
+    void rendersGermanBookToggleMacroWithoutRawFallback(@TempDir Path tempDir) throws Exception {
         Path repoDir = tempDir.resolve("repo");
-        new TestRepoBuilder(repoDir).withGermanInterlisLabInGuide();
+        new TestRepoBuilder(repoDir).withGermanBookToggleInGuide();
 
         Path outputDir = tempDir.resolve("site");
         Path relativeWorkRoot = Path.of("build/tmp/portable-html-" + tempDir.getFileName());
@@ -120,20 +120,20 @@ class BibliosSiteGeneratorPortableHtmlTest {
 
         SiteAssertions site = new SiteAssertions(outputDir);
         site.assertFileExists("docs/main/guide/labs/erste-klasse.json");
-        site.assertFileExists("site-assets/interlis-lab/interlis-lab.js");
-        site.assertFileExists("site-assets/interlis-lab/interlis-compiler.wasm");
+        site.assertFileExists("site-assets/components/toggle/register.js");
+        site.assertFileExists("site-assets/components/toggle/example.txt");
 
         String guideHtml = Files.readString(outputDir.resolve("docs/main/guide/index.html"));
-        assertFalse(guideHtml.contains("interlis-lab::"));
+        assertFalse(guideHtml.contains("web-component::"));
 
         Document guidePage = Jsoup.parse(guideHtml);
-        Element lab = guidePage.selectFirst("interlis-lab");
+        Element lab = guidePage.selectFirst("book-toggle");
         assertTrue(lab != null);
         assertEquals("labs/erste-klasse.json", lab.attr("src"));
         assertFalse(lab.hasAttr("runner"));
         assertEquals(
-            "../../../site-assets/interlis-lab/interlis-lab.js",
-            attr(guidePage, "script[src$='interlis-lab.js']", "src")
+            "../../../site-assets/components/toggle/register.js",
+            attr(guidePage, "script[src$='register.js']", "src")
         );
     }
 
@@ -173,8 +173,16 @@ class BibliosSiteGeneratorPortableHtmlTest {
             catalog = builder.build();
         }
 
-        try (BibliosSiteGenerator generator = new BibliosSiteGenerator(config, catalog, outputDir)) {
+        Files.createDirectories(tempDir.resolve("components/toggle"));
+        Files.writeString(tempDir.resolve("web-components.yml"), "root: components\nelements:\n  book-toggle: {module: toggle/register.js, assets: [toggle], files: [src]}\n");
+        Files.writeString(tempDir.resolve("components/toggle/register.js"), "// test");
+        Files.writeString(tempDir.resolve("components/toggle/example.txt"), "test");
+        try (BibliosSiteGenerator generator = new BibliosSiteGenerator(config, catalog, outputDir, tempDir)) {
             generator.generate();
+        }
+        // Serve creates a fresh generator on each content change.
+        try (var incremental = new BibliosSiteGenerator(config, catalog, outputDir, configFile)) {
+            incremental.regenerateComponent(catalog.components().get(0));
         }
     }
 

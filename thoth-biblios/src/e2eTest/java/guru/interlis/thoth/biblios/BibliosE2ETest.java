@@ -858,20 +858,20 @@ class BibliosE2ETest {
         assertEquals(200, cssResponse.statusCode());
         assertTrue(cssResponse.body().contains("body") || cssResponse.body().contains("."));
 
-        // Check range requests for binary compiler assets.
-        HttpResponse<byte[]> wasmRangeResponse = client.send(
+        // Check range requests for binary font assets.
+        HttpResponse<byte[]> fontRangeResponse = client.send(
             HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:" + port + "/site-assets/interlis-lab/interlis-compiler.wasm"))
+                .uri(URI.create("http://localhost:" + port + "/site-assets/fonts/JetBrainsMono/JetBrainsMono-Regular.woff2"))
                 .header("Range", "bytes=0-15")
                 .timeout(Duration.ofSeconds(5))
                 .build(),
             HttpResponse.BodyHandlers.ofByteArray()
         );
-        assertEquals(206, wasmRangeResponse.statusCode());
-        assertEquals("bytes", header(wasmRangeResponse, "accept-ranges"));
-        assertTrue(header(wasmRangeResponse, "content-range").startsWith("bytes 0-15/"));
-        assertEquals("16", header(wasmRangeResponse, "content-length"));
-        assertEquals(16, wasmRangeResponse.body().length);
+        assertEquals(206, fontRangeResponse.statusCode());
+        assertEquals("bytes", header(fontRangeResponse, "accept-ranges"));
+        assertTrue(header(fontRangeResponse, "content-range").startsWith("bytes 0-15/"));
+        assertEquals("16", header(fontRangeResponse, "content-length"));
+        assertEquals(16, fontRangeResponse.body().length);
     }
 
     /**

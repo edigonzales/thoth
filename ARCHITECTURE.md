@@ -7,7 +7,7 @@ Dokumentationsportal. Das Gradle-Multi-Project besteht aus fünf Modulen:
 
 | Modul | Verantwortung | Projektabhängigkeiten |
 |-------|---------------|-----------------------|
-| `thoth-core` | `DevServer`, `InputWatcher`, `ServeHandle`, `ThothBuildException`, INTERLIS-Lab-Unterstützung und gemeinsame Sprach-/URL-Helfer | Keine |
+| `thoth-core` | `DevServer`, `InputWatcher`, `ServeHandle`, `ThothBuildException`, Web Components und gemeinsame Sprach-/URL-Helfer | Keine |
 | `thoth-blog` | Blog-CLI, Posts, Übersetzungen, Tags, RSS, Suche, Templates und Assets | `thoth-core` |
 | `thoth-biblios-core` | YAML-Konfiguration, Katalog- und Navigationsmodelle, Zugriffsregeln, Publikationsverträge, View-Modelle und gemeinsame FreeMarker-Templates | `thoth-core` |
 | `thoth-biblios` | Biblios-CLI, Git-Auflösung, Katalogaufbau, AsciiDoc-Rendering, HTML/PDF/DOCX und Publikationspakete | `thoth-core`, `thoth-biblios-core` |

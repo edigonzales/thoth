@@ -42,6 +42,7 @@ public class PublicationPackage {
                     + ". Build one with: thoth-biblios build --package <dir>");
         }
         this.catalog = read(objectMapper, root.resolve("catalog.json"), PackageCatalog.class);
+        if (catalog.version() != 2) throw new IllegalStateException("Unsupported catalog version. Rebuild the publication package.");
         this.manifest = read(objectMapper, root.resolve("manifest.json"), ManifestDocument.class);
         this.searchIndex = readList(objectMapper, root.resolve("search-index.json"), SearchIndexEntry.class);
 

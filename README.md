@@ -92,7 +92,7 @@ Shared technical infrastructure:
 - `DevServer` – HTTP static file server
 - `InputWatcher` – Recursive file system watcher
 - `ServeHandle` – Serve/watch orchestration helper
-- Shared language/URL helpers and INTERLIS Lab support
+- Shared language/URL helpers and web component support
 - Internal AsciidoctorJ, FreeMarker and jsoup dependencies; products declare their own usage
 
 ## Testing
@@ -134,39 +134,28 @@ HTML reports: `<module>/build/reports/jacoco/test/html/index.html`
 
 ## Input Structures
 
-### INTERLIS Lab
+### Web components
 
-Blog posts and Biblios pages can embed the bundled Interlis Lab web component:
+Place `web-components.yml` next to the Biblios configuration or in the blog input root.
+Only the site owner should control this file and the distribution directory.
 
-```asciidoc
-interlis-lab::labs/simple.json[title="Simple Lab"]
+```yaml
+root: components
+elements:
+  book-toggle:
+    module: toggle/register.js
+    files: [src]
+    assets: [toggle]
 ```
 
-The macro emits `<interlis-lab>` only for HTML output. Thoth copies the bundled component runtime to
-`assets/interlis-lab/` for Blog and `site-assets/interlis-lab/` for Biblios, injects the module
-script only on pages that use a lab, and copies referenced lesson JSON files next to the generated
-page.
-
-For a local build use `./gradlew :thoth-biblios:fatJar -PinterlisLabDist=../interlis-lab-web-component/dist`.
-By default, Thoth resolves `@edigonzales/interlis-lab-web-component` from Codeberg Packages and
-bundles the Web Component, worker, compiler, WASM runtime and licenses into both products. Select the package version
-with a Gradle property (the current bundled default is `1.0.0`):
-
-```bash
-./gradlew build -PinterlisLabVersion=1.0.0
-```
-
-Optional: override the tarball URL directly (for npmjs.org, mirrors, or internal proxies). When set,
-this URL takes precedence over package metadata lookup:
-
-```bash
-./gradlew build \
-  -PinterlisLabVersion=1.0.0 \
-  -PinterlisLabTarballUrl=https://codeberg.org/api/packages/edigonzales/npm/%40edigonzales%2Finterlis-lab-web-component/-/1.0.0/interlis-lab-web-component-1.0.0.tgz
-```
-
-The metadata endpoint can also be overridden with `-PinterlisLabPackageMetadataUrl=<url>`.
-The first asset resolution requires network access; subsequent builds reuse Gradle outputs.
+Use `web-component::book-toggle[src="data/question.json",label="Try it"]` in AsciiDoc.
+Keep the explanation outside the macro for print and script-free readers.
+Use local paths below the source directory. The macro accepts src, label, title,
+data-* and aria-* attributes. Each registered element found in HTML activates its
+entry module once per page. Thoth copies the listed directories including dependencies
+to `site-assets/components/` (Blog uses `assets/components/`). Publish scripts as
+JavaScript and WASM as `application/wasm`. Packages and any content validation belong
+to the site build. Rebuild server publications for catalogue version 2.
 
 ### thoth-blog
 
@@ -239,7 +228,7 @@ thoth/
 
 | Module | Contains |
 |--------|----------|
-| **thoth-core** | DevServer, InputWatcher, ServeHandle, language/URL helpers, INTERLIS Lab support |
+| **thoth-core** | DevServer, InputWatcher, ServeHandle, language/URL helpers, web component support |
 | **thoth-blog** | Post parsing, tags, RSS, templates, blog CLI |
 | **thoth-biblios-core** | YAML config, catalog/navigation/access/publication models, view factory and templates |
 | **thoth-biblios** | Git fetching, catalog building, HTML/PDF/DOCX, package writer, CLI |
