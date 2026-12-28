@@ -139,7 +139,7 @@ HTML reports: `<module>/build/reports/jacoco/test/html/index.html`
 Blog posts and Biblios pages can embed the bundled Interlis Lab web component:
 
 ```asciidoc
-interlis-lab::labs/simple.json[storage-key=simple-lab,title="Simple Lab"]
+interlis-lab::labs/simple.json[title="Simple Lab"]
 ```
 
 The macro emits `<interlis-lab>` only for HTML output. Thoth copies the bundled component runtime to
@@ -147,12 +147,13 @@ The macro emits `<interlis-lab>` only for HTML output. Thoth copies the bundled 
 script only on pages that use a lab, and copies referenced lesson JSON files next to the generated
 page.
 
-During build, Thoth resolves `@edigonzales/interlis-lab-web-component` from Codeberg Packages and
-extracts `dist/interlis-lab.js` plus `dist/ili2c.jar` into both products. Select the package version
-with a Gradle property (the current bundled default is `0.1.10`):
+For a local build use `./gradlew :thoth-biblios:fatJar -PinterlisLabDist=../interlis-lab-web-component/dist`.
+By default, Thoth resolves `@edigonzales/interlis-lab-web-component` from Codeberg Packages and
+bundles the Web Component, worker, compiler, WASM runtime and licenses into both products. Select the package version
+with a Gradle property (the current bundled default is `1.0.0`):
 
 ```bash
-./gradlew build -PinterlisLabVersion=0.1.10
+./gradlew build -PinterlisLabVersion=1.0.0
 ```
 
 Optional: override the tarball URL directly (for npmjs.org, mirrors, or internal proxies). When set,
@@ -160,8 +161,8 @@ this URL takes precedence over package metadata lookup:
 
 ```bash
 ./gradlew build \
-  -PinterlisLabVersion=0.1.10 \
-  -PinterlisLabTarballUrl=https://codeberg.org/api/packages/edigonzales/npm/%40edigonzales%2Finterlis-lab-web-component/-/0.1.10/interlis-lab-web-component-0.1.10.tgz
+  -PinterlisLabVersion=1.0.0 \
+  -PinterlisLabTarballUrl=https://codeberg.org/api/packages/edigonzales/npm/%40edigonzales%2Finterlis-lab-web-component/-/1.0.0/interlis-lab-web-component-1.0.0.tgz
 ```
 
 The metadata endpoint can also be overridden with `-PinterlisLabPackageMetadataUrl=<url>`.

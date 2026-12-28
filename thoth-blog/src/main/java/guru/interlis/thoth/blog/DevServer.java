@@ -134,6 +134,7 @@ public final class DevServer {
             types.put("html", "text/html; charset=utf-8");
             types.put("css", "text/css; charset=utf-8");
             types.put("js", "application/javascript; charset=utf-8");
+            types.put("wasm", "application/wasm");
             types.put("json", "application/json; charset=utf-8");
             types.put("jar", "application/java-archive");
             types.put("xml", "application/rss+xml; charset=utf-8");

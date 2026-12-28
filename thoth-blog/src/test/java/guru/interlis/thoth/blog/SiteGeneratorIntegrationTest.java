@@ -275,7 +275,7 @@ public class SiteGeneratorIntegrationTest {
         }
 
         assertTrue(Files.exists(output.resolve("assets/interlis-lab/interlis-lab.js")));
-        assertTrue(Files.exists(output.resolve("assets/interlis-lab/ili2c.jar")));
+        assertTrue(Files.exists(output.resolve("assets/interlis-lab/interlis-compiler.wasm")));
         assertTrue(Files.exists(output.resolve("2026/labs/simple.json")));
 
         String labHtml = Files.readString(output.resolve("2026/lab-post/index.html"), StandardCharsets.UTF_8);
@@ -283,8 +283,7 @@ public class SiteGeneratorIntegrationTest {
         Element lab = labDoc.selectFirst("interlis-lab");
         assertNotNull(lab);
         assertEquals("/2026/labs/simple.json", lab.attr("src"));
-        assertEquals("cheerpj", lab.attr("runner"));
-        assertEquals("/assets/interlis-lab/ili2c.jar", lab.attr("ili2c-jar-url"));
+        assertFalse(lab.hasAttr("runner"));
         assertEquals("/assets/interlis-lab/interlis-lab.js", labDoc.selectFirst("script[type=module]").attr("src"));
 
         String plainHtml = Files.readString(output.resolve("2026/plain-post/index.html"), StandardCharsets.UTF_8);
@@ -312,7 +311,7 @@ public class SiteGeneratorIntegrationTest {
         assertTrue(Files.exists(output.resolve("assets/code-copy.js")));
         assertTrue(Files.exists(output.resolve("assets/image-lightbox.js")));
         assertTrue(Files.exists(output.resolve("assets/interlis-lab/interlis-lab.js")));
-        assertTrue(Files.exists(output.resolve("assets/interlis-lab/ili2c.jar")));
+        assertTrue(Files.exists(output.resolve("assets/interlis-lab/interlis-compiler.wasm")));
         assertTrue(Files.exists(output.resolve("assets/home-hero.jpg")));
         assertFalse(Files.exists(output.resolve("assets/home-hero.png")));
         assertTrue(Files.exists(output.resolve("assets/search.js")));

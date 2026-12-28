@@ -168,7 +168,7 @@ public final class TestRepoBuilder {
                 interlis-lab::labs/simple.json[storage-key=biblios-simple,title="Simple Lab"]
                 """);
             Files.createDirectories(docsDir.resolve("labs"));
-            Files.writeString(docsDir.resolve("labs/simple.json"), "{\"id\":\"simple\"}");
+            Files.writeString(docsDir.resolve("labs/simple.json"), "{\"id\": \"simple\", \"entry\": \"Test.ili\", \"question\": \"Was?\", \"mode\": \"exercise\", \"initialCode\": \"Test\", \"solution\": \"Test\", \"goals\": [{\"name\": \"Name\"}], \"hints\": [\"Tipp\"], \"explanation\": \"OK\"}");
 
             git.add().addFilepattern("docs/").call();
             git.commit().setMessage("Add INTERLIS lab fixture").call();
@@ -191,7 +191,7 @@ public final class TestRepoBuilder {
                 interlis-lab::labs/erste-klasse.json[storage-key=demo-ili-lab-01-erste-klasse,title="Übung 1: Deine erste Klasse"]
                 """);
             Files.createDirectories(docsDir.resolve("labs"));
-            Files.writeString(docsDir.resolve("labs/erste-klasse.json"), "{\"id\":\"erste-klasse\"}");
+            Files.writeString(docsDir.resolve("labs/erste-klasse.json"), "{\"id\": \"erste-klasse\", \"entry\": \"Test.ili\", \"question\": \"Was?\", \"mode\": \"exercise\", \"initialCode\": \"Test\", \"solution\": \"Test\", \"goals\": [{\"name\": \"Name\"}], \"hints\": [\"Tipp\"], \"explanation\": \"OK\"}");
 
             git.add().addFilepattern("docs/").call();
             git.commit().setMessage("Add German INTERLIS lab fixture").call();

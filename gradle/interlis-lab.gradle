@@ -1,7 +1,7 @@
 import groovy.json.JsonSlurper
 import java.nio.file.Files
 
-def interlisLabVersion = providers.gradleProperty('interlisLabVersion').orElse('0.1.10').get()
+def interlisLabVersion = providers.gradleProperty('interlisLabVersion').orElse('1.0.0').get()
 def interlisLabPackageMetadataUrl = providers.gradleProperty('interlisLabPackageMetadataUrl')
     .orElse('https://codeberg.org/api/packages/edigonzales/npm/@edigonzales%2Finterlis-lab-web-component')
     .get()
@@ -9,13 +9,19 @@ def interlisLabTarballUrlOverride = providers.gradleProperty('interlisLabTarball
 
 ext.interlisLabVersion = interlisLabVersion
 
+def localLab = providers.gradleProperty('interlisLabDist').orNull
+if (!localLab && !providers.gradleProperty('interlisLabVersion').isPresent()
+        && !interlisLabTarballUrlOverride && file('../interlis-lab-web-component/dist/interlis-compiler.wasm').isFile()) {
+    localLab = '../interlis-lab-web-component/dist'
+}
 def interlisLabWorkDir = layout.buildDirectory.dir("interlis-lab/${interlisLabVersion}")
 def interlisLabDistDir = layout.buildDirectory.dir("interlis-lab/${interlisLabVersion}/dist")
 
 tasks.register('resolveInterlisLabPackage') {
     group = 'build setup'
-    description = 'Downloads @edigonzales/interlis-lab-web-component assets from Codeberg and extracts dist/interlis-lab.js + dist/ili2c.jar.'
+    description = 'Downloads @edigonzales/interlis-lab-web-component assets from Codeberg and extracts dist/interlis-lab.js + dist/interlis-compiler.wasm.'
 
+    if (localLab) inputs.dir(file(localLab))
     inputs.property('interlisLabVersion', interlisLabVersion)
     inputs.property('interlisLabPackageMetadataUrl', interlisLabPackageMetadataUrl)
     inputs.property('interlisLabTarballUrl', interlisLabTarballUrlOverride ?: '')
@@ -33,6 +39,10 @@ tasks.register('resolveInterlisLabPackage') {
 
         project.delete(workDir)
         distDir.mkdirs()
+        if (localLab) {
+            copy { from file(localLab); into distDir }
+            return
+        }
 
         def downloadToFile = { String sourceUrl, File targetFile ->
             targetFile.parentFile.mkdirs()
@@ -69,17 +79,16 @@ tasks.register('resolveInterlisLabPackage') {
 
         copy {
             from tarTree(resources.gzip(tarballFile))
-            include 'package/dist/interlis-lab.js'
-            include 'package/dist/ili2c.jar'
-            eachFile { it.path = it.name }
+            include 'package/dist/**'
+            eachFile { it.path = it.path.substring('package/dist/'.length()) }
             includeEmptyDirs = false
             into distDir
         }
 
         def componentJs = new File(distDir, 'interlis-lab.js')
-        def ili2cJar = new File(distDir, 'ili2c.jar')
-        if (!componentJs.exists() || !ili2cJar.exists()) {
-            throw new GradleException("Downloaded package ${version} does not contain dist/interlis-lab.js and dist/ili2c.jar")
+        def compilerWasm = new File(distDir, 'interlis-compiler.wasm')
+        if (!componentJs.exists() || !compilerWasm.exists()) {
+            throw new GradleException("Downloaded package ${version} does not contain dist/interlis-lab.js and dist/interlis-compiler.wasm")
         }
 
         logger.lifecycle("Resolved interlis-lab assets version ${version} to ${distDir}")
@@ -94,8 +103,7 @@ def wireInterlisLabAssets = { Project targetProject ->
         description = "Copies resolved interlis-lab assets into ${targetProject.name} resources"
         dependsOn rootProject.tasks.named('resolveInterlisLabPackage')
         from(interlisLabDistDir) {
-            include 'interlis-lab.js'
-            include 'ili2c.jar'
+            include '*.js', '*.wasm', 'LICENSE', 'UNICODE-LICENSE.txt', 'licenses/**'
         }
         into moduleAssetDir
     }

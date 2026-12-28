@@ -353,7 +353,7 @@ public final class BibliosSiteGenerator implements AutoCloseable {
         boolean singlePageMode = version.renderMode() == RenderMode.SINGLE_PAGE;
 
         String contentHtml = rewriteContentLinks(page, version, outputFile);
-        contentHtml = prepareInterlisLabMarkup(contentHtml, outputFile);
+
         if (packageWriter != null) {
             packageWriter.recordPage(page.route(), component.id(), contentHtml);
         }
@@ -429,15 +429,30 @@ public final class BibliosSiteGenerator implements AutoCloseable {
                 Files.createDirectories(targetAsset.getParent());
                 Files.copy(sourceAsset, targetAsset, StandardCopyOption.REPLACE_EXISTING);
             }
+            Set<String> labIds = new HashSet<>();
             for (String src : extractInterlisLabSources(page.html())) {
+                if (!src.matches("[a-zA-Z0-9_./-]+[.]json") || src.contains("..") || src.startsWith("/")) {
+                    throw new IOException("Invalid lab path " + src + " in " + page.sourcePath());
+                }
                 if (!isLocalRelativeAssetReference(src)) {
                     continue;
                 }
 
                 Path sourceAsset = resolveSourceAssetPath(page, src);
                 if (sourceAsset == null || !Files.exists(sourceAsset) || !Files.isRegularFile(sourceAsset)) {
-                    System.err.println("[warn] Referenced INTERLIS Lab lesson not found: " + src + " (source page: " + page.sourcePath() + ")");
-                    continue;
+                    throw new IOException("Missing lab " + src + " in " + page.sourcePath());
+                }
+                if (!sourceAsset.toRealPath().startsWith(resolvePageBaseDir(page).toRealPath())) {
+                    throw new IOException("Lab outside source directory " + sourceAsset);
+                }
+                var settings = org.snakeyaml.engine.v2.api.LoadSettings.builder().build();
+                Object lesson = new org.snakeyaml.engine.v2.api.Load(settings).loadFromString(Files.readString(sourceAsset));
+                if (!(lesson instanceof Map<?,?> lab) || !(lab.get("id") instanceof String id)
+                        || id.isBlank() || !labIds.add(id)
+                        || !(lab.get("entry") instanceof String) || !(lab.get("question") instanceof String)
+                        || !(lab.get("initialCode") instanceof String code)
+                        || !validLabMode(lab, code)) {
+                    throw new IOException("Invalid lesson or duplicate lab id in " + sourceAsset);
                 }
 
                 Path targetAsset = pageDir.resolve(src).normalize();
@@ -455,6 +470,21 @@ public final class BibliosSiteGenerator implements AutoCloseable {
                 Files.copy(sourceAsset, targetAsset, StandardCopyOption.REPLACE_EXISTING);
             }
         }
+    }
+
+    private static boolean validLabMode(Map<?, ?> lab, String code) {
+        if ("exercise".equals(lab.get("mode"))) {
+            return lab.get("solution") instanceof String && lab.get("goals") instanceof List<?> goals
+                && !goals.isEmpty() && lab.get("hints") instanceof List<?> hints && !hints.isEmpty();
+        }
+        return "experiment".equals(lab.get("mode")) && lab.get("control") instanceof Map<?, ?> control
+            && control.get("token") instanceof String token && !token.isBlank()
+            && code.contains(token) && code.indexOf(token) == code.lastIndexOf(token)
+            && control.get("choices") instanceof List<?> choices && !choices.isEmpty()
+            && token.equals(choices.get(0)) && control.get("excerpt") instanceof String excerpt
+            && excerpt.contains(token) && control.get("messages") instanceof List<?> messages
+            && control.get("labels") instanceof List<?> labels && choices.size() == messages.size()
+            && choices.size() == labels.size();
     }
 
     private Path resolvePageOutputDir(DocComponent component, ComponentVersion version, DocPage page, Path versionRoot) {
@@ -611,25 +641,6 @@ public final class BibliosSiteGenerator implements AutoCloseable {
         }
 
         return changed ? document.body().html() : page.html();
-    }
-
-    private String prepareInterlisLabMarkup(String html, Path outputFile) {
-        if (html == null || html.isBlank() || !InterlisLabHtmlSupport.hasInterlisLab(html)) {
-            return html != null ? html : "";
-        }
-
-        String ili2cJarUrl = SiteViewModelFactory.assetHref(SiteViewModelFactory.basePathForOutput(outputFile), "site-assets/interlis-lab/ili2c.jar");
-        Document document = Jsoup.parseBodyFragment(html);
-        boolean changed = false;
-        for (Element lab : document.select("interlis-lab")) {
-            String current = lab.attr("ili2c-jar-url").trim();
-            if (current.isEmpty() || InterlisLabMacroProcessor.ILI2C_JAR_URL_PLACEHOLDER.equals(current)) {
-                lab.attr("ili2c-jar-url", ili2cJarUrl);
-                changed = true;
-            }
-        }
-
-        return changed ? document.body().html() : html;
     }
 
     private String rewriteContentHref(String href, DocPage currentPage, ComponentVersion version,
@@ -1031,8 +1042,9 @@ public final class BibliosSiteGenerator implements AutoCloseable {
         copyAsset(assetsDest, "styles.css");
         copyAsset(assetsDest, "lunr.min.js");
         copyAsset(assetsDest, "search.js");
-        copyAsset(assetsDest, "interlis-lab/interlis-lab.js");
-        copyAsset(assetsDest, "interlis-lab/ili2c.jar");
+        for (String file : InterlisLabHtmlSupport.ASSETS) {
+            copyAsset(assetsDest, "interlis-lab/" + file);
+        }
         if (view.syntaxHighlightingEnabled()) {
             copyAsset(assetsDest, "prism-overrides.css");
             copyPrismAssets(assetsDest);

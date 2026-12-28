@@ -858,20 +858,20 @@ class BibliosE2ETest {
         assertEquals(200, cssResponse.statusCode());
         assertTrue(cssResponse.body().contains("body") || cssResponse.body().contains("."));
 
-        // CheerpJ requires HTTP byte ranges for JAR resources loaded from /app/.
-        HttpResponse<byte[]> jarRangeResponse = client.send(
+        // Check range requests for binary compiler assets.
+        HttpResponse<byte[]> wasmRangeResponse = client.send(
             HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:" + port + "/site-assets/interlis-lab/ili2c.jar"))
+                .uri(URI.create("http://localhost:" + port + "/site-assets/interlis-lab/interlis-compiler.wasm"))
                 .header("Range", "bytes=0-15")
                 .timeout(Duration.ofSeconds(5))
                 .build(),
             HttpResponse.BodyHandlers.ofByteArray()
         );
-        assertEquals(206, jarRangeResponse.statusCode());
-        assertEquals("bytes", header(jarRangeResponse, "accept-ranges"));
-        assertTrue(header(jarRangeResponse, "content-range").startsWith("bytes 0-15/"));
-        assertEquals("16", header(jarRangeResponse, "content-length"));
-        assertEquals(16, jarRangeResponse.body().length);
+        assertEquals(206, wasmRangeResponse.statusCode());
+        assertEquals("bytes", header(wasmRangeResponse, "accept-ranges"));
+        assertTrue(header(wasmRangeResponse, "content-range").startsWith("bytes 0-15/"));
+        assertEquals("16", header(wasmRangeResponse, "content-length"));
+        assertEquals(16, wasmRangeResponse.body().length);
     }
 
     /**

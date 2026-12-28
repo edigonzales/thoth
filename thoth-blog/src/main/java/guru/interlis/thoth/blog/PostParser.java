@@ -27,7 +27,6 @@ import java.util.regex.Pattern;
 
 public final class PostParser {
     private static final Pattern ATTRIBUTE_PATTERN = Pattern.compile("^:([^:]+):\\s*(.*)$");
-    private static final String INTERLIS_LAB_ILI2C_JAR_URL = "/assets/interlis-lab/ili2c.jar";
     private static final int DEFAULT_TEASER_LENGTH = 400;
     private static final int TEASER_SENTENCE_LOOKAHEAD = 220;
 
@@ -72,7 +71,7 @@ public final class PostParser {
         String body = String.join("\n", lines.subList(secondDelimiter + 1, lines.size()));
         InterlisLabMacroProcessor.Result interlisLabMacros = InterlisLabMacroProcessor.processHtml(
             body,
-            new InterlisLabMacroProcessor.HtmlOptions(INTERLIS_LAB_ILI2C_JAR_URL, "", InterlisLabMacroProcessor.DEFAULT_RUNNER)
+            InterlisLabMacroProcessor.HtmlOptions.defaults()
         );
         List<Boolean> sourceBlockLineNumbers = detectSourceBlockLineNumbers(body);
         String renderedHtml = renderAsciiDoc(interlisLabMacros.content(), sourceFile);
@@ -167,7 +166,6 @@ public final class PostParser {
         }
 
         normalizeCodeBlocksForPrism(document, sourceBlockLineNumbers);
-        InterlisLabHtmlSupport.applyDefaultAttributes(document, INTERLIS_LAB_ILI2C_JAR_URL, "");
 
         return document.body().html();
     }

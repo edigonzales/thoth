@@ -101,7 +101,11 @@ public final class AsciidoctorRenderer implements AutoCloseable {
             InterlisLabMacroProcessor.Result interlisLabMacros = processInterlisLabHtml(sourcePath);
             LoadedDocument loaded = loadDocument(sourcePath, resolvedOptions, additionalAttributes);
             Document document = loaded.document();
-            Options asciidoctorOptions = buildOptions(sourcePath, resolvedOptions, additionalAttributes);
+            // Only the interactive HTML pass includes labs from nested chapter files.
+            var htmlAttributes = new java.util.HashMap<String, Object>();
+            if (additionalAttributes != null) htmlAttributes.putAll(additionalAttributes);
+            htmlAttributes.put("thoth-lab", "");
+            Options asciidoctorOptions = buildOptions(sourcePath, resolvedOptions, htmlAttributes);
             String html = interlisLabMacros.usesInterlisLab()
                 ? asciidoctor.convert(interlisLabMacros.content(), asciidoctorOptions)
                 : asciidoctor.convertFile(sourcePath.toFile(), asciidoctorOptions, String.class);
@@ -263,11 +267,7 @@ public final class AsciidoctorRenderer implements AutoCloseable {
         String content = Files.readString(sourcePath, StandardCharsets.UTF_8);
         return InterlisLabMacroProcessor.processHtml(
             content,
-            new InterlisLabMacroProcessor.HtmlOptions(
-                InterlisLabMacroProcessor.ILI2C_JAR_URL_PLACEHOLDER,
-                "",
-                InterlisLabMacroProcessor.DEFAULT_RUNNER
-            )
+            InterlisLabMacroProcessor.HtmlOptions.defaults()
         );
     }
 

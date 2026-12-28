@@ -9,9 +9,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class InterlisLabMacroProcessor {
-    public static final String DEFAULT_RUNNER = "cheerpj";
-    public static final String ILI2C_JAR_URL_PLACEHOLDER = "__THOTH_INTERLIS_LAB_ILI2C_JAR_URL__";
-
     private static final Pattern MACRO_PATTERN = Pattern.compile("^\\s*interlis-lab::([^\\[]+)\\[(.*)]\\s*$");
     private static final List<String> DELIMITERS = List.of("----", "....", "====", "____", "****", "++++");
 
@@ -79,40 +76,15 @@ public final class InterlisLabMacroProcessor {
     }
 
     private static String renderHtml(String target, Map<String, String> attributes, HtmlOptions options) {
-        String runner = valueOrDefault(attributes.get("runner"), options.defaultRunner());
-        String title = valueOrDefault(attributes.get("title"), "INTERLIS Lab");
-        String ili2cJarUrl = valueOrDefault(attributes.get("ili2c-jar-url"), options.ili2cJarUrl());
-        String cheerpjLoaderUrl = valueOrDefault(attributes.get("cheerpj-loader-url"), options.cheerpjLoaderUrl());
-
-        StringBuilder html = new StringBuilder();
-        html.append("++++\n");
-        html.append("<interlis-lab");
+        StringBuilder html = new StringBuilder("++++\n<interlis-lab");
         appendAttribute(html, "src", target);
-        appendAttribute(html, "runner", runner);
-        appendAttribute(html, "ili2c-jar-url", ili2cJarUrl);
-        appendAttribute(html, "cheerpj-loader-url", cheerpjLoaderUrl);
-        appendAttribute(html, "storage-key", attributes.get("storage-key"));
-        appendAttribute(html, "theme", attributes.get("theme"));
-        if (isTruthy(attributes.get("readonly"))) {
-            html.append(" readonly");
-        }
-        if (isTruthy(attributes.get("show-solution")) || isTruthy(attributes.get("showSolution"))) {
-            html.append(" show-solution");
-        }
-        html.append(">");
-        html.append("<a href=\"").append(escapeHtml(target)).append("\">").append(escapeHtml(title)).append("</a>");
-        html.append("</interlis-lab>\n");
-        html.append("++++");
+        appendAttribute(html, "label", attributes.get("title"));
+        html.append("></interlis-lab>\n++++");
         return html.toString();
     }
 
     private static String renderFallback(String target, Map<String, String> attributes) {
-        String title = valueOrDefault(attributes.get("title"), "INTERLIS Lab");
-        return "[NOTE]\n" +
-            "====\n" +
-            "Interactive INTERLIS Lab available in the HTML version: link:" +
-            escapeLinkTarget(target) + "[" + escapeLinkText(title) + "].\n" +
-            "====";
+        return "";
     }
 
     private static Map<String, String> parseAttributeList(String input) {
@@ -247,9 +219,9 @@ public final class InterlisLabMacroProcessor {
         FALLBACK
     }
 
-    public record HtmlOptions(String ili2cJarUrl, String cheerpjLoaderUrl, String defaultRunner) {
+    public record HtmlOptions() {
         public static HtmlOptions defaults() {
-            return new HtmlOptions("", "", DEFAULT_RUNNER);
+            return new HtmlOptions();
         }
     }
 

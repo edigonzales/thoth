@@ -92,7 +92,7 @@ class BibliosSiteGeneratorPortableHtmlTest {
 
         SiteAssertions site = new SiteAssertions(outputDir);
         site.assertFileExists("site-assets/interlis-lab/interlis-lab.js");
-        site.assertFileExists("site-assets/interlis-lab/ili2c.jar");
+        site.assertFileExists("site-assets/interlis-lab/interlis-compiler.wasm");
         site.assertFileExists("docs/main/guide/labs/simple.json");
 
         Document guidePage = Jsoup.parse(Files.readString(outputDir.resolve("docs/main/guide/index.html")));
@@ -103,8 +103,7 @@ class BibliosSiteGeneratorPortableHtmlTest {
         Element lab = guidePage.selectFirst("interlis-lab");
         assertTrue(lab != null);
         assertEquals("labs/simple.json", lab.attr("src"));
-        assertEquals("cheerpj", lab.attr("runner"));
-        assertEquals("../../../site-assets/interlis-lab/ili2c.jar", lab.attr("ili2c-jar-url"));
+        assertFalse(lab.hasAttr("runner"));
 
         String indexHtml = Files.readString(outputDir.resolve("docs/main/index.html"));
         assertFalse(indexHtml.contains("site-assets/interlis-lab/interlis-lab.js"));
@@ -122,7 +121,7 @@ class BibliosSiteGeneratorPortableHtmlTest {
         SiteAssertions site = new SiteAssertions(outputDir);
         site.assertFileExists("docs/main/guide/labs/erste-klasse.json");
         site.assertFileExists("site-assets/interlis-lab/interlis-lab.js");
-        site.assertFileExists("site-assets/interlis-lab/ili2c.jar");
+        site.assertFileExists("site-assets/interlis-lab/interlis-compiler.wasm");
 
         String guideHtml = Files.readString(outputDir.resolve("docs/main/guide/index.html"));
         assertFalse(guideHtml.contains("interlis-lab::"));
@@ -131,9 +130,7 @@ class BibliosSiteGeneratorPortableHtmlTest {
         Element lab = guidePage.selectFirst("interlis-lab");
         assertTrue(lab != null);
         assertEquals("labs/erste-klasse.json", lab.attr("src"));
-        assertEquals("cheerpj", lab.attr("runner"));
-        assertEquals("demo-ili-lab-01-erste-klasse", lab.attr("storage-key"));
-        assertEquals("../../../site-assets/interlis-lab/ili2c.jar", lab.attr("ili2c-jar-url"));
+        assertFalse(lab.hasAttr("runner"));
         assertEquals(
             "../../../site-assets/interlis-lab/interlis-lab.js",
             attr(guidePage, "script[src$='interlis-lab.js']", "src")

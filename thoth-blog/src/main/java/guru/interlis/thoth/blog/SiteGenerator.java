@@ -60,15 +60,20 @@ public final class SiteGenerator implements AutoCloseable {
         ".gradle"
     );
 
-    private static final List<String> BUNDLED_ASSETS = List.of(
+    private static final List<String> BUNDLED_ASSETS = bundledAssets();
+
+    private static List<String> bundledAssets() {
+        List<String> result = new java.util.ArrayList<>();
+        for (String file : guru.interlis.thoth.core.InterlisLabHtmlSupport.ASSETS) {
+            result.add("site-assets/interlis-lab/" + file + "::assets/interlis-lab/" + file);
+        }
+        result.addAll(List.of(
         "site-assets/zurich.css::assets/zurich.css",
         "site-assets/styles-light.css::assets/styles-light.css",
         "site-assets/styles-dark.css::assets/styles-dark.css",
         "site-assets/theme.js::assets/theme.js",
         "site-assets/code-copy.js::assets/code-copy.js",
         "site-assets/image-lightbox.js::assets/image-lightbox.js",
-        "site-assets/interlis-lab/interlis-lab.js::assets/interlis-lab/interlis-lab.js",
-        "site-assets/interlis-lab/ili2c.jar::assets/interlis-lab/ili2c.jar",
         "site-assets/home-hero.jpg::assets/home-hero.jpg",
         "site-assets/search.js::assets/search.js",
         "site-assets/lunr.min.js::assets/lunr.min.js",
@@ -101,7 +106,9 @@ public final class SiteGenerator implements AutoCloseable {
         "site-assets/fonts/JetBrainsMono/JetBrainsMono-Regular.woff2::assets/fonts/JetBrainsMono/JetBrainsMono-Regular.woff2",
         "site-assets/fonts/JetBrainsMono/JetBrainsMono-Bold.woff2::assets/fonts/JetBrainsMono/JetBrainsMono-Bold.woff2",
         "site-assets/fonts/JetBrainsMono/JetBrainsMono-Italic.woff2::assets/fonts/JetBrainsMono/JetBrainsMono-Italic.woff2"
-    );
+    ));
+        return List.copyOf(result);
+    }
     private static final Map<String, String> BUNDLED_ASSET_RESOURCE_BY_OUTPUT = BUNDLED_ASSETS.stream()
         .map(descriptor -> descriptor.split("::", 2))
         .collect(Collectors.toUnmodifiableMap(parts -> parts[1], parts -> parts[0]));
