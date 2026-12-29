@@ -426,7 +426,9 @@ image::after.svg[After]
 See <<comparison>>.
 ```
 
-Local SVGs include the original vector graphic and a PNG fallback. External
+Local SVGs use their intrinsic width unless overridden and include a PNG
+fallback. SVGs with clipping paths use only the PNG because some Office
+readers ignore clipping and show hidden geometry. External
 resources are disabled when generating previews. Keep linked files alongside
 the exported document if readers need to follow relative file links.
 
@@ -440,6 +442,18 @@ A reference document can override these paragraph styles by Word style ID.
 | Other paragraph with role `small` | `Small` |
 | Code callout explanation | `CodeCallout` |
 | Figure caption | `Caption` |
+| Cover version and optional author | `CoverVersion`, `CoverAuthor` |
+| Contents heading and cached two-level entries | `ContentsTitle`, `TOC1`, `TOC2` |
+| Figure image and code | `FigureImage`, `FigureCode` |
+| Panel pair and optional full-width first panel | `FigurePanel`, `FigureLead` |
+| Table cells | `TableHeader`, `TableBody` |
+| Admonition text and warning headings | `AdmonitionBody`, `WarningTitle` |
+
+The optional table styles are `DataTable`, `AdmonitionTable` and `WarningTable`.
+A template with `FigurePanel` lays out groups of paragraphs containing one
+inline image each in pairs. With an odd count, `FigureLead` controls the first
+panel. Defining both TOC styles enables linked chapter and section titles
+before the first field update. Page numbers are calculated by the editor.
 
 #### `content.groups` – Documentation Groups
 

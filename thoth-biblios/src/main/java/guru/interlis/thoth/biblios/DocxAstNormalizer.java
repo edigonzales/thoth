@@ -60,6 +60,7 @@ final class DocxAstNormalizer {
         List<DocxDocumentModel.Block> blocks = normalizer.normalizeBlocks(loaded.document().getBlocks());
         return new DocxDocumentModel.DocumentModel(
             loaded.title(),
+            normalizer.attributeAsString(loaded.document().getAttribute("author")),
             loaded.language(),
             loaded.doctype(),
             loaded.sourcePath(),

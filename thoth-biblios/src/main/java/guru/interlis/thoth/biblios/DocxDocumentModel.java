@@ -11,6 +11,7 @@ final class DocxDocumentModel {
 
     record DocumentModel(
         String title,
+        String author,
         String language,
         String doctype,
         Path sourcePath,

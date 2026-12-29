@@ -25,6 +25,7 @@ class Docx4jWriterListStyleTest {
 
         DocxDocumentModel.DocumentModel model = new DocxDocumentModel.DocumentModel(
             "Doc",
+            "",
             "de",
             "book",
             tempDir.resolve("index.adoc"),

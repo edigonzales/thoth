@@ -193,4 +193,77 @@ class DocxContentTest {
             () -> normalize("= Book\n\n++++\n<style></style><div>Content</div>\n++++\n"));
         assertTrue(error.getMessage().contains("index.adoc:3"), error.getMessage());
     }
+
+    @Test
+    void templateControlsCoverContentsAndPanelLayout() throws Exception {
+        var template = org.docx4j.openpackaging.packages.WordprocessingMLPackage.createPackage();
+        var styles = template.getMainDocumentPart().getStyleDefinitionsPart().getJaxbElement().getStyle();
+        for (String name : List.of("CoverVersion", "CoverAuthor", "ContentsTitle", "TOC1", "TOC2",
+                                    "FigurePanel", "FigureCode", "TableBody")) {
+            var style = new org.docx4j.wml.Style();
+            style.setType("paragraph");
+            style.setStyleId(name);
+            styles.add(style);
+        }
+        Path reference = folder.resolve("reference.docx");
+        template.save(reference.toFile());
+        Files.writeString(folder.resolve("panel.svg"), """
+            <svg xmlns="http://www.w3.org/2000/svg" width="80" height="40">
+              <defs><clipPath id="area"><circle r="10" cx="10" cy="10"/></clipPath></defs>
+              <rect width="80" height="40" clip-path="url(#area)"/>
+            </svg>
+            """);
+        var model = normalize("""
+            = Book
+            Ada Example
+
+            [[intro]]
+            == Introduction
+
+            .Panels
+            [#panels.figure]
+            --
+            Left +
+            image:panel.svg[Left]
+
+            Right +
+            image:panel.svg[Right]
+            --
+
+            .Code
+            [#code.figure]
+            --
+            ----
+            example
+            ----
+            --
+
+            [options="header"]
+            |===
+            |Name |Value
+            |One |Two
+            |===
+            """);
+        var version = new ComponentVersion("book", "v1", "v1", "main", "index.adoc", null, List.of());
+        var component = new DocComponent("book", "Book", "v1", List.of(version));
+        Path output = folder.resolve("styled.docx");
+        new Docx4jWriter(reference, component, version, new DocxFeaturesSection(true, true, false))
+            .write(model, output);
+        try (var zip = new ZipFile(output.toFile())) {
+            var doc = xml(zip, "word/document.xml");
+            assertTrue(doc.getDocumentElement().getTextContent().contains("Ada Example"));
+            var used = doc.getElementsByTagNameNS("*", "pStyle");
+            for (String name : List.of("CoverVersion", "CoverAuthor", "ContentsTitle", "TOC1",
+                                        "FigurePanel", "FigureCode", "TableBody")) {
+                assertTrue(java.util.stream.IntStream.range(0, used.getLength()).anyMatch(i ->
+                    used.item(i).getAttributes().getNamedItem("w:val").getNodeValue().equals(name)), name);
+            }
+            assertEquals(2, doc.getElementsByTagNameNS("*", "blip").getLength());
+            assertEquals(0, doc.getElementsByTagNameNS("*", "svgBlip").getLength());
+            assertEquals(1, doc.getElementsByTagNameNS("*", "cantSplit").getLength());
+            assertEquals(1, doc.getElementsByTagNameNS("*", "tblHeader").getLength());
+            assertEquals("intro", doc.getElementsByTagNameNS("*", "hyperlink").item(0)
+                .getAttributes().getNamedItem("w:anchor").getNodeValue());
+        }
+    }
 }

@@ -126,10 +126,10 @@ final class Docx4jWriter {
             mainDocumentPart.getContent().clear();
             configureDocumentDefaults(documentLanguage);
             if (features.titlePage()) {
-                writeTitlePage(model.title(), documentLanguage);
+                writeTitlePage(model);
             }
             if (features.toc()) {
-                writeTocField(documentLanguage);
+                writeTocField(model);
             }
             renderBlocks(mainDocumentPart, model.blocks(), model.anchors(), 0);
             if (features.changeLog()) {
@@ -450,31 +450,83 @@ final class Docx4jWriter {
         return note;
     }
 
-    private void writeTitlePage(String title, String language) {
-        P titleParagraph = createStyledParagraph("Title");
-        setParagraphAlignment(titleParagraph, JcEnumeration.CENTER);
-        addTextRun(titleParagraph, title != null && !title.isBlank()
-            ? title
-            : component.displayName() + " - " + version.displayVersion(), boldRun(true, 28, false));
-        mainDocumentPart.addObject(titleParagraph);
+    private boolean hasTemplateStyle(String id) {
+        return referenceDoc != null && mainDocumentPart.getStyleDefinitionsPart().getStyleById(id) != null;
+    }
 
-        P meta = WML.createP();
-        setParagraphAlignment(meta, JcEnumeration.CENTER);
-        addTextRun(meta, component.displayName() + " / " + version.displayVersion(), runProps(14, false, false, null, null, null));
+    private void writeTitlePage(DocxDocumentModel.DocumentModel model) {
+        P title = createStyledParagraph("Title");
+        boolean styled = hasTemplateStyle("CoverVersion");
+        if (!styled) {
+            setParagraphAlignment(title, JcEnumeration.CENTER);
+        }
+        addTextRun(title, model.title() != null && !model.title().isBlank()
+            ? model.title() : component.displayName(), styled ? null : boldRun(true, 28, false));
+        mainDocumentPart.addObject(title);
+        if (hasTemplateStyle("CoverAuthor") && model.author() != null && !model.author().isBlank()) {
+            P author = createStyledParagraph("CoverAuthor");
+            addTextRun(author, model.author(), null);
+            mainDocumentPart.addObject(author);
+        }
+        P meta = styled ? createStyledParagraph("CoverVersion") : WML.createP();
+        if (styled) {
+            addTextRun(meta, version.displayVersion(), null);
+        } else {
+            setParagraphAlignment(meta, JcEnumeration.CENTER);
+            addTextRun(meta, component.displayName() + " / " + version.displayVersion(),
+                runProps(14, false, false, null, null, null));
+        }
         addPageBreak(meta);
         mainDocumentPart.addObject(meta);
     }
 
-    private void writeTocField(String language) {
-        P heading = createStyledParagraph("Heading1");
-        addTextRun(heading, localizedTocTitle(language), null);
+    private void writeTocField(DocxDocumentModel.DocumentModel model) {
+        P heading = createStyledParagraph(hasTemplateStyle("ContentsTitle") ? "ContentsTitle" : "Heading1");
+        addTextRun(heading, localizedTocTitle(documentLanguage), null);
         mainDocumentPart.addObject(heading);
 
+        // Supply navigable cached entries for readers that do not calculate Word fields.
+        List<DocxDocumentModel.SectionBlock> entries = new java.util.ArrayList<>();
+        if (hasTemplateStyle("TOC1") && hasTemplateStyle("TOC2")) {
+            for (var block : model.blocks()) {
+                if (block instanceof DocxDocumentModel.SectionBlock section) {
+                    entries.add(section);
+                    for (var child : section.children()) {
+                        if (child instanceof DocxDocumentModel.SectionBlock sub) {
+                            entries.add(sub);
+                        }
+                    }
+                }
+            }
+        }
         P toc = WML.createP();
         addFieldCharRun(toc, STFldCharType.BEGIN);
-        addInstrTextRun(toc, " TOC \\o \"1-3\" \\h \\z \\u ");
+        addInstrTextRun(toc, " TOC \\o \"1-" + (entries.isEmpty() ? 3 : 2) + "\" \\h \\z \\u ");
         addFieldCharRun(toc, STFldCharType.SEPARATE);
-        addTextRun(toc, localizedTocPlaceholder(language), null);
+        if (entries.isEmpty()) {
+            addTextRun(toc, localizedTocPlaceholder(documentLanguage), null);
+        }
+        for (int i = 0; i < entries.size(); i++) {
+            var entry = entries.get(i);
+            if (i > 0) {
+                mainDocumentPart.addObject(toc);
+                toc = WML.createP();
+            }
+            applyParagraphStyle(toc, "TOC" + entry.level());
+            String number = entry.numbered() && !entry.special() ? entry.numeral() + "  " : "";
+            String label = number + entry.title();
+            var target = entry.id() == null ? null : model.anchors().get(entry.id());
+            if (target == null) {
+                addTextRun(toc, label, null);
+            } else {
+                P.Hyperlink link = WML.createPHyperlink();
+                link.setAnchor(target.bookmarkName());
+                P fragment = WML.createP();
+                addTextRun(fragment, label, null);
+                link.getContent().addAll(fragment.getContent());
+                toc.getContent().add(WML.createPHyperlink(link));
+            }
+        }
         addFieldCharRun(toc, STFldCharType.END);
         mainDocumentPart.addObject(toc);
     }
@@ -542,7 +594,21 @@ final class Docx4jWriter {
             return;
         }
         if (block instanceof DocxDocumentModel.FigureBlock figure) {
-            renderBlocks(container, figure.children(), anchors, listLevel);
+            if (hasTemplateStyle("FigurePanel") && figure.children().size() > 1
+                && figure.children().stream().allMatch(this::isImagePanel)) {
+                renderPanels(container, figure.children(), anchors);
+            } else {
+                int start = container.getContent().size();
+                renderBlocks(container, figure.children(), anchors, listLevel);
+                if (hasTemplateStyle("FigureCode")) {
+                    for (Object child : container.getContent().subList(start, container.getContent().size())) {
+                        if (child instanceof P p && p.getPPr() != null && p.getPPr().getPStyle() != null
+                            && "CodeBlock".equals(p.getPPr().getPStyle().getVal())) {
+                            applyParagraphStyle(p, "FigureCode");
+                        }
+                    }
+                }
+            }
             P caption = createStyledParagraph("Caption");
             openBookmark(caption, figure.id(), anchors);
             addTextRun(caption, localizedFigureLabel(documentLanguage) + " ", null);
@@ -689,7 +755,7 @@ final class Docx4jWriter {
         P p = createStyledParagraph("CodeBlock");
         openBookmark(p, literal.id(), anchors);
         for (int i = 0; i < literal.lines().size(); i++) {
-            addTextRun(p, literal.lines().get(i), runProps(10, false, false, "Courier New", null, null));
+            addTextRun(p, literal.lines().get(i), referenceDoc == null ? runProps(10, false, false, "Courier New", null, null) : null);
             if (i + 1 < literal.lines().size()) {
                 addLineBreak(p);
             }
@@ -698,10 +764,73 @@ final class Docx4jWriter {
         addTo(container, p);
     }
 
+    private boolean isImagePanel(DocxDocumentModel.Block block) {
+        return block instanceof DocxDocumentModel.ParagraphBlock p
+            && p.inlines().stream().filter(DocxDocumentModel.InlineImage.class::isInstance).count() == 1;
+    }
+
+    // An odd number of panels starts with a full-width image, followed by pairs.
+    private void renderPanels(ContentAccessor container, List<DocxDocumentModel.Block> panels,
+                              Map<String, DocxDocumentModel.AnchorTarget> anchors) throws Exception {
+        if (panels.size() % 2 == 1 && hasTemplateStyle("FigureLead")) {
+            var lead = (DocxDocumentModel.ParagraphBlock) panels.get(0);
+            renderBlock(container, new DocxDocumentModel.ParagraphBlock(lead.id(), lead.inlines(), "FigureLead"),
+                anchors, 0);
+            panels = panels.subList(1, panels.size());
+        }
+        Tbl table = WML.createTbl();
+        var grid = new TblGrid();
+        for (int i = 0; i < 2; i++) {
+            var col = new TblGridCol();
+            col.setW(BigInteger.valueOf(CONTENT_WIDTH_TWIPS / 2));
+            grid.getGridCol().add(col);
+        }
+        table.setTblGrid(grid);
+        for (int i = 0; i < panels.size();) {
+            Tr row = WML.createTr();
+            row.setTrPr(WML.createTrPr());
+            row.getTrPr().getCnfStyleOrDivIdOrGridBefore()
+                .add(WML.createCTTrPrBaseCantSplit(new BooleanDefaultTrue()));
+            int columns = (panels.size() - i) % 2 == 0 ? 2 : 1;
+            for (int col = 0; col < columns; col++) {
+                Tc cell = WML.createTc();
+                TcPr props = WML.createTcPr();
+                if (columns == 1) {
+                    var span = new TcPrInner.GridSpan();
+                    span.setVal(BigInteger.TWO);
+                    props.setGridSpan(span);
+                }
+                cell.setTcPr(props);
+                P p = createStyledParagraph("FigurePanel");
+                var panel = (DocxDocumentModel.ParagraphBlock) panels.get(i++);
+                openBookmark(p, panel.id(), anchors);
+                for (var item : panel.inlines()) {
+                    if (item instanceof DocxDocumentModel.InlineImage picture) {
+                        var img = picture.image();
+                        double points = parseImageWidthPoints(img.width());
+                        double limit = CONTENT_WIDTH_POINTS / columns - 18;
+                        if (points <= 0 || points > limit) {
+                            img = new DocxDocumentModel.ImageBlock(img.id(), img.resolvedPath(),
+                                img.sourceTarget(), img.altText(), (limit * DEFAULT_IMAGE_DPI / 72) + "px");
+                        }
+                        appendImage(p, img);
+                    } else {
+                        appendInline(p, item, anchors);
+                    }
+                }
+                closePendingBookmark(p);
+                cell.getContent().add(p);
+                row.getContent().add(cell);
+            }
+            table.getContent().add(row);
+        }
+        addTo(container, table);
+    }
+
     private void renderImage(ContentAccessor container,
                              DocxDocumentModel.ImageBlock image,
                              Map<String, DocxDocumentModel.AnchorTarget> anchors) throws Exception {
-        P imageParagraph = WML.createP();
+        P imageParagraph = hasTemplateStyle("FigureImage") ? createStyledParagraph("FigureImage") : WML.createP();
         setParagraphAlignment(imageParagraph, JcEnumeration.CENTER);
         openBookmark(imageParagraph, image.id(), anchors);
         appendImage(imageParagraph, image);
@@ -715,14 +844,20 @@ final class Docx4jWriter {
         }
         Path path = image.resolvedPath();
         boolean vector = path.toString().toLowerCase(Locale.ROOT).endsWith(".svg");
-        byte[] bytes = vector ? DocxSvg.preview(path) : Files.readAllBytes(path);
+        var preview = vector ? DocxSvg.preview(path) : null;
+        byte[] bytes = vector ? preview.png() : Files.readAllBytes(path);
+        String width = image.width();
+        if (vector && (width == null || width.isBlank())) {
+            width = preview.width() + "px";
+        }
         BinaryPartAbstractImage imagePart = BinaryPartAbstractImage.createImagePart(wordPackage, bytes);
-        long[] extent = imageExtent(bytes, image.width());
+        long[] extent = imageExtent(bytes, width);
         int id = sequenceBookmarkFallbackCounter.intValueExact();
         Inline inline = imagePart.createImageInline(path.getFileName().toString(),
             image.altText() != null && !image.altText().isBlank() ? image.altText() : image.sourceTarget(),
             id, id, extent[0], extent[1], false);
-        if (vector) {
+        // Some Office SVG readers ignore clipping, exposing hidden geometry.
+        if (vector && !Files.readString(path).contains("clipPath")) {
             DocxSvg.attach(mainDocumentPart, inline, path, id);
         }
         sequenceBookmarkFallbackCounter = sequenceBookmarkFallbackCounter.add(BigInteger.ONE);
@@ -751,6 +886,11 @@ final class Docx4jWriter {
         tblWidth.setType(TblWidth.TYPE_DXA);
         tblWidth.setW(BigInteger.valueOf(CONTENT_WIDTH_TWIPS));
         tblPr.setTblW(tblWidth);
+        if (hasTemplateStyle("DataTable")) {
+            var style = new org.docx4j.wml.CTTblPrBase.TblStyle();
+            style.setVal("DataTable");
+            tblPr.setTblStyle(style);
+        }
         tbl.setTblPr(tblPr);
         TblGrid grid = new TblGrid();
         int maxColumns = Math.max(maxColumns(table.headerRows()), maxColumns(table.bodyRows()));
@@ -778,6 +918,11 @@ final class Docx4jWriter {
                             int maxColumns) throws Exception {
         for (DocxDocumentModel.TableRowModel row : rows) {
             Tr tr = WML.createTr();
+            if (header) {
+                tr.setTrPr(WML.createTrPr());
+                tr.getTrPr().getCnfStyleOrDivIdOrGridBefore()
+                    .add(WML.createCTTrPrBaseTblHeader(new BooleanDefaultTrue()));
+            }
             for (DocxDocumentModel.TableCellModel cell : row.cells()) {
                 Tc tc = WML.createTc();
                 TcPr tcPr = WML.createTcPr();
@@ -804,10 +949,21 @@ final class Docx4jWriter {
                 if (header && !tc.getContent().isEmpty() && tc.getContent().get(0) instanceof P firstParagraph) {
                     applyParagraphStyle(firstParagraph, "TableHeader");
                 }
+                if (!header && hasTemplateStyle("TableBody")) {
+                    stylePlainParagraphs(tc, "TableBody");
+                }
                 applyCellAlignment(tc, cell.horizontalAlignment());
                 tr.getContent().add(tc);
             }
             tbl.getContent().add(tr);
+        }
+    }
+
+    private void stylePlainParagraphs(Tc cell, String style) {
+        for (Object item : cell.getContent()) {
+            if (item instanceof P p && (p.getPPr() == null || p.getPPr().getPStyle() == null)) {
+                applyParagraphStyle(p, style);
+            }
         }
     }
 
@@ -832,7 +988,16 @@ final class Docx4jWriter {
         width.setType(TblWidth.TYPE_DXA);
         width.setW(BigInteger.valueOf(CONTENT_WIDTH_TWIPS));
         tblPr.setTblW(width);
-        applyTableBorder(tblPr, "9A3412");
+        boolean warning = "warning".equals(admonition.style()) || "caution".equals(admonition.style());
+        String styleId = warning ? "WarningTable" : "AdmonitionTable";
+        boolean styled = hasTemplateStyle(styleId);
+        if (styled) {
+            var style = new org.docx4j.wml.CTTblPrBase.TblStyle();
+            style.setVal(styleId);
+            tblPr.setTblStyle(style);
+        } else {
+            applyTableBorder(tblPr, "9A3412");
+        }
         tbl.setTblPr(tblPr);
         TblGrid grid = new TblGrid();
         TblGridCol col = new TblGridCol();
@@ -844,11 +1009,13 @@ final class Docx4jWriter {
         Tc tc = WML.createTc();
         TcPr tcPr = WML.createTcPr();
         tc.setTcPr(tcPr);
-        applyShading(tcPr, admonitionFill(admonition.style()));
+        if (!styled) {
+            applyShading(tcPr, admonitionFill(admonition.style()));
+        }
         tr.getContent().add(tc);
         tbl.getContent().add(tr);
 
-        P title = createStyledParagraph("AdmonitionTitle");
+        P title = createStyledParagraph(warning && hasTemplateStyle("WarningTitle") ? "WarningTitle" : "AdmonitionTitle");
         openBookmark(title, admonition.id(), anchors);
         addTextRun(title, localizedAdmonitionLabel(admonition.style(), documentLanguage), null);
         if (admonition.title() != null && !admonition.title().isBlank()) {
@@ -857,6 +1024,9 @@ final class Docx4jWriter {
         closePendingBookmark(title);
         tc.getContent().add(title);
         renderBlocks(tc, admonition.children(), anchors, 0);
+        if (hasTemplateStyle("AdmonitionBody")) {
+            stylePlainParagraphs(tc, "AdmonitionBody");
+        }
         addTo(container, tbl);
     }
 

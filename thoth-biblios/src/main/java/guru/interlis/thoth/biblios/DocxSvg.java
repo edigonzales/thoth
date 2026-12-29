@@ -24,7 +24,9 @@ import org.docx4j.openpackaging.parts.relationships.Namespaces;
 final class DocxSvg {
     private DocxSvg() {}
 
-    static byte[] preview(Path path) throws IOException {
+    record Preview(byte[] png, double width) {}
+
+    static Preview preview(Path path) throws IOException {
         var context = LoaderContext.builder().externalResourcePolicy(ResourcePolicy.DENY_ALL).build();
         try (var stream = Files.newInputStream(path)) {
             var svg = new SVGLoader().load(stream, path.toUri(), context);
@@ -45,7 +47,7 @@ final class DocxSvg {
             }
             var output = new ByteArrayOutputStream();
             ImageIO.write(image, "png", output);
-            return output.toByteArray();
+            return new Preview(output.toByteArray(), svg.size().getWidth());
         }
     }
 
