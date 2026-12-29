@@ -9,9 +9,20 @@ public final class BranchConfig {
     private final String name;
     private final String displayVersion;
 
+    private final String revdate;
+
     public BranchConfig(String name, String displayVersion) {
+        this(name, displayVersion, null);
+    }
+
+    public BranchConfig(String name, String displayVersion, String revdate) {
+        this.revdate = revdate;
         this.name = Objects.requireNonNull(name, "branch.name is required");
         this.displayVersion = displayVersion != null ? displayVersion : name;
+    }
+
+    public String revdate() {
+        return revdate;
     }
 
     public String name() {

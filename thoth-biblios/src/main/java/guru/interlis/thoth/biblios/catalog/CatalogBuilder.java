@@ -80,11 +80,6 @@ public final class CatalogBuilder implements AutoCloseable {
             System.out.println("[info] Current local branch: " + localOverride.currentBranch());
         }
 
-        GitSourceResolver resolver = new GitSourceResolver(workRoot);
-        resolvers.add(resolver);
-
-        resolver.resolve(source.url(), source.id(), fetchEnabled);
-
         List<ComponentVersion> versions = new ArrayList<>();
         boolean usedLocalWorkingTree = false;
 
@@ -95,6 +90,14 @@ public final class CatalogBuilder implements AutoCloseable {
                 versionWorkTree = localOverride.sourceRoot();
                 usedLocalWorkingTree = true;
             } else {
+                // Exporters and the HTML asset copier read source files after catalog creation.
+                // Keep every version available until generation has finished.
+                Path cache = source.branches().size() == 1 ? workRoot
+                    : workRoot.resolve("versions").resolve(java.util.UUID.nameUUIDFromBytes(
+                        branch.name().getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString());
+                GitSourceResolver resolver = new GitSourceResolver(cache);
+                resolvers.add(resolver);
+                resolver.resolve(source.url(), source.id(), fetchEnabled);
                 if (!resolver.branchExists(branch.name())) {
                     System.err.println("[warn] Branch '" + branch.name() + "' not found in " + source.id() + ", skipping");
                     continue;

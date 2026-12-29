@@ -14,6 +14,13 @@
     initialChapterId=(initialChapterId)!"">
     <article class="doc-page">
         <h1>${page.title}</h1>
+        <#if downloads?has_content>
+        <nav class="document-downloads" aria-label="Downloads">
+            <#list downloads as format, href>
+            <a href="${href?html}" download>${format}</a>
+            </#list>
+        </nav>
+        </#if>
         <#if (showEditLink)!false && (editUrl?? || sourceUrl??)>
         <div class="page-actions">
             <#if editUrl??>

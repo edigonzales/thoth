@@ -96,6 +96,8 @@ public final class BibliosSiteGenerator implements AutoCloseable {
     private final Path outputRoot;
     private final Path configDirectory;
     private WebComponents components;
+    private Map<ComponentVersion, Path> pdfFiles = Map.of();
+    private Map<ComponentVersion, Path> docxFiles = Map.of();
     private final Map<String,List<String>> modulePaths = new java.util.HashMap<>();
     private final Path templateOverrideRoot;
     private final Path assetOverrideRoot;
@@ -196,6 +198,11 @@ public final class BibliosSiteGenerator implements AutoCloseable {
         }
         Files.createDirectories(outputRoot);
 
+        pdfFiles = generatePdf && (isGlobalPdfEnabled() || hasSourceLevelPdfEnablement())
+            ? new BibliosPdfGenerator(config, catalog, outputRoot).generateFiles(selectedPdfVersions) : Map.of();
+        docxFiles = generateDocx && (isGlobalDocxEnabled() || hasSourceLevelDocxEnablement())
+            ? new BibliosDocxGenerator(config, catalog, outputRoot).generateFiles(selectedDocxVersions) : Map.of();
+
         if (generateHtml) {
             // Copy site assets
             copyAssets();
@@ -215,13 +222,6 @@ public final class BibliosSiteGenerator implements AutoCloseable {
 
             // Generate search index
             generateSearchIndex();
-        }
-
-        if (generatePdf && (isGlobalPdfEnabled() || hasSourceLevelPdfEnablement())) {
-            new BibliosPdfGenerator(config, catalog, outputRoot).generate(selectedPdfVersions);
-        }
-        if (generateDocx && (isGlobalDocxEnabled() || hasSourceLevelDocxEnablement())) {
-            new BibliosDocxGenerator(config, catalog, outputRoot).generate(selectedDocxVersions);
         }
 
         System.out.println("[info] Site generation complete.");
@@ -363,6 +363,14 @@ public final class BibliosSiteGenerator implements AutoCloseable {
         }
 
         Map<String, Object> model = createCommonModel(outputFile);
+        Map<String, String> downloads = new LinkedHashMap<>();
+        if (pdfFiles.containsKey(version)) {
+            downloads.put("PDF", normalizeSourcePath(pageDir.relativize(pdfFiles.get(version))));
+        }
+        if (docxFiles.containsKey(version)) {
+            downloads.put("DOCX", normalizeSourcePath(pageDir.relativize(docxFiles.get(version))));
+        }
+        model.put("downloads", downloads);
         model.put("page", view.pageModel(page, contentHtml));
         model.put("currentComponentId", component.id());
         model.put("currentVersionStr", version.version());

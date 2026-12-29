@@ -43,6 +43,11 @@ public final class BibliosPdfGenerator {
     }
 
     public void generate(Set<String> selectedVersions) throws IOException {
+        generateFiles(selectedVersions);
+    }
+
+    Map<ComponentVersion, Path> generateFiles(Set<String> selectedVersions) throws IOException {
+        Map<ComponentVersion, Path> files = new LinkedHashMap<>();
         Set<String> filters = normalizeFilters(selectedVersions);
         Set<String> unmatched = new HashSet<>(filters);
         try (AsciidoctorRenderer renderer = new AsciidoctorRenderer(true)) {
@@ -61,21 +66,30 @@ public final class BibliosPdfGenerator {
                         continue;
                     }
                     markMatched(component, version, unmatched);
-                    generateVersionPdf(component, version, source, effective, renderer);
+                    Path file = generateVersionPdf(component, version, source, effective, renderer);
+                    if (file != null && Files.size(file) > 0) {
+                        files.put(version, file);
+                    }
                 }
             }
         }
         for (String missing : unmatched) {
             System.err.println("[warn] No PDF version matched filter: " + missing);
         }
+        return files;
     }
 
-    private void generateVersionPdf(DocComponent component,
+    private Path generateVersionPdf(DocComponent component,
                                     ComponentVersion version,
                                     SourceConfig source,
                                     EffectivePdfConfig effective,
                                     AsciidoctorRenderer renderer) throws IOException {
-        Map<String, Object> sourceRenderAttributes = resolveSourceRenderAttributes(source, version);
+        Map<String, Object> sourceRenderAttributes = new LinkedHashMap<>(resolveSourceRenderAttributes(source, version));
+        for (var branch : source.branches()) {
+            if (branch.name().equals(version.version()) && branch.revdate() != null) {
+                sourceRenderAttributes.put("revdate", branch.revdate());
+            }
+        }
         Path versionRoot = outputRoot.resolve(component.id()).resolve(version.version());
         Files.createDirectories(versionRoot);
 
@@ -91,12 +105,12 @@ public final class BibliosPdfGenerator {
                 effective.requires()
             );
             System.out.println("[pdf] " + component.id() + "/" + version.version() + " -> " + outputRoot.relativize(outputFile));
-            return;
+            return outputFile;
         }
 
         if (version.pages().isEmpty()) {
             System.err.println("[warn] No pages found for " + component.id() + "/" + version.version() + ", skipping PDF generation.");
-            return;
+            return null;
         }
 
         Path temporaryMaster = createAggregateMaster(component, version);
@@ -110,6 +124,7 @@ public final class BibliosPdfGenerator {
                 effective.requires()
             );
             System.out.println("[pdf] " + component.id() + "/" + version.version() + " -> " + outputRoot.relativize(outputFile));
+            return outputFile;
         } finally {
             Files.deleteIfExists(temporaryMaster);
         }

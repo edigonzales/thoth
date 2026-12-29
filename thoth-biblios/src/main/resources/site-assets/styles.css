@@ -629,6 +629,19 @@ body[data-single-page-mode="true"] .sidebar-nav .nav-toggle-chevron--leaf {
 }
 
 /* Doc Page */
+.document-downloads {
+    display: flex;
+    gap: 1.2rem;
+    margin: -0.5rem 0 1.5rem;
+    font: 600 1rem var(--font-chapter-headings);
+}
+.document-downloads a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.document-downloads a::before { content: "↓ "; }
+
 .doc-page h1 {
     font-family: var(--font-chapter-headings);
     font-weight: var(--font-weight-chapter-headings);

@@ -353,7 +353,8 @@ public final class BibliosConfigParser {
             Map<String, Object> branchMap = branchesList.get(i);
             branches.add(new BranchConfig(
                 getString(branchMap, "name"),
-                (String) branchMap.get("display_version")
+                (String) branchMap.get("display_version"),
+                (String) branchMap.get("revdate")
             ));
         }
 

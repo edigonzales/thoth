@@ -142,6 +142,7 @@ class BibliosArtifactIntegrationTest {
                       display_version: Latest
                     - name: v1.x
                       display_version: Version 1.x
+                      revdate: Release 42
                   start_path: docs
                   default_version: main
                   navigation:
@@ -152,6 +153,14 @@ class BibliosArtifactIntegrationTest {
         try (CatalogBuilder builder = new CatalogBuilder(config, workRoot)) {
             SiteCatalog catalog = builder.build();
             try (BibliosSiteGenerator generator = new BibliosSiteGenerator(config, catalog, outputRoot)) {
+                assertEquals("Release 42", config.content().sources().get(0).branches().get(1).revdate());
+                var versions = catalog.findById("mydocs").versions();
+                for (var version : versions) {
+                    var guide = version.pages().stream().filter(page -> page.sourcePath().endsWith("guide.adoc"))
+                        .findFirst().orElseThrow();
+                    String source = Files.readString(Path.of(java.net.URI.create(guide.sourceUri())));
+                    assertEquals(version.version().equals("v1.x"), source.contains("User Guide (v1.x)"));
+                }
                 generator.generate(false, Set.of());
             }
         }
@@ -160,6 +169,7 @@ class BibliosArtifactIntegrationTest {
         assertTrue(Files.exists(outputRoot.resolve("mydocs/v1.x/index.html")));
         assertFalse(Files.exists(outputRoot.resolve("mydocs/main/mydocs-main.pdf")));
         assertFalse(Files.exists(outputRoot.resolve("mydocs/v1.x/mydocs-v1.x.pdf")));
+        assertFalse(Files.readString(outputRoot.resolve("mydocs/main/index.html")).contains("document-downloads"));
 
         try (CatalogBuilder builder = new CatalogBuilder(config, workRoot)) {
             SiteCatalog catalog = builder.build();
@@ -170,6 +180,8 @@ class BibliosArtifactIntegrationTest {
 
         assertFalse(Files.exists(outputRoot.resolve("mydocs/main/mydocs-main.pdf")));
         assertTrue(Files.exists(outputRoot.resolve("mydocs/v1.x/mydocs-v1.x.pdf")));
+        assertFalse(Files.readString(outputRoot.resolve("mydocs/main/index.html")).contains("document-downloads"));
+        assertTrue(Files.readString(outputRoot.resolve("mydocs/v1.x/index.html")).contains("href=\"mydocs-v1.x.pdf\" download"));
     }
 
     @Test
@@ -347,6 +359,9 @@ class BibliosArtifactIntegrationTest {
         assertTrue(Files.exists(outputRoot.resolve("mydocs/main/index.html")));
         assertTrue(Files.exists(outputRoot.resolve("mydocs/main/mydocs-main.pdf")));
         assertTrue(Files.exists(outputRoot.resolve("mydocs/main/mydocs-main.docx")));
+        String html = Files.readString(outputRoot.resolve("mydocs/main/index.html"));
+        assertTrue(html.contains("href=\"mydocs-main.pdf\" download"));
+        assertTrue(html.contains("href=\"mydocs-main.docx\" download"));
     }
 
     @Test

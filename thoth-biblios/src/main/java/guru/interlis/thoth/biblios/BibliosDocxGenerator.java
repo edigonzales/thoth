@@ -40,6 +40,11 @@ public final class BibliosDocxGenerator {
     }
 
     public void generate(Set<String> selectedVersions) throws IOException {
+        generateFiles(selectedVersions);
+    }
+
+    Map<ComponentVersion, Path> generateFiles(Set<String> selectedVersions) throws IOException {
+        Map<ComponentVersion, Path> files = new LinkedHashMap<>();
         Set<String> filters = normalizeFilters(selectedVersions);
         Set<String> unmatched = new HashSet<>(filters);
         try (AsciidoctorRenderer renderer = new AsciidoctorRenderer(true)) {
@@ -58,16 +63,20 @@ public final class BibliosDocxGenerator {
                         continue;
                     }
                     markMatched(component, version, unmatched);
-                    generateVersionDocx(component, version, source, effective, renderer);
+                    Path file = generateVersionDocx(component, version, source, effective, renderer);
+                    if (file != null && Files.size(file) > 0) {
+                        files.put(version, file);
+                    }
                 }
             }
         }
         for (String missing : unmatched) {
             System.err.println("[warn] No DOCX version matched filter: " + missing);
         }
+        return files;
     }
 
-    private void generateVersionDocx(DocComponent component,
+    private Path generateVersionDocx(DocComponent component,
                                      ComponentVersion version,
                                      SourceConfig source,
                                      EffectiveDocxConfig effective,
@@ -83,7 +92,7 @@ public final class BibliosDocxGenerator {
         if (renderSource == null) {
             if (version.pages().isEmpty()) {
                 System.err.println("[warn] No pages found for " + component.id() + "/" + version.version() + ", skipping DOCX generation.");
-                return;
+                return null;
             }
             renderSource = createAggregateMaster(component, version);
             temporary = true;
@@ -103,6 +112,7 @@ public final class BibliosDocxGenerator {
                 effective.features()
             ).write(model, outputFile);
             System.out.println("[docx] " + component.id() + "/" + version.version() + " -> " + outputRoot.relativize(outputFile));
+            return outputFile;
         } finally {
             if (temporary) {
                 Files.deleteIfExists(renderSource);
