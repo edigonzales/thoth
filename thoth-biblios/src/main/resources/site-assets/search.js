@@ -105,44 +105,27 @@
     const scopeInput = document.getElementById("search-scope-input");
     const componentInput = document.getElementById("search-component-input");
     const versionInput = document.getElementById("search-version-input");
-    const scopeCheckbox = document.getElementById("search-scope-active");
-    const form = scopeInput ? scopeInput.form : null;
-
-    if (!scopeInput || !componentInput || !versionInput || !scopeCheckbox) {
+    const activeOption = scopeInput?.querySelector('option[value="active"]');
+    if (!activeOption || !componentInput || !versionInput) {
       return;
     }
 
-    const currentContext = readCurrentDocContext();
-    const scopeContext = resolveScopeContext(searchState, currentContext);
-    const hasScopeContext = !!(scopeContext.component && scopeContext.version);
-    scopeCheckbox.disabled = !hasScopeContext;
-
-    if (hasScopeContext &&
-        searchState.scope === SEARCH_SCOPE_ACTIVE &&
-        searchState.component === scopeContext.component &&
-        searchState.version === scopeContext.version) {
-      scopeCheckbox.checked = true;
-    } else {
-      scopeCheckbox.checked = false;
-    }
+    const context = resolveScopeContext(searchState, readCurrentDocContext());
+    const hasContext = !!(context.component && context.version);
+    activeOption.disabled = !hasContext;
+    const matchesContext = hasContext &&
+      searchState.component === context.component && searchState.version === context.version;
+    scopeInput.value = matchesContext ? searchState.scope : SEARCH_SCOPE_GLOBAL;
 
     const applyScope = () => {
-      if (!scopeCheckbox.disabled && scopeCheckbox.checked) {
-        scopeInput.value = SEARCH_SCOPE_ACTIVE;
-        componentInput.value = scopeContext.component;
-        versionInput.value = scopeContext.version;
-      } else {
-        scopeInput.value = SEARCH_SCOPE_GLOBAL;
-        componentInput.value = "";
-        versionInput.value = "";
-      }
+      const active = hasContext && scopeInput.value === SEARCH_SCOPE_ACTIVE;
+      componentInput.value = active ? context.component : "";
+      versionInput.value = active ? context.version : "";
     };
 
     applyScope();
-    scopeCheckbox.addEventListener("change", applyScope);
-    if (form) {
-      form.addEventListener("submit", applyScope);
-    }
+    scopeInput.addEventListener("change", applyScope);
+    scopeInput.form?.addEventListener("submit", applyScope);
   }
 
   function renderMessage(container, message) {
@@ -998,6 +981,8 @@
     const searchState = parseSearchState();
     syncSearchFormState(searchState);
     syncStickyOffsets();
+    // The navbar font can change whether the search fits on the first row.
+    document.fonts?.ready.then(syncStickyOffsets);
     window.addEventListener("resize", syncStickyOffsets);
     window.addEventListener("hashchange", syncStickyOffsets);
     initSearchPage(searchState);

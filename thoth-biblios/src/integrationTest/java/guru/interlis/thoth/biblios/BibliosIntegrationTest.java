@@ -10,6 +10,7 @@ import guru.interlis.thoth.biblios.catalog.ComponentVersion;
 import guru.interlis.thoth.biblios.fixture.TestRepoBuilder;
 import guru.interlis.thoth.biblios.fixture.BibliosConfigBuilder;
 import org.eclipse.jgit.api.Git;
+import org.jsoup.Jsoup;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -133,9 +134,10 @@ class BibliosIntegrationTest {
         assertTrue(homePage.contains("class=\"brand-logo\""));
         assertTrue(homePage.contains("src=\"./site-assets/site-logo.svg\""));
         assertTrue(homePage.contains("action=\"./search/\""));
-        assertTrue(homePage.contains("id=\"search-scope-active\""));
-        assertTrue(homePage.contains("id=\"search-scope-input\""));
-        assertTrue(homePage.contains("name=\"scope\""));
+        var homeScope = Jsoup.parse(homePage).expectFirst("form.search-form select[name=scope]");
+        assertEquals("Search scope", homeScope.attr("aria-label"));
+        assertEquals("All documents", homeScope.expectFirst("option[value=global]").text());
+        assertEquals("This edition", homeScope.expectFirst("option[value=active][disabled]").text());
         assertTrue(homePage.contains("name=\"component\""));
         assertTrue(homePage.contains("name=\"version\""));
         assertTrue(homePage.contains("class=\"component-card-default-link\""));
@@ -148,14 +150,17 @@ class BibliosIntegrationTest {
         String searchPage = Files.readString(outputRoot.resolve("search/index.html"));
         assertTrue(searchPage.contains("id=\"search-results\""));
         assertTrue(searchPage.contains("data-search-language-mode=\"multilingual_safe\""));
-        assertTrue(searchPage.contains("id=\"search-scope-active\""));
-        assertTrue(searchPage.contains("id=\"search-scope-input\""));
+        assertNotNull(Jsoup.parse(searchPage).selectFirst("select#search-scope-input[name=scope]"));
 
         String indexPage = Files.readString(outputRoot.resolve("mydocs/main/index.html"));
         assertTrue(indexPage.contains("Welcome"));
         assertFalse(indexPage.contains("class=\"nav-toggle\""));
         assertTrue(indexPage.contains("data-current-component-id=\"mydocs\""));
         assertTrue(indexPage.contains("data-current-version=\"main\""));
+        var form = Jsoup.parse(indexPage).expectFirst("form.search-form");
+        assertFalse(form.expectFirst("select[name=scope] option[value=active]").hasAttr("disabled"));
+        assertEquals("mydocs", form.expectFirst("input[name=component]").val());
+        assertEquals("main", form.expectFirst("input[name=version]").val());
 
         String styles = Files.readString(outputRoot.resolve("site-assets/styles.css"));
         assertTrue(styles.contains(".content {"));

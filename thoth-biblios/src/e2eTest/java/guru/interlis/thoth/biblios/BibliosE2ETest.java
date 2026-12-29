@@ -90,9 +90,8 @@ class BibliosE2ETest {
         assertions.assertFileExists("site-assets/site-logo.svg");
         assertions.assertFileContains("index.html", "class=\"brand-logo\"");
         assertions.assertFileContains("index.html", "src=\"./site-assets/site-logo.svg\"");
-        assertions.assertFileContains("site-assets/styles.css", ".brand-logo {");
-        assertions.assertFileContains("site-assets/styles.css", "width: 36px;");
-        assertions.assertFileContains("site-assets/styles.css", "height: 36px;");
+        assertions.assertFileContains("site-assets/styles.css",
+            ".brand-logo {\n    width: 30px;\n    height: 30px;");
         assertEquals(logoFile.toAbsolutePath().normalize().toString(), config.site().logo());
         assertions.assertFileContains("site-assets/styles.css",
             ".doc-content ul li + li,\n" +

@@ -66,72 +66,75 @@
 <body data-search-language-mode="${searchLanguageMode}" data-single-page-mode="${singlePageMode?string('true', 'false')}" data-initial-chapter-id="${initialChapterId}" data-current-component-id="${(currentComponentId)!""}" data-current-version="${(currentVersionStr)!""}" data-site-root-href="${siteRootHref}" data-search-index-url="${searchIndexUrl}">
     <header class="site-header">
         <div class="header-content">
-            <a href="${siteRootHref}" class="site-title">
-                <#if siteLogo?has_content>
-                    <img src="${siteLogo}" alt="${siteTitle} logo" class="brand-logo">
-                </#if>
-                <span class="site-title-text">${siteTitle}</span>
-            </a>
-            <#if docSwitcher?has_content>
-                <nav class="doc-switcher">
-                    <label for="doc-switch">Documentation:</label>
-                    <select id="doc-switch" onchange="window.location.href=this.value">
-                        <option value="" disabled <#if !currentComponentId?has_content>selected</#if>>Select documentation</option>
-                        <#local selectedDocSeen = false>
-                        <#list docSwitcher as entry>
-                            <#if entry.documents??>
-                                <optgroup label="${entry.title?html}">
-                                <#local documents = entry.documents>
-                            <#else>
-                                <#local documents = [entry]>
-                            </#if>
-                            <#list documents as doc>
-                                <#local selectDoc = !selectedDocSeen && currentComponentId?has_content && currentComponentId == doc.id>
-                                <option value="${basePath}/${doc.id}/${doc.defaultVersion}/"<#if selectDoc> selected</#if>>${doc.displayName?html}</option>
-                                <#if selectDoc><#local selectedDocSeen = true></#if>
+            <#local german = locale?trim?lower_case?replace("_", "-")?keep_before("-") == "de">
+            <div class="header-main">
+                <a href="${siteRootHref}" class="site-title">
+                    <#if siteLogo?has_content>
+                        <img src="${siteLogo}" alt="" class="brand-logo" width="30" height="30">
+                    </#if>
+                    <span class="site-title-text">${siteTitle}</span>
+                </a>
+                <#if docSwitcher?has_content || versionSwitcher?has_content>
+                <nav class="doc-switcher" aria-label="${german?then('Dokumentation und Version', 'Documentation and version')}">
+                    <#if docSwitcher?has_content>
+                        <select id="doc-switch" aria-label="${german?then('Dokumentation', 'Documentation')}" onchange="window.location.href=this.value">
+                            <option value="" disabled <#if !currentComponentId?has_content>selected</#if>>${german?then("Dokumentation wählen", "Select documentation")}</option>
+                            <#local selectedDocSeen = false>
+                            <#list docSwitcher as entry>
+                                <#if entry.documents??>
+                                    <optgroup label="${entry.title?html}">
+                                    <#local documents = entry.documents>
+                                <#else>
+                                    <#local documents = [entry]>
+                                </#if>
+                                <#list documents as doc>
+                                    <#local selectDoc = !selectedDocSeen && currentComponentId?has_content && currentComponentId == doc.id>
+                                    <option value="${basePath}/${doc.id}/${doc.defaultVersion}/"<#if selectDoc> selected</#if>>${doc.displayName?html}</option>
+                                    <#if selectDoc><#local selectedDocSeen = true></#if>
+                                </#list>
+                                <#if entry.documents??></optgroup></#if>
                             </#list>
-                            <#if entry.documents??></optgroup></#if>
-                        </#list>
-                    </select>
+                        </select>
+                    </#if>
+                    <#if versionSwitcher?has_content>
+                        <select id="version-switch" aria-label="Version" onchange="window.location.href=this.value">
+                            <option disabled>Version</option>
+                            <#list versionSwitcher as ver>
+                                <option value="${basePath}${ver.route}"
+                                    <#if currentVersionStr == ver.version>selected</#if>>
+                                    ${ver.displayVersion}
+                                </option>
+                            </#list>
+                        </select>
+                    </#if>
                 </nav>
-            </#if>
-            <#if versionSwitcher?has_content>
-                <nav class="version-switcher">
-                    <label for="version-switch">Version:</label>
-                    <select id="version-switch" onchange="window.location.href=this.value">
-                        <option disabled>Version</option>
-                        <#list versionSwitcher as ver>
-                            <option value="${basePath}${ver.route}"
-                                <#if currentVersionStr == ver.version>selected</#if>>
-                                ${ver.displayVersion}
-                            </option>
-                        </#list>
-                    </select>
-                </nav>
-            </#if>
-            <#assign currentSearchComponent = (currentComponentId)!"" >
-            <#assign currentSearchVersion = (currentVersionStr)!"" >
-            <#assign hasActiveSearchContext = currentSearchComponent?has_content && currentSearchVersion?has_content>
+                </#if>
+                <#if (showLogin!false)>
+                <a class="login-link" href="${(loginUrl!'/login')?html}">${german?then("Anmelden", "Sign in")}</a>
+                </#if>
+                <#if (showLogout!false)>
+                <form class="logout-form" action="${logoutUrl!'/logout'}" method="post">
+                    <input type="hidden" name="${csrfParameterName!'_csrf'}" value="${csrfToken!''}">
+                    <button type="submit" class="logout-button">${german?then("Abmelden", "Sign out")}</button>
+                </form>
+                </#if>
+            </div>
+            <#local hasActiveSearchContext = currentComponentId?has_content && currentVersionStr?has_content>
             <form class="search-form" action="${searchPageHref}" method="get" role="search">
-                <!--<label for="search-input">Search:</label>-->
-                <input id="search-input" type="search" name="q" value="${searchQuery}" placeholder="Search documentation">
-                <input id="search-scope-input" type="hidden" name="scope" value="global">
-                <input id="search-component-input" type="hidden" name="component" value="${currentSearchComponent}">
-                <input id="search-version-input" type="hidden" name="version" value="${currentSearchVersion}">
-                <label for="search-scope-active" class="search-scope-toggle<#if !hasActiveSearchContext> is-disabled</#if>">
-                    <input id="search-scope-active" type="checkbox"<#if !hasActiveSearchContext> disabled</#if>>
-                    <span>Active doc</span>
-                </label>
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="10.5" cy="10.5" r="7.5"/>
+                    <path d="M16 16l5 5"/>
+                </svg>
+                <input id="search-input" type="search" name="q" value="${searchQuery}"
+                       aria-label="${german?then('Dokumentation durchsuchen', 'Search documentation')}"
+                       placeholder="${german?then('Suchen …', 'Search …')}">
+                <select id="search-scope-input" name="scope" aria-label="${german?then('Suchbereich', 'Search scope')}">
+                    <option value="global">${german?then("Alle Dokumente", "All documents")}</option>
+                    <option value="active"<#if !hasActiveSearchContext> disabled</#if>>${german?then("Diese Ausgabe", "This edition")}</option>
+                </select>
+                <input id="search-component-input" type="hidden" name="component" value="${currentComponentId}">
+                <input id="search-version-input" type="hidden" name="version" value="${currentVersionStr}">
             </form>
-            <#if (showLogin!false)>
-            <a class="login-link" href="${(loginUrl!'/login')?html}">Sign in</a>
-            </#if>
-            <#if (showLogout!false)>
-            <form class="logout-form" action="${logoutUrl!'/logout'}" method="post">
-                <input type="hidden" name="${csrfParameterName!'_csrf'}" value="${csrfToken!''}">
-                <button type="submit" class="logout-button">Sign out</button>
-            </form>
-            </#if>
         </div>
     </header>
 

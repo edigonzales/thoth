@@ -278,7 +278,7 @@ content:
 | `title` | Yes | Title of the documentation portal (shown on start page and in headers) |
 | `url` | No | Base URL of the published site (for reference, not yet used in routing) |
 | `logo` | No | Logo shown before the site title in the header (`36x36`). Supports URL or local file path. Relative local paths are resolved relative to `biblios.yml`. |
-| `default_language` | No | Language code (e.g., `en`, `de`). Default: `en` |
+| `default_language` | No | Language code (e.g., `en`, `de`). The header uses German for `de` and regional variants such as `de-CH`, and English otherwise. Default: `en` |
 
 If `site.logo` points to a local file that does not exist, the build fails with a configuration error.
 
@@ -842,7 +842,7 @@ content:
 
 Biblios provides a client-side search experience with:
 - Header search field on all pages
-- Scope toggle in the header (`global` or `active docs version`)
+- Search scope menu inside the search field. **All documents** searches across versions. **This edition** limits results to the current document and version.
 - Dedicated search page at `/search/`
 - Global `search-index.json` covering all sources and versions
 - Lunr-based ranking in the browser
