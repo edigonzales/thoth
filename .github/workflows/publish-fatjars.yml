@@ -61,7 +61,7 @@ jobs:
       - name: Publish fatjars to Maven repository (snapshot only)
         if: steps.version.outputs.is_snapshot == 'true'
         env:
-          MAVEN_REPOSITORY_URL: ${{ secrets.MAVEN_REPOSITORY_URL }}
+          MAVEN_REPOSITORY_URL: https://jars.interlis.guru/snapshots/
           MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.MAVEN_PASSWORD }}
         run: ./gradlew --no-daemon :thoth-blog:publish :thoth-biblios:publish
