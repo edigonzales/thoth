@@ -213,6 +213,11 @@ final class Docx4jWriter {
         ensureParagraphStyle(styleDefinitionsPart, "TableHeader", "Table Header", "Normal", null, 10, true, false, false);
         ensureParagraphStyle(styleDefinitionsPart, "TableCaption", "Table Caption", "Caption", null, 9, false, true, false);
 
+        ensureParagraphStyle(styleDefinitionsPart, "Keypoint", "Keypoint", "Normal", null, 11, false, false, false);
+        ensureParagraphStyle(styleDefinitionsPart, "KeypointSmall", "Keypoint Small", "Keypoint", null, 9, false, false, false);
+        ensureParagraphStyle(styleDefinitionsPart, "Small", "Small", "Normal", null, 9, false, false, false);
+        ensureParagraphStyle(styleDefinitionsPart, "DiscreteHeading", "Discrete Heading", "Normal", null, 13, true, false, false);
+        ensureParagraphStyle(styleDefinitionsPart, "CodeCallout", "Code Callout", "Normal", null, 10, false, false, false);
         ensureCharacterDefaults(styleDefinitionsPart, language);
     }
 
@@ -509,7 +514,7 @@ final class Docx4jWriter {
             return;
         }
         if (block instanceof DocxDocumentModel.ParagraphBlock paragraph) {
-            P p = WML.createP();
+            P p = paragraph.style() == null ? WML.createP() : createStyledParagraph(paragraph.style());
             openBookmark(p, paragraph.id(), anchors);
             appendInlines(p, paragraph.inlines(), anchors);
             closePendingBookmark(p);
@@ -536,6 +541,18 @@ final class Docx4jWriter {
             renderLiteral(container, literal, anchors);
             return;
         }
+        if (block instanceof DocxDocumentModel.FigureBlock figure) {
+            renderBlocks(container, figure.children(), anchors, listLevel);
+            P caption = createStyledParagraph("Caption");
+            openBookmark(caption, figure.id(), anchors);
+            addTextRun(caption, localizedFigureLabel(documentLanguage) + " ", null);
+            addSimpleField(caption, DocxFieldSupport.seqInstruction("Figure"), Integer.toString(figure.number()));
+            closePendingBookmark(caption);
+            addTextRun(caption, ". ", null);
+            appendInlines(caption, figure.caption(), anchors);
+            addTo(container, caption);
+            return;
+        }
         if (block instanceof DocxDocumentModel.ImageBlock image) {
             renderImage(container, image, anchors);
             return;
@@ -549,7 +566,9 @@ final class Docx4jWriter {
             return;
         }
         if (block instanceof DocxDocumentModel.OpenBlock open) {
+            int start = container.getContent().size();
             renderBlocks(container, open.children(), anchors, listLevel);
+            bookmarkFirstParagraph(container, start, open.id(), anchors);
             return;
         }
         if (block instanceof DocxDocumentModel.ExampleBlock example) {
@@ -657,9 +676,8 @@ final class Docx4jWriter {
                                 List<DocxDocumentModel.CalloutDefinition> callouts,
                                 Map<String, DocxDocumentModel.AnchorTarget> anchors) throws Exception {
         for (DocxDocumentModel.CalloutDefinition callout : callouts) {
-            P p = createStyledParagraph("ListNumber");
-            applyNumbering(p, decimalNumId, 0);
-            appendInlines(p, List.of(new DocxDocumentModel.TextInline(callout.number() + ". ")), anchors);
+            P p = createStyledParagraph("CodeCallout");
+            addTextRun(p, "(" + callout.number() + ") ", null);
             appendInlines(p, callout.description(), anchors);
             addTo(container, p);
         }
@@ -685,42 +703,40 @@ final class Docx4jWriter {
                              Map<String, DocxDocumentModel.AnchorTarget> anchors) throws Exception {
         P imageParagraph = WML.createP();
         setParagraphAlignment(imageParagraph, JcEnumeration.CENTER);
-        if (image.resolvedPath() != null && Files.exists(image.resolvedPath()) && Files.isRegularFile(image.resolvedPath())) {
-            byte[] bytes = Files.readAllBytes(image.resolvedPath());
-            BinaryPartAbstractImage imagePart = BinaryPartAbstractImage.createImagePart(wordPackage, bytes);
-            long[] extent = imageExtent(image.resolvedPath(), image.width());
-            Inline inline = imagePart.createImageInline(
-                image.resolvedPath().getFileName().toString(),
-                image.altText() != null && !image.altText().isBlank() ? image.altText() : image.sourceTarget(),
-                sequenceBookmarkFallbackCounter.longValue(),
-                sequenceBookmarkFallbackCounter.intValue(),
-                extent[0],
-                extent[1],
-                false
-            );
-            sequenceBookmarkFallbackCounter = sequenceBookmarkFallbackCounter.add(BigInteger.ONE);
-            Drawing drawing = WML.createDrawing();
-            drawing.getAnchorOrInline().add(inline);
-            R run = WML.createR();
-            run.getContent().add(WML.createRDrawing(drawing));
-            imageParagraph.getContent().add(run);
-        } else {
-            addTextRun(imageParagraph, "[Image: " + image.sourceTarget() + "]", null);
-        }
+        openBookmark(imageParagraph, image.id(), anchors);
+        appendImage(imageParagraph, image);
+        closePendingBookmark(imageParagraph);
         addTo(container, imageParagraph);
+    }
 
-        P caption = createStyledParagraph("Caption");
-        openBookmark(caption, image.id(), anchors);
-        addTextRun(caption, localizedFigureLabel(documentLanguage) + " ", null);
-        addSimpleField(caption, DocxFieldSupport.seqInstruction("Figure"), "1");
-        addTextRun(caption, ": " + (!image.caption().isBlank() ? image.caption() : defaultFigureCaption(documentLanguage)), null);
-        closePendingBookmark(caption);
-        addTo(container, caption);
+    private void appendImage(P imageParagraph, DocxDocumentModel.ImageBlock image) throws Exception {
+        if (image.resolvedPath() == null || !Files.isRegularFile(image.resolvedPath())) {
+            throw new IOException("Missing DOCX image: " + image.sourceTarget());
+        }
+        Path path = image.resolvedPath();
+        boolean vector = path.toString().toLowerCase(Locale.ROOT).endsWith(".svg");
+        byte[] bytes = vector ? DocxSvg.preview(path) : Files.readAllBytes(path);
+        BinaryPartAbstractImage imagePart = BinaryPartAbstractImage.createImagePart(wordPackage, bytes);
+        long[] extent = imageExtent(bytes, image.width());
+        int id = sequenceBookmarkFallbackCounter.intValueExact();
+        Inline inline = imagePart.createImageInline(path.getFileName().toString(),
+            image.altText() != null && !image.altText().isBlank() ? image.altText() : image.sourceTarget(),
+            id, id, extent[0], extent[1], false);
+        if (vector) {
+            DocxSvg.attach(mainDocumentPart, inline, path, id);
+        }
+        sequenceBookmarkFallbackCounter = sequenceBookmarkFallbackCounter.add(BigInteger.ONE);
+        Drawing drawing = WML.createDrawing();
+        drawing.getAnchorOrInline().add(inline);
+        R run = WML.createR();
+        run.getContent().add(WML.createRDrawing(drawing));
+        imageParagraph.getContent().add(run);
     }
 
     private void renderTable(ContentAccessor container,
                              DocxDocumentModel.TableBlock table,
                              Map<String, DocxDocumentModel.AnchorTarget> anchors) throws Exception {
+        int start = container.getContent().size();
         if (table.caption() != null && !table.caption().isBlank()) {
             P caption = createStyledParagraph("TableCaption");
             openBookmark(caption, table.id(), anchors);
@@ -750,6 +766,9 @@ final class Docx4jWriter {
         appendRows(tbl, table.headerRows(), anchors, true, maxColumns);
         appendRows(tbl, table.bodyRows(), anchors, false, maxColumns);
         addTo(container, tbl);
+        if (table.caption() == null || table.caption().isBlank()) {
+            bookmarkFirstParagraph(container, start, table.id(), anchors);
+        }
     }
 
     private void appendRows(Tbl tbl,
@@ -845,12 +864,14 @@ final class Docx4jWriter {
                                DocxDocumentModel.ExampleBlock example,
                                Map<String, DocxDocumentModel.AnchorTarget> anchors,
                                int listLevel) throws Exception {
+        int start = container.getContent().size();
         if (example.title() != null && !example.title().isBlank()) {
             P title = createStyledParagraph("Caption");
             addTextRun(title, example.title(), null);
             addTo(container, title);
         }
         renderBlocks(container, example.children(), anchors, listLevel);
+        bookmarkFirstParagraph(container, start, example.id(), anchors);
     }
 
     private void appendInlines(P paragraph,
@@ -864,6 +885,10 @@ final class Docx4jWriter {
     private void appendInline(P paragraph,
                               DocxDocumentModel.Inline inline,
                               Map<String, DocxDocumentModel.AnchorTarget> anchors) throws Exception {
+        if (inline instanceof DocxDocumentModel.InlineImage picture) {
+            appendImage(paragraph, picture.image());
+            return;
+        }
         if (inline instanceof DocxDocumentModel.TextInline text) {
             addTextRun(paragraph, text.text(), null);
             return;
@@ -942,7 +967,9 @@ final class Docx4jWriter {
                 run.getContent().add(WML.createRT(text(text.text())));
                 hyperlink.getContent().add(run);
             } else {
-                appendInline(paragraph, child, anchors);
+                P fragment = WML.createP();
+                appendInline(fragment, child, anchors);
+                hyperlink.getContent().addAll(fragment.getContent());
             }
         }
         paragraph.getContent().add(WML.createPHyperlink(hyperlink));
@@ -956,7 +983,22 @@ final class Docx4jWriter {
             throw new IOException("Unresolved internal DOCX target: " + xref.targetId());
         }
         String fallback = plainText(xref.label());
-        if (xref.chapterNumber() != null && !xref.chapterNumber().isBlank()) {
+        if (target.kind() == DocxDocumentModel.AnchorKind.BLOCK && !fallback.isBlank()) {
+            // A REF field would replace an explicit label with the bookmarked code on update.
+            P.Hyperlink link = WML.createPHyperlink();
+            link.setAnchor(target.bookmarkName());
+            P fragment = WML.createP();
+            appendInlines(fragment, xref.label(), anchors);
+            link.getContent().addAll(fragment.getContent());
+            paragraph.getContent().add(WML.createPHyperlink(link));
+        } else if (target.kind() == DocxDocumentModel.AnchorKind.FIGURE && fallback.isBlank()) {
+            addSimpleField(paragraph, DocxFieldSupport.refInstruction(target.bookmarkName()),
+                localizedFigureLabel(documentLanguage) + " " + target.numberText());
+        } else if (target.kind() == DocxDocumentModel.AnchorKind.SECTION && fallback.isBlank()
+                && target.numberText() != null && !target.numberText().isBlank()) {
+            addTextRun(paragraph, localizedChapterLabel(documentLanguage) + " ", null);
+            addSimpleField(paragraph, DocxFieldSupport.refNumberInstruction(target.bookmarkName()), target.numberText());
+        } else if (xref.chapterNumber() != null && !xref.chapterNumber().isBlank()) {
             addTextRun(paragraph, localizedChapterLabel(documentLanguage) + " ", null);
             addSimpleField(paragraph, DocxFieldSupport.refNumberInstruction(target.bookmarkName()), xref.chapterNumber());
             String suffix = fallback.replaceFirst("^" + Pattern.quote(localizedChapterLabel(documentLanguage)) + "\\s+" + Pattern.quote(xref.chapterNumber()), "");
@@ -1048,6 +1090,32 @@ final class Docx4jWriter {
         br.setType(STBrType.PAGE);
         run.getContent().add(br);
         paragraph.getContent().add(run);
+    }
+
+    // A container has no paragraph of its own. Target its first paragraph,
+    // including a first cell when the container starts with a table.
+    private void bookmarkFirstParagraph(ContentAccessor container, int index, String id,
+                                        Map<String, DocxDocumentModel.AnchorTarget> anchors) {
+        if (id == null || !anchors.containsKey(id)) {
+            return;
+        }
+        Object first = index < container.getContent().size() ? container.getContent().get(index) : null;
+        while (first instanceof ContentAccessor child && !(first instanceof P) && !child.getContent().isEmpty()) {
+            first = org.docx4j.XmlUtils.unwrap(child.getContent().get(0));
+        }
+        P target;
+        if (first instanceof P paragraph) {
+            target = paragraph;
+        } else {
+            target = WML.createP();
+            container.getContent().add(index, target);
+        }
+        P wrapper = WML.createP();
+        openBookmark(wrapper, id, anchors);
+        wrapper.getContent().addAll(target.getContent());
+        closePendingBookmark(wrapper);
+        target.getContent().clear();
+        target.getContent().addAll(wrapper.getContent());
     }
 
     private void openBookmark(P paragraph,
@@ -1223,8 +1291,8 @@ final class Docx4jWriter {
         return text;
     }
 
-    private long[] imageExtent(Path imagePath, String requestedWidth) throws IOException {
-        BufferedImage image = ImageIO.read(imagePath.toFile());
+    private long[] imageExtent(byte[] bytes, String requestedWidth) throws IOException {
+        BufferedImage image = ImageIO.read(new java.io.ByteArrayInputStream(bytes));
         if (image == null || image.getWidth() <= 0 || image.getHeight() <= 0) {
             long width = Math.round(CONTENT_WIDTH_POINTS * 12700);
             return new long[]{width, Math.round(width * 0.66)};
@@ -1234,6 +1302,8 @@ final class Docx4jWriter {
             widthPoints = CONTENT_WIDTH_POINTS;
         }
         widthPoints = Math.min(widthPoints, CONTENT_WIDTH_POINTS);
+        double maxHeight = (A4_HEIGHT_TWIPS - 2 * PAGE_MARGIN_TWIPS) / 20.0 - 48;
+        widthPoints = Math.min(widthPoints, maxHeight * image.getWidth() / image.getHeight());
         double heightPoints = widthPoints * image.getHeight() / (double) image.getWidth();
         return new long[]{
             Math.round(widthPoints * 12700),
@@ -1376,9 +1446,6 @@ final class Docx4jWriter {
         };
     }
 
-    private String defaultFigureCaption(String language) {
-        return isGerman(language) ? "Abbildung" : "Figure";
-    }
 
     private boolean isGerman(String language) {
         return language != null && language.toLowerCase(Locale.ROOT).startsWith("de");

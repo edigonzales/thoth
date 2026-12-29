@@ -37,7 +37,7 @@ final class DocxDocumentModel {
 
     sealed interface Block permits SectionBlock, ParagraphBlock, OrderedListBlock, UnorderedListBlock,
         DescriptionListBlock, ListingBlock, LiteralBlock, ImageBlock, TableBlock, AdmonitionBlock,
-        OpenBlock, ExampleBlock, ThematicBreakBlock {
+        FigureBlock, OpenBlock, ExampleBlock, ThematicBreakBlock {
     }
 
     record SectionBlock(
@@ -53,8 +53,15 @@ final class DocxDocumentModel {
 
     record ParagraphBlock(
         String id,
-        List<Inline> inlines
+        List<Inline> inlines,
+        String style
     ) implements Block {
+        ParagraphBlock(String id, List<Inline> inlines) {
+            this(id, inlines, null);
+        }
+    }
+
+    record FigureBlock(String id, int number, List<Inline> caption, List<Block> children) implements Block {
     }
 
     record OrderedListBlock(
@@ -92,7 +99,6 @@ final class DocxDocumentModel {
 
     record ImageBlock(
         String id,
-        String caption,
         Path resolvedPath,
         String sourceTarget,
         String altText,
@@ -166,7 +172,10 @@ final class DocxDocumentModel {
     }
 
     sealed interface Inline permits TextInline, StrongInline, EmphasisInline, MonospaceInline, LinkInline,
-        InternalXrefInline, LineBreakInline, FootnoteInline, CalloutInline {
+        InlineImage, InternalXrefInline, LineBreakInline, FootnoteInline, CalloutInline {
+    }
+
+    record InlineImage(ImageBlock image) implements Inline {
     }
 
     record TextInline(

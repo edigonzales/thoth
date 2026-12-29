@@ -104,7 +104,7 @@ public final class AsciidoctorRenderer implements AutoCloseable {
             var htmlAttributes = new java.util.HashMap<String, Object>();
             if (additionalAttributes != null) htmlAttributes.putAll(additionalAttributes);
             htmlAttributes.put("thoth-components", "");
-            Options asciidoctorOptions = buildOptions(sourcePath, resolvedOptions, htmlAttributes);
+            Options asciidoctorOptions = buildOptions(sourcePath, resolvedOptions, htmlAttributes, false);
             String html = asciidoctor.convertFile(sourcePath.toFile(), asciidoctorOptions, String.class);
             List<Boolean> sourceBlockLineNumbers = detectSourceBlockLineNumbers(
                 Files.readString(sourcePath, StandardCharsets.UTF_8)
@@ -135,7 +135,7 @@ public final class AsciidoctorRenderer implements AutoCloseable {
     public LoadedDocument loadDocument(Path sourcePath, RenderOptions options, Map<String, Object> additionalAttributes) throws IOException {
         try {
             RenderOptions resolvedOptions = options != null ? options : RenderOptions.legacyDefaults();
-            Options asciidoctorOptions = buildOptions(sourcePath, resolvedOptions, additionalAttributes);
+            Options asciidoctorOptions = buildOptions(sourcePath, resolvedOptions, additionalAttributes, true);
             Document document = asciidoctor.loadFile(sourcePath.toFile(), asciidoctorOptions);
             String title = document.getDoctitle();
             String imagesDir = attributeAsString(document.getAttribute("imagesdir"));
@@ -249,7 +249,7 @@ public final class AsciidoctorRenderer implements AutoCloseable {
         }
     }
 
-    private Options buildOptions(Path sourcePath, RenderOptions options, Map<String, Object> additionalAttributes) {
+    private Options buildOptions(Path sourcePath, RenderOptions options, Map<String, Object> additionalAttributes, boolean sourceMap) {
         AttributesBuilder attributes = baseHtmlAttributes(options.language());
 
         if (options.sectionNumbers()) {
@@ -272,6 +272,7 @@ public final class AsciidoctorRenderer implements AutoCloseable {
 
         return org.asciidoctor.Options.builder()
             .backend("html5")
+            .sourcemap(sourceMap)
             .safe(SafeMode.UNSAFE)
             .standalone(false)
             .toFile(false)

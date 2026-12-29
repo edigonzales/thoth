@@ -6,7 +6,6 @@ import org.asciidoctor.ast.Cell;
 import org.asciidoctor.ast.ContentNode;
 import org.asciidoctor.ast.DescriptionList;
 import org.asciidoctor.ast.DescriptionListEntry;
-import org.asciidoctor.ast.Document;
 import org.asciidoctor.ast.ListItem;
 import org.asciidoctor.ast.Row;
 import org.asciidoctor.ast.Section;
@@ -32,12 +31,15 @@ import java.util.regex.Pattern;
 
 final class DocxAstNormalizer {
     private static final Pattern CHAPTER_LABEL_PATTERN = Pattern.compile("^Kapitel\\s+([0-9A-Za-z.]+)(.*)$");
-    private static final Pattern INTERNAL_LINK_PATTERN = Pattern.compile("^(?:#)?([A-Za-z0-9_:\\-.]+)$");
+    private static final Pattern INTERNAL_LINK_PATTERN = Pattern.compile("^(?:#)?([\\p{L}0-9_:\\-.]+)$");
     private static final Pattern INLINE_LINK_MACRO = Pattern.compile("(?s)^(link|xref):([^\\[]+)\\[(.*)]$");
     private static final Pattern DOUBLE_ANGLE_XREF = Pattern.compile("(?s)^<<([^,>]+)(?:,([^>]*))?>>$");
     private static final Pattern FOOTNOTE_MACRO = Pattern.compile("(?s)^footnote:(?:\\[([^]]*)]|([^\\[]+)\\[([^]]*)])$");
     private static final Pattern INLINE_HTML_TAG_PATTERN = Pattern.compile("(?i)<\\s*/?\\s*(strong|b|em|i|a)\\b");
 
+    private int figureNumber;
+    private int figureDepth;
+    private String figureLabel;
     private final Path docRoot;
     private final String imagesDir;
     private final DocxFieldSupport.BookmarkRegistry bookmarkRegistry = new DocxFieldSupport.BookmarkRegistry();
@@ -54,6 +56,7 @@ final class DocxAstNormalizer {
         Objects.requireNonNull(loaded, "loaded");
         Path docRoot = docRootOverride != null ? docRootOverride : loaded.sourcePath().getParent();
         DocxAstNormalizer normalizer = new DocxAstNormalizer(docRoot, loaded.imagesDir());
+        normalizer.figureLabel = normalizer.attributeAsString(loaded.document().getAttribute("figure-caption"));
         List<DocxDocumentModel.Block> blocks = normalizer.normalizeBlocks(loaded.document().getBlocks());
         return new DocxDocumentModel.DocumentModel(
             loaded.title(),
@@ -73,6 +76,11 @@ final class DocxAstNormalizer {
                 continue;
             }
             String context = safeContext(node);
+            // The HTML AST can include stylesheets inside backend-html5 guards.
+            if ("pass".equals(context) && node instanceof Block pass
+                && pass.getSource().strip().matches("(?is)(?:<style(?:\\s[^>]*)?>[^<]*</style>\\s*)+")) {
+                continue;
+            }
             if ("colist".equals(context)) {
                 continue;
             }
@@ -131,6 +139,9 @@ final class DocxAstNormalizer {
 
         String context = safeContext(node);
         return switch (context) {
+            case "floating_title" -> new DocxDocumentModel.ParagraphBlock(
+                registerAnchor(node.getId(), DocxDocumentModel.AnchorKind.BLOCK, null, node.getTitle()),
+                parseInline(node.getTitle()), "DiscreteHeading");
             case "paragraph" -> normalizeParagraph(node);
             case "listing", "literal" -> normalizeListingLike(node, null);
             case "image" -> normalizeImage(node);
@@ -195,7 +206,7 @@ final class DocxAstNormalizer {
             if (!(itemNode instanceof ListItem item)) {
                 throw unsupported(calloutList, "Unexpected callout list item type: " + itemNode.getClass().getName());
             }
-            String marker = item.getMarker() != null && !item.getMarker().isBlank() ? item.getMarker().trim() : Integer.toString(definitions.size() + 1);
+            String marker = Integer.toString(definitions.size() + 1);
             definitions.add(new DocxDocumentModel.CalloutDefinition(marker, List.copyOf(parseInline(resolveListItemInlineSource(item)))));
         }
         return List.copyOf(definitions);
@@ -207,21 +218,32 @@ final class DocxAstNormalizer {
         if (source == null || source.isBlank()) {
             source = textOrEmpty(node.getContent());
         }
-        return new DocxDocumentModel.ParagraphBlock(id, List.copyOf(parseInline(source)));
+        String style = node.hasRole("small") ? "Small" : null;
+        if (node.hasRole("keypoint") || (node.getParent() != null && node.getParent().hasRole("keypoint"))) {
+            style = style == null ? "Keypoint" : "KeypointSmall";
+        }
+        return new DocxDocumentModel.ParagraphBlock(id, List.copyOf(parseInline(source)), style);
     }
 
-    private DocxDocumentModel.ImageBlock normalizeImage(StructuralNode node) {
-        String id = registerAnchor(node.getId(), DocxDocumentModel.AnchorKind.FIGURE, null, node.getTitle());
+    private DocxDocumentModel.Block normalizeImage(StructuralNode node) {
         String target = attributeAsString(node.getAttribute("target"));
-        Path resolvedPath = resolveImagePath(target);
-        return new DocxDocumentModel.ImageBlock(
-            id,
-            textOrEmpty(node.getTitle()),
-            resolvedPath,
-            target,
-            attributeAsString(node.getAttribute("alt")),
-            attributeAsString(node.getAttribute("width"))
-        );
+        boolean numbered = figureDepth == 0 && node.getTitle() != null && !node.getTitle().isBlank();
+        String id = numbered ? null :
+            registerAnchor(node.getId(), DocxDocumentModel.AnchorKind.BLOCK, null, node.getTitle());
+        var image = new DocxDocumentModel.ImageBlock(id, resolveImagePath(target), target,
+            attributeAsString(node.getAttribute("alt")), attributeAsString(node.getAttribute("width")));
+        return numbered ? figure(node, List.of(image)) : image;
+    }
+
+    private DocxDocumentModel.FigureBlock figure(StructuralNode node, List<DocxDocumentModel.Block> children) {
+        int number = ++figureNumber;
+        String title = textOrEmpty(node.getTitle());
+        if (!figureLabel.isBlank()) {
+            title = title.replaceFirst("^" + Pattern.quote(figureLabel) + "\\s+\\d+[.:]\\s*", "");
+        }
+        String id = registerAnchor(node.getId(), DocxDocumentModel.AnchorKind.FIGURE,
+            Integer.toString(number), title);
+        return new DocxDocumentModel.FigureBlock(id, number, parseInlineHtml(title), List.copyOf(children));
     }
 
     private DocxDocumentModel.TableBlock normalizeTable(Table table) throws IOException {
@@ -260,11 +282,15 @@ final class DocxAstNormalizer {
 
     private DocxDocumentModel.AdmonitionBlock normalizeAdmonition(StructuralNode node) throws IOException {
         String id = registerAnchor(node.getId(), DocxDocumentModel.AnchorKind.BLOCK, null, node.getTitle());
+        var children = normalizeBlocks(node.getBlocks());
+        if (children.isEmpty() && node instanceof Block block && !block.getSource().isBlank()) {
+            children.add(new DocxDocumentModel.ParagraphBlock(null, parseInline(block.getSource())));
+        }
         return new DocxDocumentModel.AdmonitionBlock(
             id,
             safeStyle(node),
             textOrEmpty(node.getTitle()),
-            List.copyOf(normalizeBlocks(node.getBlocks()))
+            List.copyOf(children)
         );
     }
 
@@ -273,20 +299,29 @@ final class DocxAstNormalizer {
         return new DocxDocumentModel.ExampleBlock(id, textOrEmpty(node.getTitle()), List.copyOf(normalizeBlocks(node.getBlocks())));
     }
 
-    private DocxDocumentModel.OpenBlock normalizeOpenLike(StructuralNode node) throws IOException {
+    private DocxDocumentModel.Block normalizeOpenLike(StructuralNode node) throws IOException {
+        if (node.hasRole("figure") && figureDepth == 0) {
+            figureDepth++;
+            try {
+                return figure(node, normalizeBlocks(node.getBlocks()));
+            } finally {
+                figureDepth--;
+            }
+        }
         String id = registerAnchor(node.getId(), DocxDocumentModel.AnchorKind.BLOCK, null, node.getTitle());
         return new DocxDocumentModel.OpenBlock(id, List.copyOf(normalizeBlocks(node.getBlocks())));
     }
 
     private List<DocxDocumentModel.Block> normalizeDescription(ListItem description) throws IOException {
-        List<DocxDocumentModel.Block> blocks = normalizeBlocks(description.getBlocks());
-        if (!blocks.isEmpty()) {
-            return blocks;
+        if (description == null) {
+            return List.of();
         }
+        List<DocxDocumentModel.Block> blocks = new ArrayList<>();
         if (description.hasText()) {
-            return List.of(new DocxDocumentModel.ParagraphBlock(null, List.copyOf(parseInline(description.getText()))));
+            blocks.add(new DocxDocumentModel.ParagraphBlock(null, List.copyOf(parseInline(description.getText()))));
         }
-        return List.of();
+        blocks.addAll(normalizeBlocks(description.getBlocks()));
+        return blocks;
     }
 
     private String registerAnchor(String rawId, DocxDocumentModel.AnchorKind kind, String numberText, String displayText) {
@@ -307,7 +342,7 @@ final class DocxAstNormalizer {
         if (containsInlineHtml(raw)) {
             return parseInlineHtml(raw);
         }
-        String normalized = raw.replace("\r\n", "\n");
+        String normalized = org.jsoup.parser.Parser.unescapeEntities(raw, false).replace("\r\n", "\n");
         normalized = normalized.replaceAll(" \\+\n", "\n__THOTH_LINE_BREAK__\n");
         normalized = normalized.replace('\n', ' ');
         normalized = normalized.replace("__THOTH_LINE_BREAK__", "\n");
@@ -360,6 +395,26 @@ final class DocxAstNormalizer {
     }
 
     private MatchResult tryParseMacro(String text, int start) {
+        if (text.startsWith("image:", start) || text.startsWith("https://", start) || text.startsWith("http://", start)) {
+            int bracket = text.indexOf('[', start);
+            if (bracket > start && text.substring(start, bracket).chars().noneMatch(Character::isWhitespace)) {
+                int end = findClosingBracket(text, bracket);
+                if (end > bracket) {
+                    String body = text.substring(bracket + 1, end);
+                    if (text.startsWith("image:", start)) {
+                        String target = text.substring(start + 6, bracket);
+                        String[] args = body.split(",", -1);
+                        String width = args.length > 1 ? args[1].trim() : "";
+                        var image = new DocxDocumentModel.ImageBlock(null, resolveImagePath(target), target,
+                            args[0], width);
+                        return new MatchResult(new DocxDocumentModel.InlineImage(image), end);
+                    }
+                    String href = text.substring(start, bracket);
+                    return new MatchResult(new DocxDocumentModel.LinkInline(href,
+                        parseInlineRange(body.isBlank() ? href : body)), end);
+                }
+            }
+        }
         if (text.startsWith("link:", start) || text.startsWith("xref:", start) || text.startsWith("footnote:", start)) {
             int end = findClosingBracket(text, text.indexOf('[', start));
             if (end > start) {
@@ -377,8 +432,9 @@ final class DocxAstNormalizer {
                     String type = macro.group(1);
                     String target = macro.group(2).trim();
                     String label = macro.group(3);
+                    if (label.startsWith("xrefstyle=")) label = "";
                     List<DocxDocumentModel.Inline> labelInlines = List.copyOf(parseInlineRange(label));
-                    if (isInternalTarget(target)) {
+                    if (target.startsWith("#") || ("xref".equals(type) && isInternalTarget(target))) {
                         return new MatchResult(buildInternalXref(target, labelInlines), end);
                     }
                     return new MatchResult(new DocxDocumentModel.LinkInline(target, labelInlines), end);
@@ -392,7 +448,7 @@ final class DocxAstNormalizer {
                 Matcher matcher = DOUBLE_ANGLE_XREF.matcher(candidate);
                 if (matcher.matches()) {
                     String target = matcher.group(1).trim();
-                    String label = matcher.group(2) != null ? matcher.group(2).trim() : target;
+                    String label = matcher.group(2) != null ? matcher.group(2).trim() : "";
                     return new MatchResult(buildInternalXref(target, List.copyOf(parseInlineRange(label))), end + 1);
                 }
             }
@@ -614,12 +670,13 @@ final class DocxAstNormalizer {
                     String href = attributeAsString(element.attr("href"));
                     if (href.isBlank()) {
                         result.addAll(children);
-                    } else if (isInternalTarget(href)) {
+                    } else if (href.startsWith("#")) {
                         result.add(buildInternalXref(href, List.copyOf(children)));
                     } else {
                         result.add(new DocxDocumentModel.LinkInline(href, List.copyOf(children)));
                     }
                 }
+                case "code" -> result.add(new DocxDocumentModel.MonospaceInline(element.text()));
                 case "br" -> result.add(new DocxDocumentModel.LineBreakInline());
                 default -> result.addAll(children);
             }

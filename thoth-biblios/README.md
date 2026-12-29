@@ -410,6 +410,37 @@ DOCX generation is only executed when the CLI build includes `--format docx` and
 | `features.toc` | No | Add Word TOC field. Default: `true` |
 | `features.change_log` | No | Add placeholder section for changelog. Default: `false` |
 
+For DOCX output, a titled image gets a numbered Word caption. To share one
+caption across images, code or tables, use a titled open block with the
+`figure` role and put the cross-reference ID on the group.
+
+```asciidoc
+.Comparison
+[#comparison.figure]
+--
+image::before.svg[Before]
+
+image::after.svg[After]
+--
+
+See <<comparison>>.
+```
+
+Local SVGs include the original vector graphic and a PNG fallback. External
+resources are disabled when generating previews. Keep linked files alongside
+the exported document if readers need to follow relative file links.
+
+A reference document can override these paragraph styles by Word style ID.
+
+| AsciiDoc | Word style ID |
+|---|---|
+| `[discrete]` heading | `DiscreteHeading` |
+| Paragraph with role `keypoint` or directly inside a `keypoint` block | `Keypoint` |
+| Paragraph with role `small` inside a `keypoint` block | `KeypointSmall` |
+| Other paragraph with role `small` | `Small` |
+| Code callout explanation | `CodeCallout` |
+| Figure caption | `Caption` |
+
 #### `content.groups` – Documentation Groups
 
 Optionally group the home-page cards and documentation dropdown using source IDs:
