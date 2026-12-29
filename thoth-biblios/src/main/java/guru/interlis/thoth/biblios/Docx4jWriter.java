@@ -1469,7 +1469,9 @@ final class Docx4jWriter {
         }
         double widthPoints = parseImageWidthPoints(requestedWidth);
         if (widthPoints <= 0) {
-            widthPoints = CONTENT_WIDTH_POINTS;
+            // Match the intrinsic SVG sizing for raster figures in styled books.
+            widthPoints = hasTemplateStyle("FigureImage")
+                ? image.getWidth() * 72.0 / DEFAULT_IMAGE_DPI : CONTENT_WIDTH_POINTS;
         }
         widthPoints = Math.min(widthPoints, CONTENT_WIDTH_POINTS);
         double maxHeight = (A4_HEIGHT_TWIPS - 2 * PAGE_MARGIN_TWIPS) / 20.0 - 48;

@@ -199,7 +199,7 @@ class DocxContentTest {
         var template = org.docx4j.openpackaging.packages.WordprocessingMLPackage.createPackage();
         var styles = template.getMainDocumentPart().getStyleDefinitionsPart().getJaxbElement().getStyle();
         for (String name : List.of("CoverVersion", "CoverAuthor", "ContentsTitle", "TOC1", "TOC2",
-                                    "FigurePanel", "FigureCode", "TableBody")) {
+                                    "FigurePanel", "FigureCode", "TableBody", "FigureImage")) {
             var style = new org.docx4j.wml.Style();
             style.setType("paragraph");
             style.setStyleId(name);
@@ -207,6 +207,8 @@ class DocxContentTest {
         }
         Path reference = folder.resolve("reference.docx");
         template.save(reference.toFile());
+        var raster = new java.awt.image.BufferedImage(192, 96, java.awt.image.BufferedImage.TYPE_INT_RGB);
+        javax.imageio.ImageIO.write(raster, "png", folder.resolve("small.png").toFile());
         Files.writeString(folder.resolve("panel.svg"), """
             <svg xmlns="http://www.w3.org/2000/svg" width="80" height="40">
               <defs><clipPath id="area"><circle r="10" cx="10" cy="10"/></clipPath></defs>
@@ -219,6 +221,9 @@ class DocxContentTest {
 
             [[intro]]
             == Introduction
+
+            .Small raster
+            image::small.png[]
 
             .Panels
             [#panels.figure]
@@ -254,11 +259,14 @@ class DocxContentTest {
             assertTrue(doc.getDocumentElement().getTextContent().contains("Ada Example"));
             var used = doc.getElementsByTagNameNS("*", "pStyle");
             for (String name : List.of("CoverVersion", "CoverAuthor", "ContentsTitle", "TOC1",
-                                        "FigurePanel", "FigureCode", "TableBody")) {
+                                        "FigurePanel", "FigureCode", "TableBody", "FigureImage")) {
                 assertTrue(java.util.stream.IntStream.range(0, used.getLength()).anyMatch(i ->
                     used.item(i).getAttributes().getNamedItem("w:val").getNodeValue().equals(name)), name);
             }
-            assertEquals(2, doc.getElementsByTagNameNS("*", "blip").getLength());
+            assertEquals(3, doc.getElementsByTagNameNS("*", "blip").getLength());
+            var size = doc.getElementsByTagNameNS("*", "extent").item(0).getAttributes();
+            assertEquals(144L * 12700, Long.parseLong(size.getNamedItem("cx").getNodeValue()));
+            assertEquals(72L * 12700, Long.parseLong(size.getNamedItem("cy").getNodeValue()));
             assertEquals(0, doc.getElementsByTagNameNS("*", "svgBlip").getLength());
             assertEquals(1, doc.getElementsByTagNameNS("*", "cantSplit").getLength());
             assertEquals(1, doc.getElementsByTagNameNS("*", "tblHeader").getLength());
