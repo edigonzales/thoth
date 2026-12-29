@@ -246,6 +246,12 @@ inline code match keep their positions. All matching title prefixes follow,
 with single-word titles first. Each result keeps its earliest position in
 the merged list. A search with only prefix matches retains Lunr's order.
 
+For a single word made up of lowercase letters, the search then checks for
+the whole word in uppercase in inline code. If at least two distinct visible
+posts contain it and the first such post ranks fourth to tenth, it moves
+to third place. The first two posts and the relative order of all other
+posts stay the same.
+
 Multi-word searches prefer posts containing every distinct search term.
 If none do, partial matches are ranked by coverage. Otherwise, unless a
 post already matches the phrase in the title or as a case-sensitive

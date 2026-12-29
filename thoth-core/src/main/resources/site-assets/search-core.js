@@ -53,6 +53,28 @@ window.ThothSearch = (() => {
       return [...new Set([...results.slice(0, at), ...single, ...other, ...results.slice(at)])];
     }
 
+    // A lowercase word can also denote a keyword. Count visible results, not editions.
+    function promoteKeyword(results, keyword) {
+      const seen = new Set();
+      let third, candidate;
+      for (const [index, doc] of results.entries()) {
+        const key = groupKey ? groupKey(doc) : doc;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        if (seen.size === 3) third = index;
+        if (candidate === undefined && seen.size > 10) return;
+        if (!words(doc.inlineCode, true).includes(keyword)) continue;
+        if (seen.size <= 3) return;
+        if (candidate !== undefined) {
+          // A second independent example confirms the technical spelling.
+          const [match] = results.splice(candidate, 1);
+          results.splice(third, 0, match);
+          return;
+        }
+        candidate = index;
+      }
+    }
+
     // Called only without a phrase match, so both lists are in Lunr score order.
     function bestPartial(ranked, complete, terms) {
       const best = ranked.find(hit => hit.count === terms.length - 1);
@@ -78,8 +100,7 @@ window.ThothSearch = (() => {
       }
       const terms = [...new Set(tokens)];
       const hits = index.query(q => q.term(terms));
-      // Capitalisation is a ranking hint only. Lowercase queries keep Lunr's
-      // usual title preference and all queries retrieve the same candidates.
+      // Capitalisation affects the order, never the set of matches.
       const original = words(query, true).join(" ");
       const matchesCase = text => containsPhrase(words(text, true).join(" "), original);
       const ranked = hits.map(hit => {
@@ -94,13 +115,17 @@ window.ThothSearch = (() => {
       // Preserve Lunr's relevance order within a tier. Keep partial matches if no
       // document contains every term (for example a longer natural-language question).
       const complete = ranked.filter(hit => hit.count === terms.length);
-      const results = (complete.length ? complete : ranked)
+      let results = (complete.length ? complete : ranked)
         .sort((a, b) => b.match - a.match || b.count - a.count)
         .map(hit => hit.doc);
       if (terms.length > 1 && complete.length && !complete[0].match) {
         results.splice(1, 0, ...bestPartial(ranked, complete, terms));
       }
-      return /^\p{L}{5,}$/u.test(phrase) ? addTitlePrefixes(results, phrase) : results;
+      if (/^\p{L}{5,}$/u.test(phrase)) results = addTitlePrefixes(results, phrase);
+      if (/^\p{Ll}+$/u.test(query.trim().normalize("NFC"))) {
+        promoteKeyword(results, phrase.toUpperCase());
+      }
+      return results;
     };
   }
 

@@ -1,0 +1,24 @@
+Modul	Zugriff	Anfrage	Von Rang	Neu auf Rang 3	Bisher auf Rang 3
+Biblios	voll	model	7	3.10.3. Referenzsysteme	2.5.2. Optionen
+Biblios	voll	aggregation	6	3.15. Sichten	6.13.2. Stärke einer Beziehung
+Biblios	voll	and	8	3.13. Ausdrücke	5.10.2. Beispiele zur Präzedenz
+Biblios	voll	attribute	9	3.8.11. Wertebereiche von Klassen und Attributpfaden	3.6.2. Attribute mit Wertebereichen als Typ
+Biblios	voll	bag	7	3.6.4. Strukturattribute	3.9. bag, ref und create
+Biblios	voll	coord	4	3.8.8. Koordinaten	Datensatz RoadsExdm2ien gemäss Datenmodell RoadsExdm2ien
+Biblios	voll	from	6	3.7.1. Beschreibung von Beziehungen	3.9.1. bag — BAG OF STRUCTURE
+Biblios	voll	join	8	3.15. Sichten	rule-Elemente
+Biblios	voll	not	8	3.13. Ausdrücke	5.10.2. Beispiele zur Präzedenz
+Biblios	voll	or	6	3.13. Ausdrücke	5.10.3. Vollständiges Desugaring
+Biblios	voll	parent	8	3.2.7. Sonderzeichen und reservierte Wörter	6.14.5. Vererbung von Konsistenzbedingungen
+Biblios	voll	reference	6	3.9.2. ref — Referenz-Mapping	Literaturhinweise
+Biblios	voll	text	4	3.8.1. Zeichenketten	5.3. String-Funktionen
+Biblios	voll	topic	4	3.5.2. Themen	3.4.4. Shapefile (Eingabe)
+Biblios	voll	version	7	ILITRF-MAP — Mapping/Compiler	4.1. Gesamtstruktur
+Biblios	voll	array	4	3.1. Aufruf-Syntax	3.2.10. Strukturattribute
+Biblios	voll	json	9	3.1. Aufruf-Syntax	2.5. inspect-model
+Biblios	eingeschränkt	array	4	3.1. Aufruf-Syntax	3.2.10. Strukturattribute
+Biblios	eingeschränkt	json	9	3.1. Aufruf-Syntax	2.5. inspect-model
+Biblios	eingeschränkt	mandatory	5	ILITRF-RUN — Laufzeit	6.14.1. Grundsätzliches
+Blog	voll	as	5	DuckDB - Lizenzgebühren zu hoch? Try DuckDB!	ÖREB-Kataster: As low level as possible
+Blog	voll	geometry	4	ÖREB-Kataster richtig gemacht #11 - ÖREB-Kataster Compliance Test Suite Webservice	Let's Hop #7 - A Quick One
+Blog	eingeschränkt	geometry	4	ÖREB-Kataster richtig gemacht #11 - ÖREB-Kataster Compliance Test Suite Webservice	Let's Hop #7 - A Quick One
