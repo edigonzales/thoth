@@ -318,7 +318,7 @@ class BibliosIntegrationTest {
             .withSource(new BibliosConfigBuilder.SourceEntry("""
                 - id: mydocs
                   display_name: Multi-Version Docs
-                  url: file://%s
+                  url: ./%s
                   branches:
                     - name: main
                       display_version: Latest
@@ -328,13 +328,8 @@ class BibliosIntegrationTest {
                   default_version: main
                   navigation:
                     file: nav.yml
-                """.formatted(repoDir.toString())))
+                """.formatted(repoDir.getFileName())))
             .writeTo(configFile);
-
-        // Warm cache for both branches.
-        try (CatalogBuilder builder = new CatalogBuilder(config, workRoot, true, false, configFile)) {
-            builder.build();
-        }
 
         // Change only main branch locally, without commit.
         Files.writeString(repoDir.resolve("docs/guide.adoc"), """

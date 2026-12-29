@@ -97,7 +97,8 @@ public final class CatalogBuilder implements AutoCloseable {
                         branch.name().getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString());
                 GitSourceResolver resolver = new GitSourceResolver(cache);
                 resolvers.add(resolver);
-                resolver.resolve(source.url(), source.id(), fetchEnabled);
+                String remote = localOverride.isEnabled() ? localOverride.sourceRoot().toUri().toString() : source.url();
+                resolver.resolve(remote, source.id(), fetchEnabled);
                 if (!resolver.branchExists(branch.name())) {
                     System.err.println("[warn] Branch '" + branch.name() + "' not found in " + source.id() + ", skipping");
                     continue;
