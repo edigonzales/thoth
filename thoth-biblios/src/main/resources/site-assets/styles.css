@@ -930,7 +930,7 @@ body[data-single-page-mode="true"] .sidebar-nav .nav-toggle-chevron--leaf {
     display: block;
     color: var(--accent);
     font-family: var(--font-chapter-headings);
-    font-size: .94em;
+    font-size: 1em;
     font-weight: 700;
     font-style: normal;
     line-height: 1.3;
