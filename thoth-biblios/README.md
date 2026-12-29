@@ -907,6 +907,12 @@ follow, with single-word headings first (ignoring section numbers). Each
 result keeps its earliest position in the merged list. A search with only
 prefix matches retains Lunr's order. The same scope and access rules apply.
 
+For a single word made up of lowercase letters, the search then checks for
+the whole word in uppercase in inline code. If at least two distinct visible
+results contain it and the first such result ranks fourth to tenth, it moves
+to third place. Matching editions of a chapter count once. The first two
+results and the relative order of all other results stay the same.
+
 In **All documents**, matching editions of the same chapter share one result
 when the component, path within the edition, anchor, title, page title, section
 path, text and inline code agree. The title opens the highest-ranked match.

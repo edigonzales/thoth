@@ -1,0 +1,33 @@
+ID	Modul	Aufgabe	Anfrage	Suchabsicht	Zieladresse
+BiN19	Biblios	Nachschlagen	circular	Sprachregel für zyklische numerische Wertebereiche	/refhb/main/#_numerische_datentypen
+BiN20	Biblios	Nachschlagen	hiding	Bedeutung des Schlüsselworts für verdeckte Rollen	/refhb/main/#_beschreibung_von_beziehungen
+BiN21	Biblios	Nachschlagen	directed	Sprachregel für gerichtete Linienzüge	/refhb/main/#_linienzug_mit_strecken_und_kreisbogen_als_vordefinierte_kurvenstücke
+BiN22	Biblios	Nachschlagen	deferred	Verzögerte Zuordnung generischer Wertebereiche in Themen	/refhb/main/#_themen
+BiN23	Biblios	Nachschlagen	projection	Projektion in der INTERLIS-Sichtdefinition	/refhb/main/#_sichten
+BiN24	Biblios	Nachschlagen	round	Signatur der Transformer-Funktion zur Dezimalrundung	/ilitransformer/main/#_math_funktionen
+BiN25	Biblios	Nachschlagen	defaultsrscode	Beispiel für die Zuweisung eines speziellen SRS in Fall 1.5	/ili2db/release/5.2.2/#_fall_1_5
+BiN26	Biblios	Nachschlagen	basketid	Codierung einer Behälterkennung beim XML-Transfer	/refhb/main/#_codierung_von_themen
+BiT19	Biblios	Themensuche	aggregation	Eine aggregierende Sicht im Datenmodell bilden	
+BiT20	Biblios	Themensuche	join	Mehrere Quellen in einer INTERLIS-Sicht verbinden	
+BiT21	Biblios	Themensuche	attribute	Typen und Definitionen von Attributen verstehen	
+BiT22	Biblios	Themensuche	version	Versionsangaben oder eine Versionsabfrage verstehen	
+BiT23	Biblios	Themensuche	basket	Bedeutung oder Verwaltung von Behältern verstehen	
+BiT24	Biblios	Themensuche	model	Aufbau oder Deklaration eines INTERLIS-Modells verstehen	
+BiT25	Biblios	Themensuche	dbschema	Datenbankschema für den Import wählen	
+BiT26	Biblios	Themensuche	exporttid	Transferidentifikatoren aus der Datenbank exportieren	
+BlN19	Blog	Nachschlagen	ibx	Artikel zur binären Alternative zum XML-Transfer	/2026/09/28/interlis-leicht-gemacht-number-69/
+BlN20	Blog	Nachschlagen	ili2repo	Vorstellung von ili2repo in Folge 31	/2022/10/17/interlis-leicht-gemacht-number-31/
+BlN21	Blog	Nachschlagen	csv2parquet	OGD-Folge zur Konvertierung von CSV nach Parquet	/2023/07/10/ogd-made-easy-01/
+BlN22	Blog	Nachschlagen	olap	Beitrag über INTERLIS goes OLAP	/2024/12/27/interlis-leicht-gemacht-number-45/
+BlN23	Blog	Nachschlagen	datahub	Vorstellung des Datahub in Folge 41	/2024/05/29/interlis-leicht-gemacht-number-41/
+BlN24	Blog	Nachschlagen	stac	Artikel zu SpatioTemporal Asset Catalogs mit GraalVM	/2022/11/14/graalvm-polyglot-superpowers-p1/
+BlN25	Blog	Nachschlagen	ilimap	Beitrag zum Modellwechsel mit ilitransformer in Folge 64	/2026/07/09/interlis-leicht-gemacht-number-64/
+BlN26	Blog	Nachschlagen	ctypes	Beitrag Python loves INTERLIS in Folge 33	/2022/12/11/interlis-leicht-gemacht-number-33/
+BlT19	Blog	Themensuche	geometry	Konkrete Verarbeitung oder Abfrage von Geometrien	
+BlT20	Blog	Themensuche	egrid	Grundstücke mit dem EGRID im ÖREB-Kontext abfragen	
+BlT21	Blog	Themensuche	wms	Beispiel für Betrieb oder Nutzung eines Kartendienstes	
+BlT22	Blog	Themensuche	ogr2ogr	Anwendung des GDAL-Kommandozeilenwerkzeugs kennenlernen	
+BlT23	Blog	Themensuche	parquet	Geodaten in Parquet schreiben oder abfragen	
+BlT24	Blog	Themensuche	iceberg	Einsatz von Apache Iceberg für Datenbestände verstehen	
+BlT25	Blog	Themensuche	getegrid	ÖREB-Dienst für die Grundstückssuche verwenden oder prüfen	
+BlT26	Blog	Themensuche	finalizedby	Ausführung von Folgeaufgaben mit Gradle steuern	

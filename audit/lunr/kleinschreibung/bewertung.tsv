@@ -1,0 +1,17 @@
+ID	Anfrage	Vollzugriff 1	Vollzugriff 2	Vollzugriff 3	Begründung in Rangfolge	Eingeschränkt 1	Eingeschränkt 2	Eingeschränkt 3	Begründung für abweichende Treffer
+BiT19	aggregation	0	0	2	Die ersten zwei Treffer behandeln Beziehungsstärken. Sichten erklärt AGGREGATION OF und das Gruppieren nach Attributen.	0	0	2	Zweimal Beziehungsstärke, dann konkrete Aggregationssicht für Bergbahnen.
+BiT20	join	0	0	2	Beide Transformer-Treffer betreffen Mapping-Regeln. Sichten erklärt JOIN OF, das kartesische Produkt und die Auswahl von Kombinationen.	0	0	0	Alle drei Treffer betreffen die Mapping-Sprache des Transformers.
+BiT21	attribute	2	2	1	Unter der Überschrift folgen sofort Name und Typ eines Attributs. Dann konkrete Typbeispiele mit SQL-Abbildung und der Spezialfall Attributpfad.	2	2	2	Typbeispiele und zwei Fassungen der Erklärung zu fakultativen und obligatorischen Attributen.
+BiT22	version	2	0	1	Der Schalter gibt Build und Commit aus. Die redaktionelle Versionsnotiz erklärt keine Versionsangabe. Der Fehlerkatalog nennt eine Untergrenze für das Feld.	2	2	1	Der Schalter und die DSL-Version sind direkt erklärt. Die Laufzeitanforderungen geben Beispiele für Versionsabhängigkeiten.
+BiT23	basket	2	2	2	Alle drei beschreiben Strategien für Behälter-IDs, darunter Übernahme und Neuerzeugung.	2	2	2	Unverändert.
+BiT24	model	1	0	1	inspect-model zeigt den Weg zur Strukturausgabe. Der Fehlerkatalog erklärt keine Modelle. REFSYSTEM MODEL betrifft eine spezielle Modellart.	1	0	0	Die Optionen von inspect-model erklären keine Modellstruktur.
+BlT19	geometry	2	1	1	Konkrete Geometrieoperationen, Vorschau im Inspector und Fehlerfälle für GEOMETRY=true. Die letzten beiden zeigen keine Verarbeitung oder erfolgreiche Abfrage.	2	1	1	Unverändert.
+BlT20	egrid	1	2	1	Zuordnung einer Grundstückskennung, konkrete Abfrage über den ÖREB-Proxy und Parameter für einen Link zur Fachanwendung.	2	1	2	Proxy und Link, danach GetEGRID und Abfrageparameter im ÖREB-Test.
+BlT21	wms	2	2	2	QGIS-Server für ÖREB, GetFeatureInfo und Lasttests für Hintergrundkarten.	2	2	2	Unverändert.
+BlT22	ogr2ogr	1	1	1	Plugin als Wrapper, Formatkonvertierung und Import werden erwähnt. Kein Treffer zeigt einen konkreten Aufruf.	1	1	2	Das Beispiel zu ST_Fineltra zeigt den konkreten ogr2ogr-Aufruf für den Import nach PostgreSQL.
+BlT23	parquet	2	1	1	GeoParquet-Abfrage mit DuckDB, allgemeine CSV-Konvertierung mit GRETL und Dateizugriff in Dashboard-Werkzeugen.	2	1	1	Unverändert.
+BlT24	iceberg	2	2	2	Speicherung, Abfragen und Anbindung der Iceberg-Tabellen an ein Dashboard über Trino.	2	2	2	Unverändert.
+BiT25	dbschema	2	2	2	Schemaimport mit benanntem Schema und zwei Fassungen der Option für die Wahl des Datenbankschemas.	2	2	2	Unverändert.
+BiT26	exporttid	1	1	2	Voraussetzung bei der Migration, Liste der Parameter und Erklärung der TID-Spalte beim Export.	1	1	2	Unverändert.
+BlT25	getegrid	2	2	2	Aufruf für den zuständigen Kanton, Varianten und Prüfungen der Antworten sowie konkrete Fehlerfälle im Testdienst.	2	2	2	Unverändert.
+BlT26	finalizedby	2	1	–	Der erste Beitrag zeigt das automatische Aufräumen nach dem Prüfen eines Modells. Der zweite nennt Mechanismen für die Reihenfolge.	2	1	–	Unverändert.

@@ -123,6 +123,36 @@ for (const moduleName of ["thoth-biblios", "thoth-blog"]) {
     }
   });
 
+  test(moduleName + " promotes only a corroborated uppercase keyword from ranks 4 to 10", () => {
+    const titles = Array.from({ length: 10 }, (_, i) => ({ url: String(i), title: "Topic" }));
+    const first = { url: "rule", title: "Rule", inlineCode: "TOPIC" };
+    const second = { url: "example", title: "Example", inlineCode: "TOPIC" };
+    const order = (n, code, q = "topic") =>
+      Array.from(build([...titles.slice(0, n), ...code])(q), row => row.url);
+    assert.deepEqual(order(3, [first, second]), ["0", "1", "rule", "2", "example"]);
+    assert.deepEqual(order(9, [first, second]).slice(0, 3), ["0", "1", "rule"]);
+    assert.deepEqual(order(10, [first, second]).slice(0, 3), ["0", "1", "2"]);
+    assert.deepEqual(order(1, [first, second]), ["0", "rule", "example"]);
+    assert.deepEqual(order(3, [first, first]), ["0", "1", "2", "rule"]);
+    for (const inlineCode of ["Topic", "TOPICS", "topic", ""]) {
+      assert.deepEqual(order(3, [first, { ...second, inlineCode, text: "TOPIC" }]).slice(0, 3),
+        ["0", "1", "2"]);
+    }
+    for (const q of ["Topic", "topic topic", "--topic", "topic missing"]) {
+      assert.deepEqual(order(3, [first, second], q).slice(0, 3), ["0", "1", "2"]);
+    }
+    assert.deepEqual(order(3, [first, second], "TOPIC").slice(0, 3), ["0", "1", "2"]);
+  });
+
+  test(moduleName + " uses only the current index to confirm a lowercase keyword", () => {
+    const posts = ["One", "Two", "Three"].map(url => ({ url, title: "Bag " + url }));
+    const visible = [...posts, { url: "guide", title: "Guide", inlineCode: "BAG" }];
+    const restricted = { url: "private", title: "Example", inlineCode: "BAG OF" };
+    const third = docs => build(docs)("bag")[2].url;
+    assert.equal(third([...visible, restricted]), "guide");
+    assert.equal(third(visible), "Three");
+  });
+
   test(moduleName + " expands only single title word prefixes of at least five letters", () => {
     const find = build([
       { url: "chapter", title: "3.8.12. Linienzüge" },
@@ -216,6 +246,21 @@ test("Biblios adds one partial chapter with only its authorised edition links", 
   assert.deepEqual(groups([full, chapter, archive]), [[full.route], [chapter.route, archive.route]]);
   assert.deepEqual(groups([full, chapter]), [[full.route], [chapter.route]]);
   assert.deepEqual(groups([full]), [[full.route]]);
+});
+
+test("Biblios counts distinct authorised chapters for keyword promotion and rank", () => {
+  const window = bibliosSearch();
+  const chapter = (id, title, inlineCode = "", version = "main") => ({
+    kind: "chapter", component: "guide", version, route: "/guide/" + version + "/#" + id,
+    title, inlineCode
+  });
+  const rows = [chapter("a", "Bag"), chapter("a", "Bag", "", "archive"),
+    chapter("b", "Bag"), chapter("c", "Bag"), chapter("d", "Details", "BAG"),
+    chapter("d", "Details", "BAG", "archive")];
+  const groups = docs => Array.from(window.group(window.build(docs)("bag")),
+    editions => Array.from(editions, row => row.route.split("#")[1]).join(""));
+  assert.deepEqual(groups(rows), ["aa", "b", "c", "dd"]);
+  assert.deepEqual(groups([...rows, chapter("e", "Example", "BAG")]), ["aa", "b", "dd", "c", "e"]);
 });
 
 test("private searches leave form navigation to the server and recheck restored pages", () => {

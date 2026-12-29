@@ -1,0 +1,78 @@
+Modul	Anfrage	Ziel	Original vorher	Original nachher	Klein vorher	Klein nachher	Klein eingeschränkt vorher	Klein eingeschränkt nachher
+Biblios	MANDATORY	/refhb/main/#_allgemeine_aussagen_zu_attributen	2	2	2	2	0	0
+Biblios	BAG	/refhb/main/#_strukturattribute	2	2	7	3	0	0
+Biblios	ORDERED	/refhb/main/#_geordnete_beziehungen	1	1	1	1	0	0
+Biblios	TEXT	/refhb/main/#_zeichenketten_2	1	1	4	3	0	0
+Biblios	BOOLEAN	/refhb/main/#_boolean	2	2	1	1	0	0
+Biblios	COORD	/refhb/main/#_koordinaten	1	1	4	3	0	0
+Biblios	UNIQUE	/refhb/main/#_konsistenzbedingungen	1	1	1	1	0	0
+Biblios	EXTENDS	/refhb/main/#_vererbung	1	1	1	1	0	0
+Biblios	VIEW	/refhb/main/#_sichten	2	2	2	2	0	0
+Biblios	TOPIC	/refhb/main/#_themen	1	1	4	3	0	0
+Biblios	NO OID	/refhb/main/#_klassen_und_strukturen	1	1	1	1	0	0
+Biblios	REFSYSTEM MODEL	/refhb/main/#_modelle	3	3	3	3	0	0
+Biblios	ANYUNIT	/refhb/main/#_basiseinheiten	1	1	1	1	0	0
+Biblios	METAOBJECT OF	/refhb/main/#_parameter_von_signaturen	1	1	1	1	0	0
+Biblios	UNDEFINED	/refhb/main/#_ausdrücke	2	2	2	2	0	0
+Biblios	ENUMVAL	/refhb/main/#_funktionen	1	1	1	1	0	0
+Biblios	BASED ON	/refhb/main/#_darstellungsbeschreibungen	1	1	1	1	0	0
+Biblios	order_pos	/refhb/main/#_eingebettete_beziehungen	2	2	2	2	0	0
+Biblios	1997-12-01	/refhb/main/#_codierung_von_datum	1	1	1	1	0	0
+Biblios	Namensraum	/refhb/main/#_namensräume	1	1	1	1	0	0
+Biblios	Kurvenstück	/refhb/main/#_geometrie_des_linienzugs	2	2	2	2	0	0
+Biblios	LIST	/refhb/main/#_strukturattribute	1	1	2	2	0	0
+Biblios	CARDINALITY	/refhb/main/#_beschreibung_von_beziehungen	2	2	2	2	0	0
+Biblios	MTEXT	/refhb/main/#_zeichenketten_2	1	1	2	2	0	0
+Biblios	OTHERS	/refhb/main/#_aufzählungen	1	1	1	1	0	0
+Biblios	HALIGNMENT	/refhb/main/#_textausrichtungen	1	1	1	1	0	0
+Biblios	NUMERIC	/refhb/main/#_numerische_datentypen	1	1	1	1	0	0
+Biblios	DATE	/refhb/main/#_datum_und_zeit	1	1	3	3	0	0
+Biblios	DATETIME	/refhb/main/#_datum_und_zeit	1	1	1	1	0	0
+Biblios	MULTICOORD	/refhb/main/#_koordinaten	1	1	2	2	0	0
+Biblios	ANYOID	/refhb/main/#_wertebereiche_von_objektidentifikationen	1	1	1	1	0	0
+Biblios	BINARY	/refhb/main/#_gefässe	1	1	1	1	0	0
+Biblios	POLYLINE	/refhb/main/#_linienzug_mit_strecken_und_kreisbogen_als_vordefinierte_kurvenstücke	1	1	1	1	0	0
+Biblios	SURFACE	/refhb/main/#_einzelflächen	2	2	2	2	0	0
+Biblios	AREA	/refhb/main/#_flächen_einer_gebietseinteilung	2	2	2	2	0	0
+Biblios	PARAMETER	/refhb/main/#_parameter	1	1	1	1	0	0
+Biblios	SET CONSTRAINT	/refhb/main/#_konsistenzbedingungen	1	1	1	1	0	0
+Biblios	--exportModels	/ili2db/release/5.5.1/#_export_aus_der_datenbank	1	1	1	1	1	1
+Biblios	--sqlEnableNull	/ili2db/release/5.5.1/#_fehlerhafte_daten	1	1	1	1	1	1
+Biblios	--createEnumTxtCol	/ili2db/release/5.5.1/#_fall_1_4	1	1	1	1	1	1
+Biblios	--createGeomIdx	/ili2db/release/5.5.1/#_fall_1_6	1	1	1	1	1	1
+Biblios	--deleteData	/ili2db/release/5.5.1/#_fall_2_2	1	1	1	1	1	1
+Biblios	--metaConfig	/ili2db/release/5.5.1/#_fall_1_7	3	3	3	3	3	3
+Biblios	toXmlDateTime	/ilitransformer/main/#_date_funktionen	2	2	2	2	2	2
+Biblios	refEquals	/ilitransformer/main/#_referenz_funktionen	1	1	1	1	1	1
+Biblios	__objectOid	/ilitransformer/main/#_reservierter_lookup_schlüssel	1	1	1	1	1	1
+Biblios	REF-UNRESOLVED	/ilitransformer/main/#_ilitrf_run_laufzeit	1	1	1	1	1	1
+Biblios	CRS-MISMATCH	/ilitransformer/main/#_ilitrf_geom_geometrie	1	1	1	1	1	1
+Biblios	generateUuid	/ilitransformer/main/#_basket_strategien	1	1	1	1	1	1
+Biblios	Null	/ilitransformer/main/#_null_behandlung	3	3	1	1	1	1
+Biblios	XML	/refhb/main/#_gefässe	8	8	62	62	0	0
+Blog	raster_mean	/2026/10/08/lets-hop-10/	1	1	1	1	1	1
+Blog	DiagnosticCatalog	/2026/08/05/interlis-leicht-gemacht-number-68/	1	1	1	1	0	0
+Blog	enumMap	/2026/07/30/interlis-leicht-gemacht-number-67/	1	1	1	1	0	0
+Blog	read_xtf	/2026/07/23/interlis-leicht-gemacht-number-65/	1	1	1	1	0	0
+Blog	IomObject	/2026/07/09/interlis-leicht-gemacht-number-64/	1	1	1	1	0	0
+Blog	fatjar	/2026/05/15/spring-boot-von-dünn-zu-dick/	1	1	1	1	1	1
+Blog	Geometry Calculator	/2026/05/10/lets-hop-07/	1	1	1	1	1	1
+Blog	gdalwarp	/2026/03/30/lets-hop-06/	1	1	1	1	1	1
+Blog	--metaConfig	/2026/03/16/lets-hop-04/	2	2	2	2	1	1
+Blog	ili2gpkg	/2026/03/13/lets-hop-03/	7	7	7	7	1	1
+Blog	UML/INTERLIS Editor	/2025/10/19/interlis-leicht-gemacht-number-59/	5	5	5	5	0	0
+Blog	ilimodels.xml	/2025/07/21/interlis-leicht-gemacht-number-52/	2	2	2	2	0	0
+Blog	IliPrettyPrinter	/2025/04/13/interlis-leicht-gemacht-number-49/	1	1	1	1	0	0
+Blog	BAG	/2025/03/24/interlis-leicht-gemacht-number-47/	1	1	1	1	0	0
+Blog	ID	/2025/02/09/interlis-leicht-gemacht-number-46/	1	1	1	1	0	0
+Blog	fromIomCoord	/2024/12/27/interlis-leicht-gemacht-number-45/	1	1	1	1	0	0
+Blog	OID AS	/2024/11/18/interlis-leicht-gemacht-number-44/	1	1	1	1	0	0
+Blog	JVM	/2024/10/20/interlis-leicht-gemacht-number-43/	1	1	1	1	0	0
+Blog	OLLAMA_HOST	/2024/06/24/ai_behoerdensprache_ade/	1	1	1	1	1	1
+Blog	RouteBuilder	/2024/05/31/interlis-leicht-gemacht-number-42/	1	1	1	1	0	0
+Blog	Range	/2024/05/13/statuscode-206-cogtiff/	1	1	1	1	1	1
+Blog	CREATE VIEW	/2024/01/28/duckdb-lizenzgebuehren/	1	1	1	1	1	1
+Blog	--preScript	/2024/01/15/interlis-leicht-gemacht-number-40/	1	1	1	1	0	0
+Blog	Content-Range	/2023/12/30/statuscode-206-duckdbundparquet/	1	1	2	2	2	2
+Blog	COG	/2023/12/29/statuscode-206-letsgetstarted/	1	1	2	2	2	2
+Blog	TID	/2023/07/20/ogd-made-easy-02/	2	2	2	2	1	1
