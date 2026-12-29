@@ -479,18 +479,9 @@ class BibliosE2ETest {
         String notePage = Files.readString(outputRoot.resolve("mydocs/main/guide/index.html"));
         assertTrue(notePage.contains("Hinweis") || notePage.contains("Note"),
             "NOTE admonition should render a visible caption (localized where configured).");
-        assertions.assertFileContains("site-assets/styles.css", ".doc-content .admonitionblock.note {");
-        assertions.assertFileContains("site-assets/styles.css", "#f1fafe");
-        assertions.assertFileContains("site-assets/styles.css", "#d4e7f4");
-        assertions.assertFileContains("site-assets/styles.css", "#1E4ED8");
-        assertions.assertFileContains("site-assets/styles.css", "background-color: #60A6FA");
-        assertions.assertFileContains("site-assets/styles.css", "mask-image: url(\"data:image/svg+xml");
-        assertions.assertFileContains("site-assets/styles.css", "-webkit-mask-image: url(\"data:image/svg+xml");
-        assertions.assertFileContains("site-assets/styles.css", "class='bi bi-info-circle'");
-        assertions.assertFileContains("site-assets/styles.css", "M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16");
-        assertions.assertFileContains("site-assets/styles.css", "m8.93 6.588-2.29.287-.082.38");
-        assertions.assertFileContains("site-assets/styles.css", "1.178-.252 1.465-.598");
-        assertions.assertFileContains("site-assets/styles.css", ".doc-content .admonitionblock.note td.icon .title::before");
+        assertions.assertFileContains("site-assets/styles.css", ".doc-content .admonitionblock {");
+        assertions.assertFileContains("site-assets/styles.css", "--accent: var(--color-link);");
+        assertions.assertFileContains("site-assets/styles.css", "content: attr(title);");
     }
 
     /**
@@ -532,22 +523,11 @@ class BibliosE2ETest {
         assertions.assertFileContains("site-assets/styles.css", ".doc-content .paragraph.small > p {");
         assertions.assertFileContains("site-assets/styles.css", "font-size: 0.85rem;");
         assertions.assertFileContains("site-assets/styles.css", "line-height: 1.4;");
-        assertions.assertFileContains("site-assets/styles.css", ".doc-content .admonitionblock.tip {");
-        assertions.assertFileContains("site-assets/styles.css", "#FFF7D6");
-        assertions.assertFileContains("site-assets/styles.css", "#F2D27A");
-        assertions.assertFileContains("site-assets/styles.css", "#9A6700");
-        assertions.assertFileContains("site-assets/styles.css", "background-color: #F4B400");
-        assertions.assertFileContains("site-assets/styles.css", "class='bi bi-lightbulb'");
-        assertions.assertFileContains("site-assets/styles.css", "M2 6a6 6 0 1 1 10.174 4.31");
-        assertions.assertFileContains("site-assets/styles.css", "M7 14.5h2v.5a1 1 0 0 1-2 0z");
-        assertions.assertFileContains("site-assets/styles.css", ".doc-content .admonitionblock.important {");
-        assertions.assertFileContains("site-assets/styles.css", "#F5F0FF");
-        assertions.assertFileContains("site-assets/styles.css", "#D8C8FA");
-        assertions.assertFileContains("site-assets/styles.css", "#6B3FB5");
-        assertions.assertFileContains("site-assets/styles.css", "background-color: #8B5CF6");
-        assertions.assertFileContains("site-assets/styles.css", "class='bi bi-exclamation-circle'");
-        assertions.assertFileContains("site-assets/styles.css", "M7.002 11a1 1 0 1 1 2 0");
-        assertions.assertFileContains("site-assets/styles.css", ".doc-content .admonitionblock.important td.icon .title::before");
+        assertions.assertFileContains("site-assets/styles.css", ".doc-content .admonitionblock.caution,");
+        assertions.assertFileContains("site-assets/styles.css", ".doc-content .admonitionblock.warning {");
+        assertions.assertFileContains("site-assets/styles.css", "--color-warning: #D32626;");
+        assertions.assertFileContains("site-assets/styles.css", "--accent: var(--color-warning);");
+        assertions.assertFileContains("site-assets/styles.css", "color: var(--accent);");
     }
 
     /**
@@ -586,7 +566,7 @@ class BibliosE2ETest {
         assertions.assertFileContains("site-assets/styles.css", "font-size: 0.9rem;");
         assertions.assertFileContains("site-assets/styles.css", ".doc-content .imageblock > .title,");
         assertions.assertFileContains("site-assets/styles.css", ".doc-content .listingblock > .title {");
-        assertions.assertFileContains("site-assets/styles.css", ".doc-content .admonitionblock.note {");
+        assertions.assertFileContains("site-assets/styles.css", ".doc-content .admonitionblock {");
     }
 
     /**
@@ -638,10 +618,9 @@ class BibliosE2ETest {
 
         SiteAssertions assertions = new SiteAssertions(outputRoot);
         assertions.assertFileContains("mydocs/main/guide/index.html", "class=\"sidebarblock keypoint\"");
-        assertions.assertFileContains("site-assets/styles.css", ".doc-content .sidebarblock.keypoint {");
-        assertions.assertFileContains("site-assets/styles.css", ".doc-content .sidebarblock.keypoint::before {");
-        assertions.assertFileContains("site-assets/styles.css", "top: calc((1em * var(--lh-body) - var(--keypoint-triangle-height)) / 2);");
-        assertions.assertFileContains("site-assets/styles.css", "margin: 1.25rem 0 1.25rem 1.5rem;");
+        assertions.assertFileContains("site-assets/styles.css", ".doc-content .sidebarblock.keypoint,");
+        assertions.assertFileContains("site-assets/styles.css", ".doc-content .exampleblock.keypoint,");
+        assertions.assertFileContains("site-assets/styles.css", "border-inline-start: 3px solid var(--accent);");
         assertions.assertFileContains("site-assets/styles.css", ".doc-content .sidebarblock {");
         assertions.assertFileContains("site-assets/styles.css", "border: 1px solid var(--color-sidebarblock-border);");
     }
