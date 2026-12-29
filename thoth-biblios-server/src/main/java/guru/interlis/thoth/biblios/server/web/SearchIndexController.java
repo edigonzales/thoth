@@ -4,7 +4,9 @@ import guru.interlis.thoth.biblios.server.access.AccessService;
 import guru.interlis.thoth.biblios.server.publication.PublicationPackage;
 import guru.interlis.thoth.biblios.server.publication.SearchIndexEntry;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -35,11 +37,13 @@ public class SearchIndexController {
     }
 
     @GetMapping(value = "/api/search-index", produces = MediaType.APPLICATION_JSON_VALUE)
-    public String searchIndex(HttpServletRequest request, Authentication authentication) {
+    public ResponseEntity<String> searchIndex(HttpServletRequest request, Authentication authentication) {
         Set<String> allowed = accessService.allowedSourceIds(portalSession.principal(request, authentication));
         List<SearchIndexEntry> filtered = publicationPackage.searchIndex().stream()
             .filter(entry -> allowed.contains(entry.component()))
             .toList();
-        return objectMapper.writeValueAsString(filtered);
+        return ResponseEntity.ok()
+            .header(HttpHeaders.CACHE_CONTROL, "private, no-store")
+            .body(objectMapper.writeValueAsString(filtered));
     }
 }

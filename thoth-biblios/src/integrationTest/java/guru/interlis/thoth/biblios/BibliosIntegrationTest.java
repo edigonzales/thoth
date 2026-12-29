@@ -937,16 +937,18 @@ class BibliosIntegrationTest {
         assertTrue(stylesCss.contains(".nav-item.is-collapsible.is-collapsed > .nav-subtree"));
 
         String searchJs = Files.readString(outputRoot.resolve("site-assets/search.js"));
-        assertTrue(searchJs.contains("setBranchExpanded"));
-        assertTrue(searchJs.contains("bindCollapsibleToggles"));
+        assertTrue(html.contains("site-assets/navigation.js"));
+        assertFalse(html.contains("site-assets/lunr.min.js"));
+        assertTrue(Files.exists(outputRoot.resolve("site-assets/navigation.js")));
         assertTrue(searchJs.contains("buildResultHref"));
         assertTrue(searchJs.contains("initDocumentHighlights"));
         assertTrue(searchJs.contains("parseSearchState"));
         assertTrue(searchJs.contains("syncSearchFormState"));
         assertTrue(searchJs.contains("filterDocumentsByScope"));
         assertTrue(searchJs.contains("sectionPath"));
-        assertTrue(searchJs.contains("sectionLevel"));
-        assertTrue(searchJs.contains("dedupeResultsByRoute"));
+        String searchHtml = Files.readString(outputRoot.resolve("search/index.html"));
+        assertTrue(searchHtml.contains("site-assets/search-core.js"));
+        assertTrue(searchHtml.contains("data-static-index=\"true\""));
 
         String searchIndex = Files.readString(outputRoot.resolve("search-index.json"));
         assertTrue(searchIndex.contains("\"kind\":\"chapter\""));
@@ -973,7 +975,7 @@ class BibliosIntegrationTest {
             = Welcome
             :doctype: book
 
-            Landing page without section headings.
+            Landing page without section headings. See `pageCode`.
             """);
         try (Git git = Git.open(repoDir.toFile())) {
             git.add().addFilepattern("docs/index.adoc").call();
@@ -1002,6 +1004,7 @@ class BibliosIntegrationTest {
         assertTrue(searchIndex.contains("\"pageTitle\":\"Welcome\""));
         assertTrue(searchIndex.contains("\"sectionPath\":\"Welcome\""));
         assertTrue(searchIndex.contains("\"sectionLevel\":0"));
+        assertTrue(searchIndex.contains("\"inlineCode\":\"pageCode\""));
         assertTrue(searchIndex.contains("\"route\":\"/mydocs/main/\""));
     }
 
@@ -1042,6 +1045,10 @@ class BibliosIntegrationTest {
         assertTrue(searchIndex.contains("Level Four"));
         assertTrue(searchIndex.contains("\"sectionLevel\":4"));
         assertTrue(searchIndex.contains("#_level_four"));
+        assertTrue(searchIndex.contains("\"inlineCode\":\"outer\""));
+        assertTrue(searchIndex.contains("\"inlineCode\":\"inner\""));
+        assertTrue(searchIndex.contains("listingOnly"));
+        assertFalse(searchIndex.contains("tooDeep"));
         assertFalse(searchIndex.contains("\"sectionLevel\":5"));
         assertFalse(searchIndex.contains("#_level_five"));
     }

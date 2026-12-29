@@ -54,6 +54,12 @@ class PublicationPackageIntegrationTest {
         String manifest = Files.readString(target.resolve("manifest.json"));
         assertTrue(manifest.contains("internal-docs/main/"), manifest);
         assertTrue(manifest.contains("site-assets/styles.css"), manifest);
+        for (String asset : List.of("search-core.js", "search.js", "lunr.min.js", "navigation.js")) {
+            assertTrue(manifest.contains("site-assets/" + asset), manifest);
+            assertTrue(Files.isRegularFile(target.resolve("files/site-assets/" + asset)));
+        }
+        assertFalse(Files.exists(target.resolve("files/search-index.js")));
+        assertFalse(Files.exists(target.resolve("files/search-index.json")));
         assertEquals(includePublic, manifest.contains("public-docs/main/"));
         String catalog = Files.readString(target.resolve("catalog.json"));
         assertTrue(catalog.contains("internal-docs"));
@@ -64,7 +70,9 @@ class PublicationPackageIntegrationTest {
         assertFalse(fragment.contains("site-header"));
         assertArrayEquals(Files.readAllBytes(tempDir.resolve("internal-repo/docs/secret.png")),
             Files.readAllBytes(target.resolve("files/internal-docs/main/secret.png")));
-        assertTrue(Files.readString(target.resolve("search-index.json")).contains("internal-docs"));
+        String index = Files.readString(target.resolve("search-index.json"));
+        assertTrue(index.contains("internal-docs"));
+        assertTrue(index.contains("\"inlineCode\":\"privateCode\""));
     }
 
     @Test
@@ -156,7 +164,7 @@ class PublicationPackageIntegrationTest {
             new TestRepoBuilder(repo).withBasicDocs();
             javax.imageio.ImageIO.write(new java.awt.image.BufferedImage(1, 1, java.awt.image.BufferedImage.TYPE_INT_RGB),
                 "png", repo.resolve("docs/secret.png").toFile());
-            Files.writeString(repo.resolve("docs/index.adoc"), "\nimage::secret.png[]\n", java.nio.file.StandardOpenOption.APPEND);
+            Files.writeString(repo.resolve("docs/index.adoc"), "\n`privateCode`\n\nimage::secret.png[]\n", java.nio.file.StandardOpenOption.APPEND);
             try (var git = org.eclipse.jgit.api.Git.open(repo.toFile())) {
                 git.add().addFilepattern(".").call();
                 git.commit().setMessage("attachment").setAuthor("Test", "test@example.org").call();

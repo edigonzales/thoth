@@ -1,0 +1,34 @@
+Modul,Auswahl,Suchanfrage,Zieltitel,Zieladresse,Trefferzahl in beiden Läufen,Rang vorher,Rang mit inlineCode,Erster Treffer vorher,Erster Treffer mit inlineCode
+Biblios,bisher,MANDATORY,3.6.1. Allgemeine Aussagen zu Attributen,/refhb/main/#_allgemeine_aussagen_zu_attributen,44,33,2,Das Zeit-Modell,3.8. Wertebereiche und Konstanten
+Biblios,bisher,BAG,3.6.4. Strukturattribute,/refhb/main/#_strukturattribute,50,27,7,3.9.1. bag — BAG OF STRUCTURE,3.9.1. bag — BAG OF STRUCTURE
+Biblios,bisher,ORDERED,3.7.4. Geordnete Beziehungen,/refhb/main/#_geordnete_beziehungen,12,3,1,3.8.4. Boolean,3.7.4. Geordnete Beziehungen
+Biblios,bisher,TEXT,3.8.1. Zeichenketten,/refhb/main/#_zeichenketten_2,80,16,5,4.4.3.2. Text,4.4.3.2. Text
+Biblios,bisher,BOOLEAN,3.8.4. Boolean,/refhb/main/#_boolean,22,1,1,3.8.4. Boolean,3.8.4. Boolean
+Biblios,bisher,COORD,3.8.8. Koordinaten,/refhb/main/#_koordinaten,42,12,4,Datensatz RoadsExdm2ien gemäss Datenmodell RoadsExdm2ien,6.4.4. geometry-Block
+Biblios,bisher,UNIQUE,3.12. Konsistenzbedingungen,/refhb/main/#_konsistenzbedingungen,13,6,1,Variante Zentrale Regelung,3.12. Konsistenzbedingungen
+Biblios,bisher,EXTENDS,3.4. Vererbung,/refhb/main/#_vererbung,66,32,1,3.9.1. Basiseinheiten,3.4. Vererbung
+Biblios,bisher,VIEW,3.15. Sichten,/refhb/main/#_sichten,18,5,2,4.2.3. Transferierbare Objekte,3.5.4. Namensräume
+Biblios,neu,TOPIC,3.5.2. Themen,/refhb/main/#_themen,48,15,4,6.4.3. query-Felder,6.4.3. query-Felder
+Biblios,neu,NO OID,3.5.3. Klassen und Strukturen,/refhb/main/#_klassen_und_strukturen,3,1,1,3.5.3. Klassen und Strukturen,3.5.3. Klassen und Strukturen
+Biblios,neu,REFSYSTEM MODEL,3.5.1. Modelle,/refhb/main/#_modelle,14,4,3,3.10.3. Referenzsysteme,3.10.3. Referenzsysteme
+Biblios,neu,ANYUNIT,3.9.1. Basiseinheiten,/refhb/main/#_basiseinheiten,4,2,1,3.10.3. Referenzsysteme,3.9.1. Basiseinheiten
+Biblios,neu,METAOBJECT OF,3.10.2.2. Parameter von Signaturen,/refhb/main/#_parameter_von_signaturen,8,2,1,4.3.11.17. Codierung von Metaobjekten,3.10.2.2. Parameter von Signaturen
+Biblios,neu,UNDEFINED,3.13. Ausdrücke,/refhb/main/#_ausdrücke,7,5,2,Das Zeit-Modell,3.14. Funktionen
+Biblios,neu,ENUMVAL,3.14. Funktionen,/refhb/main/#_funktionen,3,1,1,3.14. Funktionen,3.14. Funktionen
+Biblios,neu,BASED ON,3.16. Darstellungsbeschreibungen,/refhb/main/#_darstellungsbeschreibungen,13,7,1,Grafikbeschreibung RoadsExgm2ien,3.16. Darstellungsbeschreibungen
+Biblios,neu,order_pos,4.3.9.1. Eingebettete Beziehungen,/refhb/main/#_eingebettete_beziehungen,5,3,2,4.3.9.2. Nicht eingebettete Beziehungen,4.3.9.2. Nicht eingebettete Beziehungen
+Biblios,neu,1997-12-01,4.3.11.6. Codierung von Datum,/refhb/main/#_codierung_von_datum,1,1,1,4.3.11.6. Codierung von Datum,4.3.11.6. Codierung von Datum
+Biblios,neu,Namensraum,3.5.4. Namensräume,/refhb/main/#_namensräume,3,1,1,3.5.4. Namensräume,3.5.4. Namensräume
+Biblios,neu,Kurvenstück,3.8.12.1. Geometrie des Linienzugs,/refhb/main/#_geometrie_des_linienzugs,5,2,2,3.8.12.3. Weitere Kurvenstück-Formen,3.8.12.3. Weitere Kurvenstück-Formen
+Blog DE,neu,raster_mean,"Let's Hop #10 - Lazy Raster: lesen, verarbeiten, auswertenº",/2026/10/08/lets-hop-10/,1,1,1,"Let's Hop #10 - Lazy Raster: lesen, verarbeiten, auswertenº","Let's Hop #10 - Lazy Raster: lesen, verarbeiten, auswertenº"
+Blog DE,neu,DiagnosticCatalog,INTERLIS leicht gemacht #68 - Noch mehr ♥ für ilic,/2026/08/05/interlis-leicht-gemacht-number-68/,1,1,1,INTERLIS leicht gemacht #68 - Noch mehr ♥ für ilic,INTERLIS leicht gemacht #68 - Noch mehr ♥ für ilic
+Blog DE,neu,enumMap,INTERLIS leicht gemacht #67 - DM01 ↔ DMAV: Champions League der Modelltransformationº,/2026/07/30/interlis-leicht-gemacht-number-67/,1,1,1,INTERLIS leicht gemacht #67 - DM01 ↔ DMAV: Champions League der Modelltransformationº,INTERLIS leicht gemacht #67 - DM01 ↔ DMAV: Champions League der Modelltransformationº
+Blog DE,neu,read_xtf,INTERLIS leicht gemacht #65 - INTERLIS goes SQLº,/2026/07/23/interlis-leicht-gemacht-number-65/,1,1,1,INTERLIS leicht gemacht #65 - INTERLIS goes SQLº,INTERLIS leicht gemacht #65 - INTERLIS goes SQLº
+Blog DE,neu,IomObject,INTERLIS leicht gemacht #64 - Modellwechsel auf Knopfdruck,/2026/07/09/interlis-leicht-gemacht-number-64/,6,6,1,Interlis leicht gemacht #14,INTERLIS leicht gemacht #64 - Modellwechsel auf Knopfdruck
+Blog DE,neu,fatjar,"Spring Boot - Durch dick und dünn, von dünn zu dick",/2026/05/15/spring-boot-von-dünn-zu-dick/,2,1,1,"Spring Boot - Durch dick und dünn, von dünn zu dick","Spring Boot - Durch dick und dünn, von dünn zu dick"
+Blog DE,neu,Geometry Calculator,Let's Hop #7 - A Quick One,/2026/05/10/lets-hop-07/,1,1,1,Let's Hop #7 - A Quick One,Let's Hop #7 - A Quick One
+Blog DE,neu,gdalwarp,Let's Hop #6 - Pixel für Pixel,/2026/03/30/lets-hop-06/,3,1,1,Let's Hop #6 - Pixel für Pixel,Let's Hop #6 - Pixel für Pixel
+Blog DE,neu,--metaConfig,Let's Hop #4 - Ich möchte Teil einer Validierung sein,/2026/03/16/lets-hop-04/,4,3,2,INTERLIS leicht gemacht #41 - Hello Datahub,INTERLIS leicht gemacht #41 - Hello Datahub
+Blog DE,neu,ili2gpkg,Let's Hop #3 - A native ili2db Integration for Apache Hop,/2026/03/13/lets-hop-03/,20,11,7,Interlis leicht gemacht #7,INTERLIS leicht gemacht #60 - INTERLIS IDE noch besser gemacht
+Blog DE,neu,UML/INTERLIS Editor,INTERLIS leicht gemacht #59 - INTERLIS IDE,/2025/10/19/interlis-leicht-gemacht-number-59/,10,5,5,"INTERLIS leicht gemacht #49 - Der UML/INTERLIS-Editor ist tot, lang lebe der UML/INTERLIS-Editor","INTERLIS leicht gemacht #49 - Der UML/INTERLIS-Editor ist tot, lang lebe der UML/INTERLIS-Editor"
+Blog DE,neu,ilimodels.xml,INTERLIS leicht gemacht #52 - Neues vom Modelfinder,/2025/07/21/interlis-leicht-gemacht-number-52/,10,2,2,INTERLIS leicht gemacht #31 - ili2repo,INTERLIS leicht gemacht #31 - ili2repo

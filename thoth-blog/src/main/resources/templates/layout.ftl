@@ -34,7 +34,7 @@
   </nav>
 </#macro>
 
-<#macro page pageTitle pageClass="" homeHero=false heroTitle="" componentModules=[]>
+<#macro page pageTitle searchPage=false pageClass="" homeHero=false heroTitle="" componentModules=[]>
 <!DOCTYPE html>
 <html lang="${locale?html}">
 <head>
@@ -79,7 +79,10 @@
   <script src="/assets/prism/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
   <script src="/assets/code-copy.js" defer></script>
   <script src="/assets/image-lightbox.js" defer></script>
+  <#if searchPage>
   <script src="/assets/lunr.min.js" defer></script>
+  <script src="/assets/search-core.js" defer></script>
+  </#if>
   <script src="/assets/search.js" defer></script>
   <#list componentModules as module>
     <script type="module" src="${module}"></script>
@@ -93,6 +96,7 @@
       data-no-results="${messages.noResults?html}"
       data-enter-query="${messages.enterQuery?html}"
       data-enter-search-term="${messages.enterSearchTerm?html}"
+      data-search-error="${messages.searchError?html}"
       data-search-failed="${messages.searchFailed?html}"
       data-only-available="${messages.onlyAvailable?html}"
       data-multilingual="${(languageSwitcher?has_content)?string('true', 'false')}"<#if pageClass?has_content> class="${pageClass?html}"</#if>>

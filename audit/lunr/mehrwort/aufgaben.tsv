@@ -1,0 +1,73 @@
+ID	Modul	Aufgabe	Anfrage	Suchabsicht	Zieladresse
+BiN01	Biblios	Nachschlagen	MANDATORY	Sprachregel für die Pflichtangabe bei Attributen	/refhb/main/#_allgemeine_aussagen_zu_attributen
+BiN02	Biblios	Nachschlagen	BAG	Normative Definition einer ungeordneten Menge von Strukturelementen	/refhb/main/#_strukturattribute
+BiN03	Biblios	Nachschlagen	Codierung von Zeichenketten	XML-Zuordnung für TEXT und MTEXT	/refhb/main/#_codierung_von_zeichenketten
+BiN04	Biblios	Nachschlagen	Kardinalität	Regel für die minimale und maximale Anzahl an einer Beziehungsrolle	/refhb/main/#_kardinalität
+BiN05	Biblios	Nachschlagen	umwickelte Zwetschge	Beispiel zum Koordinatensystem im Benutzerhandbuch 2.3	/userhb/ili23/#_die_umwickelte_zwetschge_was_ist_ein_koordinatensystem
+BiN06	Biblios	Nachschlagen	Eindeutigkeitsbedingungen	Einführung im Benutzerhandbuch 2.3	/userhb/ili23/#_eindeutigkeitsbedingungen
+BiN07	Biblios	Nachschlagen	t_ili2db_basket	Beschreibung der Behältertabelle in ili2db 5.5.1	/ili2db/release/5.5.1/#_t_ili2db_basket
+BiN08	Biblios	Nachschlagen	Migration von 3.x nach 4.x	Migrationskapitel in ili2db 5.5.1	/ili2db/release/5.5.1/#_migration_von_3_x_nach_4_x
+BiN09	Biblios	Nachschlagen	--disableValidation	Anleitung zum Einlesen fehlerhafter Daten in ili2db 5.5.1	/ili2db/release/5.5.1/#_fehlerhafte_daten
+BiN10	Biblios	Nachschlagen	validate-mapping	Beschreibung des CLI-Befehls im Transformer	/ilitransformer/main/#_validate_mapping
+BiN11	Biblios	Nachschlagen	BagSpec	YAML-Referenz zu strukturierten Listen	/ilitransformer/main/#_bagspec
+BiN12	Biblios	Nachschlagen	coordEquals	Funktionssignatur für den Koordinatenvergleich	/ilitransformer/main/#_geometry_funktionen
+BiT01	Biblios	Themensuche	Zeichen	Zeichenvorrat oder erlaubte Zeichencodierungen in Sprache oder Transfer klären	
+BiT02	Biblios	Themensuche	Koordinaten	Aufbau, Dimensionen oder Bezug eines Koordinatenwerts verstehen	
+BiT03	Biblios	Themensuche	Linien	Modellierung von Linien, Kurvenstücken oder gerichteten Linien verstehen	
+BiT04	Biblios	Themensuche	Vererbung	Prinzip oder Einsatz der Vererbung im Datenmodell verstehen	
+BiT05	Biblios	Themensuche	TEXT MTEXT	Unterschied bei erlaubten Zeichen oder Zeilenumbrüchen klären	
+BiT06	Biblios	Themensuche	Klasse Struktur	Klassen und Strukturen unterscheiden, insbesondere Objektidentität	
+BiT07	Biblios	Themensuche	ili2db Schemaimport	Datenbankschema aus einem Modell erzeugen, Aufruf oder Ablauf finden	
+BiT08	Biblios	Themensuche	YAML Mapping	Aufbau oder vollständiges Beispiel eines Transformer-Mappings in YAML finden	
+BiT09	Biblios	Themensuche	fehlerhafte Daten importieren	Trotz Validierungsfehlern Daten in ili2db laden	
+BiT10	Biblios	Themensuche	Kreisbogen definieren	Syntax oder konkretes Modellbeispiel für Bögen in einem Linienzug finden	
+BiT11	Biblios	Themensuche	Wie definiere ich eine Aufzählung?	Zulässige Werte mit einem Aufzählungstyp im Modell festlegen	
+BiT12	Biblios	Themensuche	Wie prüfe ich ein Mapping?	Ein Transformer-Mapping vor der Transformation prüfen	
+BlN01	Blog	Nachschlagen	INTERLIS leicht gemacht #53	Folge 53 über Compiler-Bindings wiederfinden	/2025/07/22/interlis-leicht-gemacht-number-53/
+BlN02	Blog	Nachschlagen	Let’s Hop #3	Folge 3 der Hop-Serie zur ili2db-Integration	/2026/03/13/lets-hop-03/
+BlN03	Blog	Nachschlagen	ÖREB-Kataster richtig gemacht #12	Aktualisierung der Compliance Test Suite in Teil 12	/2023/01/01/oereb-kataster-richtig-gemacht-12/
+BlN04	Blog	Nachschlagen	GeoServer Magie #2	Zweiten Beitrag zu GetFeatureInfo finden	/2023/11/03/geoserver-magie-2/
+BlN05	Blog	Nachschlagen	MapCache: Disk vs. SQLite	Vergleich der Speicherarten von MapCache	/2016/07/01/mapcache-disk-vs-sqlite/
+BlN06	Blog	Nachschlagen	Documentation as Code	Gleichnamiger Beitrag über Dokumentation aus Code	/2024/10/18/docs_as_code/
+BlN07	Blog	Nachschlagen	Karten rendern mit PyQGIS	Gleichnamiger Praxisbeitrag zur Kartenerzeugung	/2014/10/19/karten-rendern-mit-pyqgis/
+BlN08	Blog	Nachschlagen	ili2duckdb	Vorstellung von ili2duckdb in Folge 40	/2024/01/15/interlis-leicht-gemacht-number-40/
+BlN09	Blog	Nachschlagen	INTERLIS Repository Checker	Vorstellung des Prüfwerkzeugs in Folge 30	/2022/08/interlis-leicht-gemacht-number-30/
+BlN10	Blog	Nachschlagen	jEdit	Beitrag zum einfacheren Modellieren mit jEdit	/2025/09/17/interlis-leicht-gemacht-number-56/
+BlN11	Blog	Nachschlagen	REST-API ilivalidator	Beitrag zu den API-Neuerungen des Validierungsdienstes in Folge 29	/2022/07/24/interlis-leicht-gemacht-number-29/
+BlN12	Blog	Nachschlagen	report server	Erfahrungsbericht zum selbst gebauten Reportserver	/2024/04/02/reportingserver/
+BlT01	Blog	Themensuche	ÖREB	Einen Dienst, eine Datenhaltung oder ein Anwendungsbeispiel zum ÖREB-Kataster verstehen	
+BlT02	Blog	Themensuche	DuckDB	Praktischen Einsatz der Datenbank für Datenverarbeitung kennenlernen	
+BlT03	Blog	Themensuche	ilivalidator	Anwendung, Integration oder Betrieb des Validators kennenlernen	
+BlT04	Blog	Themensuche	Bezugsrahmenwechsel	Ein Verfahren für den Wechsel des räumlichen Bezugsrahmens kennenlernen	
+BlT05	Blog	Themensuche	INTERLIS Python	Konkretes Werkzeug oder Beispiel für INTERLIS aus Python finden	
+BlT06	Blog	Themensuche	QGIS Server	Einsatz oder Leistung von QGIS Server als Kartendienst beurteilen	
+BlT07	Blog	Themensuche	GeoServer GetFeatureInfo	Eine Objektabfrage mit GeoServer konfigurieren oder ausgeben	
+BlT08	Blog	Themensuche	Apache Hop ili2db	In Hop INTERLIS-Daten mit ili2db lesen oder schreiben	
+BlT09	Blog	Themensuche	Shapefiles validieren	Shape-Daten auf Konformität prüfen	
+BlT10	Blog	Themensuche	Höhenkurven glätten	Aus einem Geländemodell geglättete Höhenlinien erzeugen	
+BlT11	Blog	Themensuche	Wie prüfe ich eine Modellablage?	Werkzeug oder Vorgehen zur Prüfung einer INTERLIS-Modellablage finden	
+BlT12	Blog	Themensuche	Wie kann ich INTERLIS in QGIS validieren?	Validierung aus QGIS starten oder Validierungsfehler dort untersuchen	
+BiN13	Biblios	Nachschlagen	Abgeleitete Einheiten	Regeln für das Ableiten von Einheiten im Referenzhandbuch	/refhb/main/#_abgeleitete_einheiten
+BiN14	Biblios	Nachschlagen	Zeichentabelle normativ	Normativer Anhang zu unterstützten Zeichen	/refhb/main/#_zeichentabelle_normativ
+BiN15	Biblios	Nachschlagen	ili2db Log-Meldungen	Erklärung der Meldungen in ili2db 5.5.1	/ili2db/release/5.5.1/#_log_meldungen
+BiN16	Biblios	Nachschlagen	Hello Copy YAML	YAML-Fassung der ersten Transformer-Demo	/ilitransformer/main/#_demo_01_hello_copy_yaml
+BiN17	Biblios	Nachschlagen	dokumentierter Informationsverlust	Referenz für loss im Transformer	/ilitransformer/main/#_loss_dokumentierter_informationsverlust
+BiN18	Biblios	Nachschlagen	Piste Linie Fläche	Einstieg zu den Geometrietypen anhand der Piste in INTERLIS 2.3	/userhb/ili23/#_ist_eine_piste_eine_linie_oder_eine_fläche_geometrietypen
+BiT13	Biblios	Themensuche	Kommentare schreiben	Syntax von Kommentaren im INTERLIS-Modell finden	
+BiT14	Biblios	Themensuche	Datum und Zeit definieren	Datumswerte und Uhrzeiten im Modell festlegen	
+BiT15	Biblios	Themensuche	Koordinaten runden	Umgang mit Rundungen von Koordinaten im Modell verstehen	
+BiT16	Biblios	Themensuche	Objektidentifikation festlegen	Regel oder Modellbeispiel zur Festlegung von Objektidentifikatoren finden	
+BiT17	Biblios	Themensuche	Wie exportiere ich Daten mit ili2db?	Ablauf oder Aufruf für den Export aus der Datenbank ermitteln	
+BiT18	Biblios	Themensuche	Wie kann ich eine GeoPackage Datei lesen?	GeoPackage als Eingabe in einer Transformation verwenden	
+BlN13	Blog	Nachschlagen	INTERLIS leicht gemacht #31	Folge 31 über ili2repo	/2022/10/17/interlis-leicht-gemacht-number-31/
+BlN14	Blog	Nachschlagen	ÖREB Multi-Tenancy	Artikel über die Mandantenfähigkeit des Katasters	/2022/06/12/oereb-kataster-richtig-gemacht-7/
+BlN15	Blog	Nachschlagen	Cloud Optimized GeoTIFF Benchmark	Benchmark zu COG aus der HTTP-Serie	/2024/05/13/statuscode-206-cogtiff/
+BlN16	Blog	Nachschlagen	OGD made easy #1	Erster Teil zur Umwandlung von CSV in Parquet	/2023/07/10/ogd-made-easy-01/
+BlN17	Blog	Nachschlagen	REST-Service Spring Boot	Erfahrungsbericht zum REST-Service mit Spring Boot	/2017/01/01/rest-service-mit-spring-boot/
+BlN18	Blog	Nachschlagen	Hop Layer vergleichen	Folge 5 zu den Geometrieoperationen in Apache Hop	/2026/03/17/lets-hop-05/
+BlT13	Blog	Themensuche	Orthofotos NDVI berechnen	Vegetationsindex aus Luftbildern bestimmen	
+BlT14	Blog	Themensuche	INTERLIS binär übertragen	Binäres Austauschformat für INTERLIS kennenlernen	
+BlT15	Blog	Themensuche	PostGIS Koordinaten transformieren	Schweizer Koordinaten mit PostgreSQL umrechnen	
+BlT16	Blog	Themensuche	Datenflüsse automatisieren	Konkretes Verfahren für wiederkehrende Geodatenverarbeitung kennenlernen	
+BlT17	Blog	Themensuche	Wie erstelle ich einen ÖREB Auszug als PDF?	Erzeugung eines PDF-Auszuges im ÖREB-Kataster nachvollziehen	
+BlT18	Blog	Themensuche	Wie kann ich Geometrien mit Apache Hop bearbeiten?	Geometrieoperationen in Apache Hop ausführen	

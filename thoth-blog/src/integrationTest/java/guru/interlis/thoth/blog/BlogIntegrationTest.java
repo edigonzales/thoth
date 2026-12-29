@@ -101,6 +101,8 @@ class BlogIntegrationTest {
             2026-02-01
             :thoth-tags: Java
             ---
+            Use `run` and `--verbose`.
+
             [source,java,linenums]
             ----
             public class Main {
@@ -123,6 +125,10 @@ class BlogIntegrationTest {
 
         String postHtml = Files.readString(output.resolve("linenums/index.html"), StandardCharsets.UTF_8);
         Document doc = Jsoup.parse(postHtml);
+
+        String index = Files.readString(output.resolve("assets/search-index.json"));
+        assertTrue(index.contains("\"inlineCode\":\"run --verbose\""));
+        assertTrue(index.contains("println"));
 
         // Verify line-numbers class on first block
         var codeBlocks = doc.select("pre.language-java");

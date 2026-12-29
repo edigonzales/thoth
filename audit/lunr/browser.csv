@@ -1,0 +1,83 @@
+Modul,Prüfung,Bereich,Suchanfrage,Referenzziele (Titel oder Titelteil),Ränge der Ziele in gleicher Reihenfolge,Trefferzahl,Rang 1,Rang 2,Rang 3,Erstes Linkziel,Meldung oder Sprachhinweis
+Biblios,Nachschlagen,refhb,Kardinalität,Kardinalität,1,8,3.7.3. Kardinalität,4.3.9. Codierung von Beziehungen,3.6.4. Strukturattribute,/refhb/main/#_kardinalit%C3%A4t,
+Biblios,Nachschlagen,ili24,Vererbung im Grossen,Vererbung im Grossen,1,76,5.6. Vererbung im Grossen,6.14.5. Vererbung von Konsistenzbedingungen,5.1. Erbstücke und Erbrecht – Prinzipien der Vererbung,/userhb/ili24/#_vererbung_im_grossen,
+Biblios,Nachschlagen,refhb,Geordnete Beziehungen,Geordnete Beziehungen,1,27,3.7.4. Geordnete Beziehungen,4.3.9.1. Eingebettete Beziehungen,3.7. Eigentliche Beziehungen,/refhb/main/#_geordnete_beziehungen,
+Biblios,Nachschlagen,ili23,Eindeutigkeitsbedingungen,Eindeutigkeitsbedingungen,1,4,6.14.3. Eindeutigkeitsbedingungen,6.17.1. Allgemeines,6.17.2. Das Bildungsgesetz von Sichten,/userhb/ili23/#_eindeutigkeitsbedingungen,
+Biblios,Nachschlagen,refhb,Geometrie von Flächen,Geometrie von Flächen,1,140,3.8.13.1. Geometrie von Flächen,4.4.4.5. Flächen,3.8.12.1. Geometrie des Linienzugs,/refhb/main/#_geometrie_von_fl%C3%A4chen,
+Biblios,Nachschlagen,refhb,Formatierte Wertebereiche,Formatierte Wertebereiche,1,35,3.8.6. Formatierte Wertebereiche,"4.4.3.4. OIDType, formatierte Wertebereiche, Klassentypen, Attributpfade",3.8.9. Wertebereiche von Objektidentifikationen,/refhb/main/#_formatierte_wertebereiche,
+Biblios,Nachschlagen,refhb,Multi-Flächen,Multi-Flächen,1,20,4.4.4.6. Multi-Flächen,4.4.4.2. Multi-Koordinaten,4.4.4.4. Multi-Polylinien,/refhb/main/#_multi_fl%C3%A4chen,
+Biblios,Nachschlagen,5.5.1,Schemaimport in die Datenbank,Schemaimport in die Datenbank,1,44,1.1. Schemaimport in die Datenbank,1.2. Import in die Datenbank,2.1. Schemaimport-Funktionen,/ili2db/release/5.5.1/#_schemaimport_in_die_datenbank,
+Biblios,Nachschlagen,5.5.1,Export aus der Datenbank,Export aus der Datenbank,1,42,1.3. Export aus der Datenbank,2.3. Export-Funktionen,2.3.2. Fall 3.2,/ili2db/release/5.5.1/#_export_aus_der_datenbank,
+Biblios,Nachschlagen,global,Schnelleinstieg,Schnelleinstieg,1,5,1.3. Schnelleinstieg,1.3.1. Voraussetzungen,1.3.2. Build,/ilitransformer/main/#_schnelleinstieg,
+Biblios,Nachschlagen,5.5.1,--disableValidation,Fehlerhafte Daten,fehlt,0,,,,,"No results for ""--disableValidation""."
+Biblios,Nachschlagen,5.5.1,Überblick,Überblick,fehlt,0,,,,,"No results for ""Überblick""."
+Biblios,Thema,global,Vererbung,Vererbung | Prinzipien der Vererbung | Vererbung im Grossen | Vererbung von Konsistenzbedingungen,1 | 8 | 4 | 6,29,3.4. Vererbung,3.2.3. Vererbung,3.2.3. Vererbung,/refhb/main/#_vererbung,
+Biblios,Thema,global,Koordinatensysteme,Koordinatensysteme | Abbildungen zwischen Koordinatensystemen | Verschiedene Koordinatensysteme,1 | 9 | 3,22,Koordinatensysteme,Datenstruktur für Koordinatensysteme und Abbildungen zwischen diesen,6.7.4. Verschiedene Koordinatensysteme,/refhb/main/#_koordinatensysteme,
+Biblios,Thema,global,Beziehungen,Geordnete Beziehungen | Beziehungen mit Attributen | Mehrgliedrige Beziehungen | Beschreibung von Beziehungen,1 | 16 | 8 | 12,81,3.7.4. Geordnete Beziehungen,3.2.6. Beziehungen,3.2.6. Beziehungen,/refhb/main/#_geordnete_beziehungen,
+Biblios,Thema,global,Schemaimport,Schemaimport in die Datenbank | Schemaimport-Funktionen | Fall 1.1,3 | 1 | 9,26,2.1. Schemaimport-Funktionen,2.1. Schemaimport-Funktionen,1.1. Schemaimport in die Datenbank,/ili2db/release/5.5.1/#_schemaimport_funktionen,
+Biblios,Thema,global,Flächen,Flächen | Geometrie von Flächen | Flächen einer Gebietseinteilung | Multi-Flächen,1 | 5 | 6 | 4,20,6.9.4. Flächen,6.9.4. Flächen,4.4.4.5. Flächen,/userhb/ili23/#_fl%C3%A4chen,
+Biblios,Kontrolle,global,--schemaimport,,,0,,,,,"No results for ""--schemaimport""."
+Biblios,Kontrolle,global,--import,,,0,,,,,"No results for ""--import""."
+Biblios,Kontrolle,global,disableValidation,,,6,1.5. Fehlerhafte Daten,1.5. Fehlerhafte Daten,3.2.13. Meta-Konfiguration,/ili2db/release/5.5.1/#_fehlerhafte_daten,
+Biblios,Kontrolle,global,Überblick,,,0,,,,,"No results for ""Überblick""."
+Biblios,Kontrolle,global,berblick,,,68,1. Überblick,1. Überblick,2. Überblick am Beispiel Ilistal,/ili2db/release/5.5.1/#_%C3%BCberblick,
+Biblios,Kontrolle,global,MANDATORY,,,44,Das Zeit-Modell,6.10.1. Mehrgliedrige Eigenschaften,6.10.1. Mehrgliedrige Eigenschaften,/refhb/main/#_das_zeit_modell,
+Biblios,Kontrolle,global,Geometrie von Flächen,,,372,3.8.13.1. Geometrie von Flächen,6.9.4. Flächen,6.9.4. Flächen,/refhb/main/#_geometrie_von_fl%C3%A4chen,
+Biblios,Kontrolle,global,Koordinatensystem,,,27,6.7.3. Angaben zum Koordinatensystem – Metadaten,6.7.3. Angaben zum Koordinatensystem – Metadaten,6.7.2. Die umwickelte Zwetschge – Was ist ein Koordinatensystem?,/userhb/ili23/#_angaben_zum_koordinatensystem_metadaten,
+Biblios,Kontrolle,global,ÖREB,,,0,,,,,"No results for ""ÖREB""."
+Biblios,Kontrolle,global,1,,,208,1. Einleitung,1. Einführung,1. Überblick,/refhb/main/#_einleitung,
+Biblios,Kontrolle,global,chapter,,,821,Vorwort,1. Einleitung,1.1. Status,/refhb/main/#_vorwort,
+Biblios,Kontrolle,global,Fläch,,,0,,,,,"No results for ""Fläch""."
+Biblios,Kontrolle,global,zzznotfound,,,0,,,,,"No results for ""zzznotfound""."
+Biblios,Kontrolle,global,Datenbank xyzqpr,,,52,1.2. Import in die Datenbank,1.2. Import in die Datenbank,1.3. Export aus der Datenbank,/ili2db/release/5.5.1/#_import_in_die_datenbank,
+Biblios,Kontrolle,global,Vererbung:,,,0,,,,,"No results for ""Vererbung:""."
+Biblios,Kontrolle,global,--dbschema,,,0,,,,,"No results for ""--dbschema""."
+Biblios,Kontrolle,global,Wertebereiche,,,47,3.8.6. Formatierte Wertebereiche,3.8.9. Wertebereiche von Objektidentifikationen,3.8. Wertebereiche und Konstanten,/refhb/main/#_formatierte_wertebereiche,
+Biblios,Kontrolle,global,Vererbung xyzqpr,,,29,3.4. Vererbung,3.2.3. Vererbung,3.2.3. Vererbung,/refhb/main/#_vererbung,
+Biblios,Kontrolle,ili23,Vererbung,,,9,5.6. Vererbung im Grossen,6.14.5. Vererbung von Konsistenzbedingungen,5.1. Erbstücke und Erbrecht – Prinzipien der Vererbung,/userhb/ili23/#_vererbung_im_grossen,
+Biblios,Kontrolle,ili24,Vererbung,,,9,5.6. Vererbung im Grossen,6.14.5. Vererbung von Konsistenzbedingungen,5.1. Erbstücke und Erbrecht – Prinzipien der Vererbung,/userhb/ili24/#_vererbung_im_grossen,
+Blog,Nachschlagen,DE,INTERLIS leicht gemacht #61,#61 ,4,127,"INTERLIS leicht gemacht #57 - Python, Python und nochmals Python",INTERLIS leicht gemacht #50 - INTERLIS Developer Experience Improvements,INTERLIS leicht gemacht #30 - INTERLIS Repository Checker,/2025/10/17/interlis-leicht-gemacht-number-57/,
+Blog,Nachschlagen,DE,INTERLIS leicht gemacht #20,#20 ,70,127,"INTERLIS leicht gemacht #57 - Python, Python und nochmals Python",INTERLIS leicht gemacht #50 - INTERLIS Developer Experience Improvements,INTERLIS leicht gemacht #30 - INTERLIS Repository Checker,/2025/10/17/interlis-leicht-gemacht-number-57/,
+Blog,Nachschlagen,DE,#61,#61 ,fehlt,0,,,,,"Keine Ergebnisse für ""#61""."
+Blog,Nachschlagen,DE,Smoothe Höhenkurven,Smoothe Höhenkurven,1,1,Smoothe Höhenkurven,,,/2014/01/03/smoothe-hoehenkurven/,
+Blog,Nachschlagen,DE,Bezugsrahmenwechsel: Transformation von Lidardaten,Transformation von Lidardaten,fehlt,0,,,,,"Keine Ergebnisse für ""Bezugsrahmenwechsel: Transformation von Lidardaten""."
+Blog,Nachschlagen,DE,QGIS Server: VRT vs. GeoPackage Raster,VRT vs.,fehlt,0,,,,,"Keine Ergebnisse für ""QGIS Server: VRT vs. GeoPackage Raster""."
+Blog,Nachschlagen,DE,GraalVM #1,GraalVM #1,1,20,GraalVM #1 - INTERLIS polyglot gemacht,INTERLIS leicht gemacht #37 - The State of INTERLIS native (Summer 2023),GeoServer on steroids,/2019/02/23/graalvm-p1-interlis-polyglot-gemacht/,
+Blog,Nachschlagen,DE,Datenflüsse mit Gradle #2,Gradle #2,3,150,Datenflüsse mit Gradle #1,Datenflüsse mit Gradle #3 - GRETL,Datenflüsse mit Gradle #2,/2017/01/19/datenfluesse-mit-gradle-1/,
+Blog,Nachschlagen,DE,ÖREB-Kataster richtig gemacht #1,gemacht #1 - Übersicht,8,123,ÖREB-Kataster richtig gemacht #2 - ÖREB-Datenbank,ÖREB-Kataster richtig gemacht #8 - ÖREB-Kataster Compliance Test Suite,ÖREB-Kataster richtig gemacht #10 - ÖREB on steroids,/2022/04/18/oereb-kataster-richtig-gemacht-2/,
+Blog,Nachschlagen,DE,HTTP-Statuscode 206,HTTP-Statuscode 206,1,20,HTTP-Statuscode 206 - Let's get started,HTTP-Statuscode 206 - Cloud Optimized GeoTIFF Benchmark,HTTP-Statuscode 206 - Parquet und DuckDB,/2023/12/29/statuscode-206-letsgetstarted/,
+Blog,Nachschlagen,DE,AI - Model Context Protocol (MCP),Model Context Protocol,fehlt,7,AI - Let the journey begin,INTERLIS leicht gemacht #61 - INTERLIS goes AI,KGDI - The next generation #4: AWSome,/2024/06/03/ai_let_the_journey_begin/,
+Blog,Nachschlagen,DE,Das Holzfällersteak auf dem Ilishorn,Holzfällersteak,1,150,INTERLIS leicht gemacht #62 - Das Holzfällersteak auf dem Ilishorn,Interlis leicht gemacht #5,ÖREB-Kataster richtig gemacht #5 - ÖREB-Webservice,/2026/05/03/interlis-leicht-gemacht-number-62/,
+Blog,Thema,DE,Bezugsrahmenwechsel,Transformation von Lidardaten | Transformation von Rasterdaten | PostGIS to the rescue | ST_Fineltra in Action,1 | 6 | 4 | 5,9,Bezugsrahmenwechsel: Transformation von Lidardaten,Interlis leicht gemacht #8,Fun with GeoKettle Episode 1,/2015/08/24/bezugsrahmenwechsel-transformation-von-lidardaten/,
+Blog,Thema,DE,DuckDB,HTTP-Statuscode 206 | Lizenzgebühren | #46  | #40 ,3 | 1 | 4 | 2,14,DuckDB - Lizenzgebühren zu hoch? Try DuckDB!,INTERLIS leicht gemacht #40 - Let there be ili2duckdb,HTTP-Statuscode 206 - Parquet und DuckDB,/2024/01/28/duckdb-lizenzgebuehren/,
+Blog,Thema,DE,QGIS Server,VRT vs. | QGIS Server vs. MapServer | QGIS Server vs. MapServer - Revisited | QGIS server vs. QGIS server,3 | 1 | 4 | 2,83,QGIS Server vs. MapServer,QGIS server vs. QGIS server,QGIS Server: VRT vs. GeoPackage Raster,/2016/06/20/qgis-server-vs-mapserver/,
+Blog,Thema,DE,ilivalidator,#20  | #24  | #27  | #29  | #34  | #43 ,7 | 1 | 13 | 2 | 16 | 4,63,INTERLIS leicht gemacht #24 - Ilivalidator in/mit QGIS,INTERLIS leicht gemacht #29 - REST-API für ilivalidator-web-service,Let's Hop #4 - Ich möchte Teil einer Validierung sein,/2021/10/12/interlis-leicht-gemacht-number-24/,
+Blog,Thema,DE,ÖREB,richtig gemacht #1 - | richtig gemacht #4 - | richtig gemacht #5 - | richtig gemacht #7 -,fehlt | fehlt | fehlt | fehlt,0,,,,,"Keine Ergebnisse für ""ÖREB""."
+Blog,Kontrolle,DE,ÖREB-Kataster,,,21,ÖREB-Kataster richtig gemacht #8 - ÖREB-Kataster Compliance Test Suite,ÖREB-Kataster richtig gemacht #11 - ÖREB-Kataster Compliance Test Suite Webservice,ÖREB-Kataster richtig gemacht #2 - ÖREB-Datenbank,/2022/10/02/oereb-kataster-richtig-gemacht-8/,
+Blog,Kontrolle,DE,REB,,,27,ÖREB-Kataster as a Gradle Script,ÖREB-Kataster richtig gemacht #10 - ÖREB on steroids,ÖREB-Kataster richtig gemacht #15 - ÖREB-Proxy-Service,/2018/10/21/oereb-kataster-1-as-a-gradle-script/,
+Blog,Kontrolle,DE,ÖREB,,,0,,,,,"Keine Ergebnisse für ""ÖREB""."
+Blog,Kontrolle,DE,Übersicht,,,0,,,,,"Keine Ergebnisse für ""Übersicht""."
+Blog,Kontrolle,DE,bersicht,,,7,ÖREB-Kataster richtig gemacht #1 - Übersicht,INTERLIS leicht gemacht #23 - Paketierte ilitools,KGDI - The next generation #1,/2022/04/17/oereb-kataster-richtig-gemacht-1/,
+Blog,Kontrolle,DE,#62,,,0,,,,,"Keine Ergebnisse für ""#62""."
+Blog,Kontrolle,DE,61,,,2,Interlis leicht gemacht #4,INTERLIS leicht gemacht #61 - INTERLIS goes AI,,/2015/08/30/interlis-leicht-gemacht-number-4/,
+Blog,Kontrolle,DE,INTERLIS leicht gemacht 61,,,127,INTERLIS leicht gemacht #61 - INTERLIS goes AI,Interlis leicht gemacht #4,"INTERLIS leicht gemacht #57 - Python, Python und nochmals Python",/2026/01/12/interlis-leicht-gemacht-number-61/,
+Blog,Kontrolle,DE,Bezugsrahmenwechsel Transformation von Lidardaten,,,141,Bezugsrahmenwechsel: Transformation von Lidardaten,Fun with GeoKettle Episode 1,Bezugsrahmenwechsel: Transformation von Rasterdaten #1,/2015/08/24/bezugsrahmenwechsel-transformation-von-lidardaten/,
+Blog,Kontrolle,DE,VRT,,,5,QGIS Server: VRT vs. GeoPackage Raster,Bezugsrahmenwechsel: Transformation von Rasterdaten #1,QGIS server vs. QGIS server,/2014/12/25/qgis-server-vrt-vs-geopackage/,
+Blog,Kontrolle,DE,C++,,,0,,,,,"Keine Ergebnisse für ""C++""."
+Blog,Kontrolle,DE,QGIS Server xyzqpr,,,83,QGIS Server vs. MapServer,QGIS server vs. QGIS server,QGIS Server: VRT vs. GeoPackage Raster,/2016/06/20/qgis-server-vs-mapserver/,
+Blog,Kontrolle,DE,DuckDB xyzqpr,,,14,DuckDB - Lizenzgebühren zu hoch? Try DuckDB!,INTERLIS leicht gemacht #40 - Let there be ili2duckdb,HTTP-Statuscode 206 - Parquet und DuckDB,/2024/01/28/duckdb-lizenzgebuehren/,
+Blog,Kontrolle,DE,Duck,,,0,,,,,"Keine Ergebnisse für ""Duck""."
+Blog,Kontrolle,DE,Höhenkurven,,,1,Smoothe Höhenkurven,,,/2014/01/03/smoothe-hoehenkurven/,
+Blog,Kontrolle,DE,Über,,,0,,,,,"Keine Ergebnisse für ""Über""."
+Blog,Kontrolle,DE,zzznotfound,,,0,,,,,"Keine Ergebnisse für ""zzznotfound""."
+Blog,Kontrolle,DE,Model Context Protocol,,,40,AI - Model Context Protocol (MCP),INTERLIS leicht gemacht #58 - Jetzt aber wirklich einfach gemacht,State of INTERLIS model finder - Summer 2022,/2025/04/16/ai_mcp/,
+Blog,Kontrolle,DE,MCP,,,4,AI - Model Context Protocol (MCP),INTERLIS leicht gemacht #61 - INTERLIS goes AI,INTERLIS leicht gemacht #58 - Jetzt aber wirklich einfach gemacht,/2025/04/16/ai_mcp/,
+Blog,Kontrolle,DE,an,,,0,,,,,"Keine Ergebnisse für ""an""."
+Blog,Kontrolle,DE,the,,,0,,,,,"Keine Ergebnisse für ""the""."
+Blog,Kontrolle,DE,in,,,0,,,,,"Keine Ergebnisse für ""in""."
+Blog,Kontrolle,DE,it,,,0,,,,,"Keine Ergebnisse für ""it""."
+Blog,Kontrolle,DE,of,,,0,,,,,"Keine Ergebnisse für ""of""."
+Blog,Kontrolle,EN,Höhenkurven,,,1,Smoothe Höhenkurven,,,/2014/01/03/smoothe-hoehenkurven/,Only available in Deutsch
+Blog,Kontrolle,EN,english title,,,11,Let's Hop #10 - an english titleº,"INTERLIS leicht gemacht #47 - INTERLIS, das bessere JSON-Schema?",INTERLIS leicht gemacht #35 - Automatisierung steigern mit dem Daten-Repository,/en/2026/10/08/lets-hop-10/,
+Blog,Kontrolle,EN,the,,,0,,,,,"No results for ""the""."
+Blog,Kontrolle,EN,Hop,,,11,"Let's Hop #5 - Geometrien bearbeiten, Layer vergleichen, Coverages prüfenº",Let's Hop #6 - Pixel für Pixel,Let's Hop #8 - Apache Hop kriegt die Kurve,/2026/03/17/lets-hop-05/,Only available in Deutsch

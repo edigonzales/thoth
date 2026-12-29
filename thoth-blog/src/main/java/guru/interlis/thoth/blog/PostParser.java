@@ -103,6 +103,7 @@ public final class PostParser {
             coverImage,
             normalizedHtml,
             plainText,
+            collapseWhitespace(document.select("code:not(pre code)").text()),
             url,
             guid,
             outputRelativePath,

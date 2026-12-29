@@ -1,0 +1,41 @@
+Modul	Anfrage	Vorher	Neu	Zusatztreffer	Zusatztreffer ohne Berechtigung
+Biblios	Kardinalität festlegen	23	23	–	–
+Biblios	Struktur definieren	11	11	–	–
+Biblios	Aufzählung erweitern	1	2	6.13.6. Beziehungen erweitern	–
+Biblios	Kreise und Kreisbogen	393	393	–	–
+Biblios	Attribut obligatorisch	8	8	–	–
+Biblios	Wie definiert man Koordinaten?	8	8	–	–
+Biblios	Wie definiere ich eine Klasse?	346	346	–	–
+Biblios	Wie wird eine Beziehung definiert?	19	19	–	–
+Biblios	Wie kann ich Daten importieren?	333	333	–	–
+Biblios	Geometrie prüfen	2	2	–	–
+Biblios	INTERLIS Vererbung	22	22	–	–
+Biblios	Datum formatieren	18	18	–	–
+Biblios	Zeichenketten codieren	10	10	–	–
+Biblios	XML Sonderzeichen	102	102	–	–
+Biblios	Linien modellieren	1	1	–	–
+Biblios	Wertebereich einschränken	27	27	–	–
+Biblios	Fehler beim Schemaimport	2	2	–	–
+Biblios	ili2db Fehler ignorieren	71	71	–	–
+Biblios	YAML prüfen	1	2	4. YAML-Mapping-Referenz	4. YAML-Mapping-Referenz
+Biblios	Wie verwende ich BAG?	248	248	–	–
+Blog	DuckDB Parquet lesen	3	4	HTTP-Statuscode 206 - Parquet und DuckDB	HTTP-Statuscode 206 - Parquet und DuckDB
+Blog	GeoServer Objektabfrage	2	2	–	–
+Blog	QGIS Server Performance	8	8	–	–
+Blog	INTERLIS Modell validieren	9	9	–	State of INTERLIS model finder - Summer 2022
+Blog	Wie validiere ich Shapefiles?	147	147	–	–
+Blog	Wie kann ich Daten mit DuckDB abfragen?	3	3	–	–
+Blog	Rasterdaten transformieren	1	1	–	–
+Blog	ili2db mit Apache Hop	4	4	–	–
+Blog	INTERLIS in Python verwenden	11	11	–	–
+Blog	Wie kann ich INTERLIS in Python validieren?	2	2	–	–
+Blog	Wie funktioniert der ÖREB Webservice?	12	12	–	–
+Blog	INTERLIS Repository prüfen	12	13	INTERLIS leicht gemacht #30 - INTERLIS Repository Checker	State of INTERLIS model finder - Summer 2022
+Blog	QGIS ilivalidator	20	20	–	–
+Blog	PostGIS Bezugsrahmenwechsel	5	5	–	–
+Blog	Modellablage erstellen	7	7	–	–
+Blog	GeoServer WMS	6	6	–	–
+Blog	ilivalidator in QGIS	20	20	–	–
+Blog	INTERLIS Compiler Python	4	4	–	–
+Blog	Wie prüfe ich INTERLIS Daten?	2	2	–	–
+Blog	Blog INTERLIS #61	102	102	–	–

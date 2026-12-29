@@ -54,7 +54,7 @@ class MultilingualBlogIntegrationTest {
         post("de/2026/deutscher-titel.adoc", "Deutscher Titel", "shared", "published", "image::images/cover.svg[]");
         post("en/2026/english-title.adoc", "English Title", "shared", "published",
             "image::images/cover.svg[]\n\nlink:../../de/2026/deutscher-titel.adoc#details[Original]");
-        post("2026/legacy.adoc", "Nur Deutsch", null, "published", "Legacy body");
+        post("2026/legacy.adoc", "Nur Deutsch", null, "published", "Legacy body `legacyApi`");
         write("blog/de/2026/images/cover.svg", "<svg>German image</svg>");
         write("blog/en/2026/images/cover.svg", "<svg>English image</svg>");
         build(true);
@@ -90,6 +90,7 @@ class MultilingualBlogIntegrationTest {
         String index = read("en/assets/search-index.json");
         assertTrue(index.contains("English Title"));
         assertTrue(index.contains("Nur Deutsch"));
+        assertTrue(index.contains("\"inlineCode\":\"legacyApi\""));
         assertFalse(index.contains("Deutscher Titel"));
         assertTrue(read("feed.xml").contains("<guid isPermaLink=\"false\">2026/deutscher-titel/</guid>"));
         assertTrue(read("en/feed.xml").contains("English description"));
@@ -123,13 +124,14 @@ class MultilingualBlogIntegrationTest {
             generator.handleInputEvent(translated, "CREATE");
             assertEquals("/en/2026/translation/", html("2026/original/index.html").selectFirst("#language-switch option[lang=en]").val());
             assertTrue(read("en/feed.xml").contains("Translation"));
-            post("en/2026/translation.adoc", "Unfinished", "shared", "draft", "Secret draft body");
+            post("en/2026/translation.adoc", "Unfinished", "shared", "draft", "Secret draft body `draftToken`");
             generator.handleInputEvent(translated, "MODIFY");
             assertFalse(Files.exists(output().resolve("en/2026/translation/index.html")));
             assertNull(html("2026/original/index.html").selectFirst("link[hreflang=en]"));
             assertTrue(read("en/index.html").contains("Original"));
             assertFalse(read("en/feed.xml").contains("Original</title>"));
             assertFalse(read("en/assets/search-index.json").contains("Secret draft body"));
+            assertFalse(read("en/assets/search-index.json").contains("draftToken"));
             post("en/2026/translation.adoc", "Restored", "shared", "published", "English");
             generator.handleInputEvent(translated, "MODIFY");
             Files.delete(translated);

@@ -1,0 +1,78 @@
+Modul,Testreihe,Suchanfrage,Zieltitel,Zieladresse,Trefferzahl in beiden Läufen,Rang vorher,Rang nachher,Erster Treffer vorher,Erster Treffer nachher
+Biblios,bisher,MANDATORY,3.6.1. Allgemeine Aussagen zu Attributen,/refhb/main/#_allgemeine_aussagen_zu_attributen,44,2,2,3.8. Wertebereiche und Konstanten,3.8. Wertebereiche und Konstanten
+Biblios,bisher,BAG,3.6.4. Strukturattribute,/refhb/main/#_strukturattribute,50,7,2,3.9.1. bag — BAG OF STRUCTURE,3.9.1. bag — BAG OF STRUCTURE
+Biblios,bisher,ORDERED,3.7.4. Geordnete Beziehungen,/refhb/main/#_geordnete_beziehungen,12,1,1,3.7.4. Geordnete Beziehungen,3.7.4. Geordnete Beziehungen
+Biblios,bisher,TEXT,3.8.1. Zeichenketten,/refhb/main/#_zeichenketten_2,80,5,1,4.4.3.2. Text,3.8.1. Zeichenketten
+Biblios,bisher,BOOLEAN,3.8.4. Boolean,/refhb/main/#_boolean,22,1,2,3.8.4. Boolean,3.2.7. Sonderzeichen und reservierte Wörter
+Biblios,bisher,COORD,3.8.8. Koordinaten,/refhb/main/#_koordinaten,42,4,1,6.4.4. geometry-Block,3.8.8. Koordinaten
+Biblios,bisher,UNIQUE,3.12. Konsistenzbedingungen,/refhb/main/#_konsistenzbedingungen,13,1,1,3.12. Konsistenzbedingungen,3.12. Konsistenzbedingungen
+Biblios,bisher,EXTENDS,3.4. Vererbung,/refhb/main/#_vererbung,66,1,1,3.4. Vererbung,3.4. Vererbung
+Biblios,bisher,VIEW,3.15. Sichten,/refhb/main/#_sichten,18,2,2,3.5.4. Namensräume,3.5.4. Namensräume
+Biblios,bisher,TOPIC,3.5.2. Themen,/refhb/main/#_themen,48,4,1,6.4.3. query-Felder,3.5.2. Themen
+Biblios,bisher,NO OID,3.5.3. Klassen und Strukturen,/refhb/main/#_klassen_und_strukturen,3,1,1,3.5.3. Klassen und Strukturen,3.5.3. Klassen und Strukturen
+Biblios,bisher,REFSYSTEM MODEL,3.5.1. Modelle,/refhb/main/#_modelle,14,3,3,3.10.3. Referenzsysteme,3.10.3. Referenzsysteme
+Biblios,bisher,ANYUNIT,3.9.1. Basiseinheiten,/refhb/main/#_basiseinheiten,4,1,1,3.9.1. Basiseinheiten,3.9.1. Basiseinheiten
+Biblios,bisher,METAOBJECT OF,3.10.2.2. Parameter von Signaturen,/refhb/main/#_parameter_von_signaturen,8,1,1,3.10.2.2. Parameter von Signaturen,3.10.2.2. Parameter von Signaturen
+Biblios,bisher,UNDEFINED,3.13. Ausdrücke,/refhb/main/#_ausdrücke,7,2,2,3.14. Funktionen,3.14. Funktionen
+Biblios,bisher,ENUMVAL,3.14. Funktionen,/refhb/main/#_funktionen,3,1,1,3.14. Funktionen,3.14. Funktionen
+Biblios,bisher,BASED ON,3.16. Darstellungsbeschreibungen,/refhb/main/#_darstellungsbeschreibungen,13,1,1,3.16. Darstellungsbeschreibungen,3.16. Darstellungsbeschreibungen
+Biblios,bisher,order_pos,4.3.9.1. Eingebettete Beziehungen,/refhb/main/#_eingebettete_beziehungen,5,2,2,4.3.9.2. Nicht eingebettete Beziehungen,4.3.9.2. Nicht eingebettete Beziehungen
+Biblios,bisher,1997-12-01,4.3.11.6. Codierung von Datum,/refhb/main/#_codierung_von_datum,1,1,1,4.3.11.6. Codierung von Datum,4.3.11.6. Codierung von Datum
+Biblios,bisher,Namensraum,3.5.4. Namensräume,/refhb/main/#_namensräume,3,1,1,3.5.4. Namensräume,3.5.4. Namensräume
+Biblios,bisher,Kurvenstück,3.8.12.1. Geometrie des Linienzugs,/refhb/main/#_geometrie_des_linienzugs,5,2,2,3.8.12.3. Weitere Kurvenstück-Formen,3.8.12.3. Weitere Kurvenstück-Formen
+Blog DE,bisher,raster_mean,"Let's Hop #10 - Lazy Raster: lesen, verarbeiten, auswertenº",/2026/10/08/lets-hop-10/,1,1,1,"Let's Hop #10 - Lazy Raster: lesen, verarbeiten, auswertenº","Let's Hop #10 - Lazy Raster: lesen, verarbeiten, auswertenº"
+Blog DE,bisher,DiagnosticCatalog,INTERLIS leicht gemacht #68 - Noch mehr ♥ für ilic,/2026/08/05/interlis-leicht-gemacht-number-68/,1,1,1,INTERLIS leicht gemacht #68 - Noch mehr ♥ für ilic,INTERLIS leicht gemacht #68 - Noch mehr ♥ für ilic
+Blog DE,bisher,enumMap,INTERLIS leicht gemacht #67 - DM01 ↔ DMAV: Champions League der Modelltransformationº,/2026/07/30/interlis-leicht-gemacht-number-67/,1,1,1,INTERLIS leicht gemacht #67 - DM01 ↔ DMAV: Champions League der Modelltransformationº,INTERLIS leicht gemacht #67 - DM01 ↔ DMAV: Champions League der Modelltransformationº
+Blog DE,bisher,read_xtf,INTERLIS leicht gemacht #65 - INTERLIS goes SQLº,/2026/07/23/interlis-leicht-gemacht-number-65/,1,1,1,INTERLIS leicht gemacht #65 - INTERLIS goes SQLº,INTERLIS leicht gemacht #65 - INTERLIS goes SQLº
+Blog DE,bisher,IomObject,INTERLIS leicht gemacht #64 - Modellwechsel auf Knopfdruck,/2026/07/09/interlis-leicht-gemacht-number-64/,6,1,1,INTERLIS leicht gemacht #64 - Modellwechsel auf Knopfdruck,INTERLIS leicht gemacht #64 - Modellwechsel auf Knopfdruck
+Blog DE,bisher,fatjar,"Spring Boot - Durch dick und dünn, von dünn zu dick",/2026/05/15/spring-boot-von-dünn-zu-dick/,2,1,1,"Spring Boot - Durch dick und dünn, von dünn zu dick","Spring Boot - Durch dick und dünn, von dünn zu dick"
+Blog DE,bisher,Geometry Calculator,Let's Hop #7 - A Quick One,/2026/05/10/lets-hop-07/,1,1,1,Let's Hop #7 - A Quick One,Let's Hop #7 - A Quick One
+Blog DE,bisher,gdalwarp,Let's Hop #6 - Pixel für Pixel,/2026/03/30/lets-hop-06/,3,1,1,Let's Hop #6 - Pixel für Pixel,Let's Hop #6 - Pixel für Pixel
+Blog DE,bisher,--metaConfig,Let's Hop #4 - Ich möchte Teil einer Validierung sein,/2026/03/16/lets-hop-04/,4,2,2,INTERLIS leicht gemacht #41 - Hello Datahub,INTERLIS leicht gemacht #41 - Hello Datahub
+Blog DE,bisher,ili2gpkg,Let's Hop #3 - A native ili2db Integration for Apache Hop,/2026/03/13/lets-hop-03/,20,7,7,INTERLIS leicht gemacht #60 - INTERLIS IDE noch besser gemacht,INTERLIS leicht gemacht #60 - INTERLIS IDE noch besser gemacht
+Blog DE,bisher,UML/INTERLIS Editor,INTERLIS leicht gemacht #59 - INTERLIS IDE,/2025/10/19/interlis-leicht-gemacht-number-59/,10,5,5,"INTERLIS leicht gemacht #49 - Der UML/INTERLIS-Editor ist tot, lang lebe der UML/INTERLIS-Editor","INTERLIS leicht gemacht #49 - Der UML/INTERLIS-Editor ist tot, lang lebe der UML/INTERLIS-Editor"
+Blog DE,bisher,ilimodels.xml,INTERLIS leicht gemacht #52 - Neues vom Modelfinder,/2025/07/21/interlis-leicht-gemacht-number-52/,10,2,2,INTERLIS leicht gemacht #31 - ili2repo,INTERLIS leicht gemacht #31 - ili2repo
+Biblios,Simulation,LIST,3.6.4. Strukturattribute,/refhb/main/#_strukturattribute,28,2,1,4.6.1. Felder,3.6.4. Strukturattribute
+Biblios,Simulation,CARDINALITY,3.7.1. Beschreibung von Beziehungen,/refhb/main/#_beschreibung_von_beziehungen,4,2,2,ILITRF-RUN — Laufzeit,ILITRF-RUN — Laufzeit
+Biblios,Simulation,MTEXT,3.8.1. Zeichenketten,/refhb/main/#_zeichenketten_2,13,2,1,4.4.3.3. MText,3.8.1. Zeichenketten
+Biblios,Simulation,OTHERS,3.8.2. Aufzählungen,/refhb/main/#_aufzählungen,3,1,1,3.8.2. Aufzählungen,3.8.2. Aufzählungen
+Biblios,Simulation,HALIGNMENT,3.8.3. Textausrichtungen,/refhb/main/#_textausrichtungen,8,1,1,3.8.3. Textausrichtungen,3.8.3. Textausrichtungen
+Biblios,Simulation,NUMERIC,3.8.5. Numerische Datentypen,/refhb/main/#_numerische_datentypen,26,1,1,3.8.5. Numerische Datentypen,3.8.5. Numerische Datentypen
+Biblios,Simulation,DATE,3.8.7. Datum und Zeit,/refhb/main/#_datum_und_zeit,12,3,1,5.5. Date-Funktionen,3.8.7. Datum und Zeit
+Biblios,Simulation,DATETIME,3.8.7. Datum und Zeit,/refhb/main/#_datum_und_zeit,7,1,1,3.8.7. Datum und Zeit,3.8.7. Datum und Zeit
+Biblios,Simulation,MULTICOORD,3.8.8. Koordinaten,/refhb/main/#_koordinaten,7,2,1,4.3.11.13. Codierung von Koordinaten,3.8.8. Koordinaten
+Biblios,Simulation,ANYOID,3.8.9. Wertebereiche von Objektidentifikationen,/refhb/main/#_wertebereiche_von_objektidentifikationen,2,1,1,3.8.9. Wertebereiche von Objektidentifikationen,3.8.9. Wertebereiche von Objektidentifikationen
+Biblios,Simulation,BINARY,3.8.10. Gefässe,/refhb/main/#_gefässe,5,1,1,3.8.10. Gefässe,3.8.10. Gefässe
+Biblios,Simulation,POLYLINE,3.8.12.2. Linienzug mit Strecken und Kreisbogen als vordefinierte Kurvenstücke,/refhb/main/#_linienzug_mit_strecken_und_kreisbogen_als_vordefinierte_kurvenstücke,37,1,1,3.8.12.2. Linienzug mit Strecken und Kreisbogen als vordefinierte Kurvenstücke,3.8.12.2. Linienzug mit Strecken und Kreisbogen als vordefinierte Kurvenstücke
+Biblios,Simulation,SURFACE,3.8.13.2. Einzelflächen,/refhb/main/#_einzelflächen,44,3,3,3.2.9. SURFACE/AREA/ITF/XTF,3.2.9. SURFACE/AREA/ITF/XTF
+Biblios,Simulation,AREA,3.8.13.3. Flächen einer Gebietseinteilung,/refhb/main/#_flächen_einer_gebietseinteilung,29,3,3,3.2.9. SURFACE/AREA/ITF/XTF,3.2.9. SURFACE/AREA/ITF/XTF
+Biblios,Simulation,PARAMETER,3.10.2. Parameter,/refhb/main/#_parameter,44,1,1,3.10.2. Parameter,3.10.2. Parameter
+Biblios,Simulation,SET CONSTRAINT,3.12. Konsistenzbedingungen,/refhb/main/#_konsistenzbedingungen,3,1,1,3.12. Konsistenzbedingungen,3.12. Konsistenzbedingungen
+Biblios,neu,--exportModels,1.3. Export aus der Datenbank,/ili2db/release/5.5.1/#_export_aus_der_datenbank,6,1,1,1.3. Export aus der Datenbank,1.3. Export aus der Datenbank
+Biblios,neu,--sqlEnableNull,1.5. Fehlerhafte Daten,/ili2db/release/5.5.1/#_fehlerhafte_daten,6,1,1,1.5. Fehlerhafte Daten,1.5. Fehlerhafte Daten
+Biblios,neu,--createEnumTxtCol,2.1.4. Fall 1.4,/ili2db/release/5.5.1/#_fall_1_4,8,1,1,2.1.4. Fall 1.4,2.1.4. Fall 1.4
+Biblios,neu,--createGeomIdx,2.1.6. Fall 1.6,/ili2db/release/5.5.1/#_fall_1_6,6,1,1,2.1.6. Fall 1.6,2.1.6. Fall 1.6
+Biblios,neu,--deleteData,2.2.2. Fall 2.2,/ili2db/release/5.5.1/#_fall_2_2,4,1,1,2.2.2. Fall 2.2,2.2.2. Fall 2.2
+Biblios,neu,--metaConfig,2.1.7. Fall 1.7,/ili2db/release/5.5.1/#_fall_1_7,10,5,5,2.6.1. Fall 6.1,2.6.1. Fall 6.1
+Biblios,neu,toXmlDateTime,5.5. Date-Funktionen,/ilitransformer/main/#_date_funktionen,5,2,2,5.1.2. Typkonvertierung,5.1.2. Typkonvertierung
+Biblios,neu,refEquals,5.7. Referenz-Funktionen,/ilitransformer/main/#_referenz_funktionen,2,1,1,5.7. Referenz-Funktionen,5.7. Referenz-Funktionen
+Biblios,neu,__objectOid,5.8.2. Reservierter Lookup-Schlüssel,/ilitransformer/main/#_reservierter_lookup_schlüssel,2,1,1,5.8.2. Reservierter Lookup-Schlüssel,5.8.2. Reservierter Lookup-Schlüssel
+Biblios,neu,REF-UNRESOLVED,ILITRF-RUN — Laufzeit,/ilitransformer/main/#_ilitrf_run_laufzeit,1,1,1,ILITRF-RUN — Laufzeit,ILITRF-RUN — Laufzeit
+Biblios,neu,CRS-MISMATCH,ILITRF-GEOM — Geometrie,/ilitransformer/main/#_ilitrf_geom_geometrie,1,1,1,ILITRF-GEOM — Geometrie,ILITRF-GEOM — Geometrie
+Biblios,neu,generateUuid,Basket-Strategien,/ilitransformer/main/#_basket_strategien,4,1,1,Basket-Strategien,Basket-Strategien
+Biblios,neu,Null,5.1.1. null-Behandlung,/ilitransformer/main/#_null_behandlung,39,1,4,5.1.1. null-Behandlung,3.11.5. Boolesche und Null-Literale
+Biblios,neu,XML,3.8.10. Gefässe,/refhb/main/#_gefässe,103,62,8,4.3. XML-Codierung,4.3. XML-Codierung
+Blog DE,neu,IliPrettyPrinter,"INTERLIS leicht gemacht #49 - Der UML/INTERLIS-Editor ist tot, lang lebe der UML/INTERLIS-Editor",/2025/04/13/interlis-leicht-gemacht-number-49/,1,1,1,"INTERLIS leicht gemacht #49 - Der UML/INTERLIS-Editor ist tot, lang lebe der UML/INTERLIS-Editor","INTERLIS leicht gemacht #49 - Der UML/INTERLIS-Editor ist tot, lang lebe der UML/INTERLIS-Editor"
+Blog DE,neu,BAG,"INTERLIS leicht gemacht #47 - INTERLIS, das bessere JSON-Schema?",/2025/03/24/interlis-leicht-gemacht-number-47/,7,1,1,"INTERLIS leicht gemacht #47 - INTERLIS, das bessere JSON-Schema?","INTERLIS leicht gemacht #47 - INTERLIS, das bessere JSON-Schema?"
+Blog DE,neu,ID,"INTERLIS leicht gemacht #46 - INTERLIS, GRETL und DuckDB: A match made in heaven",/2025/02/09/interlis-leicht-gemacht-number-46/,25,1,1,"INTERLIS leicht gemacht #46 - INTERLIS, GRETL und DuckDB: A match made in heaven","INTERLIS leicht gemacht #46 - INTERLIS, GRETL und DuckDB: A match made in heaven"
+Blog DE,neu,fromIomCoord,INTERLIS leicht gemacht #45 - INTERLIS goes OLAP,/2024/12/27/interlis-leicht-gemacht-number-45/,1,1,1,INTERLIS leicht gemacht #45 - INTERLIS goes OLAP,INTERLIS leicht gemacht #45 - INTERLIS goes OLAP
+Blog DE,neu,OID AS,INTERLIS leicht gemacht #44 - ilishaper: shape your xtf,/2024/11/18/interlis-leicht-gemacht-number-44/,9,1,1,INTERLIS leicht gemacht #44 - ilishaper: shape your xtf,INTERLIS leicht gemacht #44 - ilishaper: shape your xtf
+Blog DE,neu,JVM,INTERLIS leicht gemacht #43 - ilivalidator JVM-Benchmarking (revisited),/2024/10/20/interlis-leicht-gemacht-number-43/,15,1,1,INTERLIS leicht gemacht #43 - ilivalidator JVM-Benchmarking (revisited),INTERLIS leicht gemacht #43 - ilivalidator JVM-Benchmarking (revisited)
+Blog DE,neu,OLLAMA_HOST,AI - Behördensprache ade,/2024/06/24/ai_behoerdensprache_ade/,1,1,1,AI - Behördensprache ade,AI - Behördensprache ade
+Blog DE,neu,RouteBuilder,INTERLIS leicht gemacht #42 - INTERLIS over the wire,/2024/05/31/interlis-leicht-gemacht-number-42/,1,1,1,INTERLIS leicht gemacht #42 - INTERLIS over the wire,INTERLIS leicht gemacht #42 - INTERLIS over the wire
+Blog DE,neu,Range,HTTP-Statuscode 206 - Cloud Optimized GeoTIFF Benchmark,/2024/05/13/statuscode-206-cogtiff/,11,1,1,HTTP-Statuscode 206 - Cloud Optimized GeoTIFF Benchmark,HTTP-Statuscode 206 - Cloud Optimized GeoTIFF Benchmark
+Blog DE,neu,CREATE VIEW,DuckDB - Lizenzgebühren zu hoch? Try DuckDB!,/2024/01/28/duckdb-lizenzgebuehren/,3,1,1,DuckDB - Lizenzgebühren zu hoch? Try DuckDB!,DuckDB - Lizenzgebühren zu hoch? Try DuckDB!
+Blog DE,neu,--preScript,INTERLIS leicht gemacht #40 - Let there be ili2duckdb,/2024/01/15/interlis-leicht-gemacht-number-40/,2,1,1,INTERLIS leicht gemacht #40 - Let there be ili2duckdb,INTERLIS leicht gemacht #40 - Let there be ili2duckdb
+Blog DE,neu,Content-Range,HTTP-Statuscode 206 - Parquet und DuckDB,/2023/12/30/statuscode-206-duckdbundparquet/,3,2,1,HTTP-Statuscode 206 - Let's get started,HTTP-Statuscode 206 - Parquet und DuckDB
+Blog DE,neu,COG,HTTP-Statuscode 206 - Let's get started,/2023/12/29/statuscode-206-letsgetstarted/,2,2,1,"Let's Hop #10 - Lazy Raster: lesen, verarbeiten, auswertenº",HTTP-Statuscode 206 - Let's get started
+Blog DE,neu,TID,OGD made easy #2 - Datenintegration und -publikation,/2023/07/20/ogd-made-easy-02/,15,2,2,INTERLIS leicht gemacht #21 - INTERLIS ohne INTERLIS,INTERLIS leicht gemacht #21 - INTERLIS ohne INTERLIS

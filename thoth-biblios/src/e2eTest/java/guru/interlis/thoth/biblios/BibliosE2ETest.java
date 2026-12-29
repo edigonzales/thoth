@@ -305,10 +305,10 @@ class BibliosE2ETest {
         assertions.assertFileContains("site-assets/styles.css", "top: var(--site-header-height);");
         assertions.assertFileContains("site-assets/styles.css", ".nav-toggle");
         assertions.assertFileContains("site-assets/styles.css", ".nav-item.is-collapsible.is-collapsed > .nav-subtree");
-        assertions.assertFileContains("site-assets/search.js", "IntersectionObserver");
-        assertions.assertFileContains("site-assets/search.js", "setBranchExpanded");
-        assertions.assertFileContains("site-assets/search.js", "bindCollapsibleToggles");
-        assertions.assertFileNotContains("site-assets/search.js", "history.replaceState");
+        assertions.assertFileContains("site-assets/navigation.js", "IntersectionObserver");
+        assertions.assertFileContains("site-assets/navigation.js", "setBranchExpanded");
+        assertions.assertFileContains("site-assets/navigation.js", "bindCollapsibleToggles");
+        assertions.assertFileNotContains("site-assets/navigation.js", "history.replaceState");
     }
 
     @Test

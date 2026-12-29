@@ -106,10 +106,13 @@ public final class PackageTestFixture {
                 "kind", "page", "title", "Public Home", "pageTitle", "Public Home",
                 "sectionPath", "Public Home", "sectionLevel", 0, "route", "/public-docs/main/",
                 "content", "public searchable content"),
-            Map.of("component", "internal-docs", "version", "main", "displayVersion", "Aktuell",
-                "kind", "page", "title", "Internal Home", "pageTitle", "Internal Home",
-                "sectionPath", "Internal Home", "sectionLevel", 0, "route", "/internal-docs/main/",
-                "content", "internal searchable content")
+            Map.ofEntries(
+                Map.entry("component", "internal-docs"), Map.entry("version", "main"),
+                Map.entry("displayVersion", "Aktuell"), Map.entry("kind", "page"),
+                Map.entry("title", "Internal Home"), Map.entry("pageTitle", "Internal Home"),
+                Map.entry("sectionPath", "Internal Home"), Map.entry("sectionLevel", 0),
+                Map.entry("route", "/internal-docs/main/"), Map.entry("content", "internal searchable content"),
+                Map.entry("inlineCode", "InternalInlineMarker"))
         );
         write(packageDir.resolve("search-index.json"), JsonSupport.write(searchIndex));
 

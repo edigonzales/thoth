@@ -72,6 +72,7 @@ public final class SiteGenerator implements AutoCloseable {
         "site-assets/code-copy.js::assets/code-copy.js",
         "site-assets/image-lightbox.js::assets/image-lightbox.js",
         "site-assets/home-hero.jpg::assets/home-hero.jpg",
+        "site-assets/search-core.js::assets/search-core.js",
         "site-assets/search.js::assets/search.js",
         "site-assets/lunr.min.js::assets/lunr.min.js",
         "site-assets/prism/prism.css::assets/prism/prism.css",
@@ -746,6 +747,7 @@ public final class SiteGenerator implements AutoCloseable {
                 .append(jsonField("date", post.date().toString())).append(",")
                 .append(jsonField("tags", post.tagsAsText())).append(",")
                 .append(jsonField("url", post.url())).append(",")
+                .append(jsonField("inlineCode", post.inlineCode())).append(",")
                 .append(jsonField("body", post.plainText())).append(",")
                 .append(jsonField("teaser", post.teaser())).append("}");
         }

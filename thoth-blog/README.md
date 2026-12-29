@@ -233,6 +233,35 @@ the actual original URL. Feeds contain only published posts in the feed's langua
 without fallback entries. Published translations have reciprocal `hreflang` links
 and self-referencing canonical URLs.
 
+The search box treats titles, series numbers and technical terms as plain text.
+Matching is case-insensitive. A full title match ranks first. If the query
+contains uppercase letters, the same sequence of words with matching
+capitalisation in a title or inline code ranks next, followed by other title
+phrase matches. Lunr also indexes inline code in the `inlineCode` field with the
+same weight as `body`. Code inside `<pre>` remains in the body without this
+additional weight. For a single word of at least five letters, Lunr also
+searches the beginnings of title words. When this adds hits to an existing
+list, the first result and everything through the last full-word title or
+inline code match keep their positions. All matching title prefixes follow,
+with single-word titles first. Each result keeps its earliest position in
+the merged list. A search with only prefix matches retains Lunr's order.
+
+Multi-word searches prefer posts containing every distinct search term.
+If none do, partial matches are ranked by coverage. Otherwise, unless a
+post already matches the phrase in the title or as a case-sensitive
+inline code match, one partial result can enter at rank 2. The highest-scoring
+post missing exactly one term must outscore every complete match and have
+at least two distinct query terms in its title (one if there is only one
+complete post).
+
+Each language uses its own index. Static result pages reuse the
+index in memory. If a login proxy restricts access, protect the index URLs as
+well as the articles and send `Cache-Control: private, no-store` on index
+responses. The static generator has no per-user access rules.
+
+Custom layouts should support the `searchPage` macro argument and load
+`lunr.min.js` and `search-core.js` before `search.js` on the search page.
+
 Non-clean builds persist generated page ownership in `output/.thoth-blog-pages`
 to remove obsolete pages, tag pages and search indexes across rebuilds. On the
 first upgrade from an older Thoth version, use `--clean` to remove legacy outputs

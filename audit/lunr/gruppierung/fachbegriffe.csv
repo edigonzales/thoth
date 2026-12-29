@@ -1,0 +1,78 @@
+Modul,Anfrage,Ziel,Titel,Rang vorher,Rang gruppiert,Treffer vorher,Treffer gruppiert
+Biblios,MANDATORY,/refhb/main/#_allgemeine_aussagen_zu_attributen,3.6.1. Allgemeine Aussagen zu Attributen,2,2,44,39
+Biblios,BAG,/refhb/main/#_strukturattribute,3.6.4. Strukturattribute,2,2,50,46
+Biblios,ORDERED,/refhb/main/#_geordnete_beziehungen,3.7.4. Geordnete Beziehungen,1,1,12,11
+Biblios,TEXT,/refhb/main/#_zeichenketten_2,3.8.1. Zeichenketten,1,1,80,64
+Biblios,BOOLEAN,/refhb/main/#_boolean,3.8.4. Boolean,2,2,22,19
+Biblios,COORD,/refhb/main/#_koordinaten,3.8.8. Koordinaten,1,1,42,35
+Biblios,UNIQUE,/refhb/main/#_konsistenzbedingungen,3.12. Konsistenzbedingungen,1,1,13,12
+Biblios,EXTENDS,/refhb/main/#_vererbung,3.4. Vererbung,1,1,66,52
+Biblios,VIEW,/refhb/main/#_sichten,3.15. Sichten,2,2,18,15
+Biblios,TOPIC,/refhb/main/#_themen,3.5.2. Themen,1,1,48,46
+Biblios,NO OID,/refhb/main/#_klassen_und_strukturen,3.5.3. Klassen und Strukturen,1,1,3,3
+Biblios,REFSYSTEM MODEL,/refhb/main/#_modelle,3.5.1. Modelle,3,3,14,14
+Biblios,ANYUNIT,/refhb/main/#_basiseinheiten,3.9.1. Basiseinheiten,1,1,4,4
+Biblios,METAOBJECT OF,/refhb/main/#_parameter_von_signaturen,3.10.2.2. Parameter von Signaturen,1,1,8,8
+Biblios,UNDEFINED,/refhb/main/#_ausdrücke,3.13. Ausdrücke,2,2,7,7
+Biblios,ENUMVAL,/refhb/main/#_funktionen,3.14. Funktionen,1,1,3,3
+Biblios,BASED ON,/refhb/main/#_darstellungsbeschreibungen,3.16. Darstellungsbeschreibungen,1,1,13,13
+Biblios,order_pos,/refhb/main/#_eingebettete_beziehungen,4.3.9.1. Eingebettete Beziehungen,2,2,5,5
+Biblios,1997-12-01,/refhb/main/#_codierung_von_datum,4.3.11.6. Codierung von Datum,1,1,1,1
+Biblios,Namensraum,/refhb/main/#_namensräume,3.5.4. Namensräume,1,1,3,3
+Biblios,Kurvenstück,/refhb/main/#_geometrie_des_linienzugs,3.8.12.1. Geometrie des Linienzugs,2,2,5,5
+Blog,raster_mean,/2026/10/08/lets-hop-10/,"Let's Hop #10 - Lazy Raster: lesen, verarbeiten, auswertenº",1,1,1,1
+Blog,DiagnosticCatalog,/2026/08/05/interlis-leicht-gemacht-number-68/,INTERLIS leicht gemacht #68 - Noch mehr ♥ für ilic,1,1,1,1
+Blog,enumMap,/2026/07/30/interlis-leicht-gemacht-number-67/,INTERLIS leicht gemacht #67 - DM01 ↔ DMAV: Champions League der Modelltransformationº,1,1,1,1
+Blog,read_xtf,/2026/07/23/interlis-leicht-gemacht-number-65/,INTERLIS leicht gemacht #65 - INTERLIS goes SQLº,1,1,1,1
+Blog,IomObject,/2026/07/09/interlis-leicht-gemacht-number-64/,INTERLIS leicht gemacht #64 - Modellwechsel auf Knopfdruck,1,1,6,6
+Blog,fatjar,/2026/05/15/spring-boot-von-dünn-zu-dick/,"Spring Boot - Durch dick und dünn, von dünn zu dick",1,1,2,2
+Blog,Geometry Calculator,/2026/05/10/lets-hop-07/,Let's Hop #7 - A Quick One,1,1,1,1
+Blog,gdalwarp,/2026/03/30/lets-hop-06/,Let's Hop #6 - Pixel für Pixel,1,1,3,3
+Blog,--metaConfig,/2026/03/16/lets-hop-04/,Let's Hop #4 - Ich möchte Teil einer Validierung sein,2,2,4,4
+Blog,ili2gpkg,/2026/03/13/lets-hop-03/,Let's Hop #3 - A native ili2db Integration for Apache Hop,7,7,20,20
+Blog,UML/INTERLIS Editor,/2025/10/19/interlis-leicht-gemacht-number-59/,INTERLIS leicht gemacht #59 - INTERLIS IDE,5,5,10,10
+Blog,ilimodels.xml,/2025/07/21/interlis-leicht-gemacht-number-52/,INTERLIS leicht gemacht #52 - Neues vom Modelfinder,2,2,10,10
+Biblios,LIST,/refhb/main/#_strukturattribute,3.6.4. Strukturattribute,1,1,28,25
+Biblios,CARDINALITY,/refhb/main/#_beschreibung_von_beziehungen,3.7.1. Beschreibung von Beziehungen,2,2,4,4
+Biblios,MTEXT,/refhb/main/#_zeichenketten_2,3.8.1. Zeichenketten,1,1,13,10
+Biblios,OTHERS,/refhb/main/#_aufzählungen,3.8.2. Aufzählungen,1,1,3,3
+Biblios,HALIGNMENT,/refhb/main/#_textausrichtungen,3.8.3. Textausrichtungen,1,1,8,7
+Biblios,NUMERIC,/refhb/main/#_numerische_datentypen,3.8.5. Numerische Datentypen,1,1,26,22
+Biblios,DATE,/refhb/main/#_datum_und_zeit,3.8.7. Datum und Zeit,1,1,12,10
+Biblios,DATETIME,/refhb/main/#_datum_und_zeit,3.8.7. Datum und Zeit,1,1,7,6
+Biblios,MULTICOORD,/refhb/main/#_koordinaten,3.8.8. Koordinaten,1,1,7,6
+Biblios,ANYOID,/refhb/main/#_wertebereiche_von_objektidentifikationen,3.8.9. Wertebereiche von Objektidentifikationen,1,1,2,2
+Biblios,BINARY,/refhb/main/#_gefässe,3.8.10. Gefässe,1,1,5,4
+Biblios,POLYLINE,/refhb/main/#_linienzug_mit_strecken_und_kreisbogen_als_vordefinierte_kurvenstücke,3.8.12.2. Linienzug mit Strecken und Kreisbogen als vordefinierte Kurvenstücke,1,1,37,31
+Biblios,SURFACE,/refhb/main/#_einzelflächen,3.8.13.2. Einzelflächen,3,2,44,38
+Biblios,AREA,/refhb/main/#_flächen_einer_gebietseinteilung,3.8.13.3. Flächen einer Gebietseinteilung,3,2,29,23
+Biblios,PARAMETER,/refhb/main/#_parameter,3.10.2. Parameter,1,1,44,37
+Biblios,SET CONSTRAINT,/refhb/main/#_konsistenzbedingungen,3.12. Konsistenzbedingungen,1,1,3,3
+Biblios,--exportModels,/ili2db/release/5.5.1/#_export_aus_der_datenbank,1.3. Export aus der Datenbank,1,1,6,4
+Biblios,--sqlEnableNull,/ili2db/release/5.5.1/#_fehlerhafte_daten,1.5. Fehlerhafte Daten,1,1,6,4
+Biblios,--createEnumTxtCol,/ili2db/release/5.5.1/#_fall_1_4,2.1.4. Fall 1.4,1,1,8,5
+Biblios,--createGeomIdx,/ili2db/release/5.5.1/#_fall_1_6,2.1.6. Fall 1.6,1,1,6,4
+Biblios,--deleteData,/ili2db/release/5.5.1/#_fall_2_2,2.2.2. Fall 2.2,1,1,4,3
+Biblios,--metaConfig,/ili2db/release/5.5.1/#_fall_1_7,2.1.7. Fall 1.7,5,3,10,6
+Biblios,toXmlDateTime,/ilitransformer/main/#_date_funktionen,5.5. Date-Funktionen,2,2,5,5
+Biblios,refEquals,/ilitransformer/main/#_referenz_funktionen,5.7. Referenz-Funktionen,1,1,2,2
+Biblios,__objectOid,/ilitransformer/main/#_reservierter_lookup_schlüssel,5.8.2. Reservierter Lookup-Schlüssel,1,1,2,2
+Biblios,REF-UNRESOLVED,/ilitransformer/main/#_ilitrf_run_laufzeit,ILITRF-RUN — Laufzeit,1,1,1,1
+Biblios,CRS-MISMATCH,/ilitransformer/main/#_ilitrf_geom_geometrie,ILITRF-GEOM — Geometrie,1,1,1,1
+Biblios,generateUuid,/ilitransformer/main/#_basket_strategien,Basket-Strategien,1,1,4,4
+Biblios,Null,/ilitransformer/main/#_null_behandlung,5.1.1. null-Behandlung,4,3,39,33
+Biblios,XML,/refhb/main/#_gefässe,3.8.10. Gefässe,8,8,103,98
+Blog,IliPrettyPrinter,/2025/04/13/interlis-leicht-gemacht-number-49/,"INTERLIS leicht gemacht #49 - Der UML/INTERLIS-Editor ist tot, lang lebe der UML/INTERLIS-Editor",1,1,1,1
+Blog,BAG,/2025/03/24/interlis-leicht-gemacht-number-47/,"INTERLIS leicht gemacht #47 - INTERLIS, das bessere JSON-Schema?",1,1,7,7
+Blog,ID,/2025/02/09/interlis-leicht-gemacht-number-46/,"INTERLIS leicht gemacht #46 - INTERLIS, GRETL und DuckDB: A match made in heaven",1,1,25,25
+Blog,fromIomCoord,/2024/12/27/interlis-leicht-gemacht-number-45/,INTERLIS leicht gemacht #45 - INTERLIS goes OLAP,1,1,1,1
+Blog,OID AS,/2024/11/18/interlis-leicht-gemacht-number-44/,INTERLIS leicht gemacht #44 - ilishaper: shape your xtf,1,1,9,9
+Blog,JVM,/2024/10/20/interlis-leicht-gemacht-number-43/,INTERLIS leicht gemacht #43 - ilivalidator JVM-Benchmarking (revisited),1,1,15,15
+Blog,OLLAMA_HOST,/2024/06/24/ai_behoerdensprache_ade/,AI - Behördensprache ade,1,1,1,1
+Blog,RouteBuilder,/2024/05/31/interlis-leicht-gemacht-number-42/,INTERLIS leicht gemacht #42 - INTERLIS over the wire,1,1,1,1
+Blog,Range,/2024/05/13/statuscode-206-cogtiff/,HTTP-Statuscode 206 - Cloud Optimized GeoTIFF Benchmark,1,1,11,11
+Blog,CREATE VIEW,/2024/01/28/duckdb-lizenzgebuehren/,DuckDB - Lizenzgebühren zu hoch? Try DuckDB!,1,1,3,3
+Blog,--preScript,/2024/01/15/interlis-leicht-gemacht-number-40/,INTERLIS leicht gemacht #40 - Let there be ili2duckdb,1,1,2,2
+Blog,Content-Range,/2023/12/30/statuscode-206-duckdbundparquet/,HTTP-Statuscode 206 - Parquet und DuckDB,1,1,3,3
+Blog,COG,/2023/12/29/statuscode-206-letsgetstarted/,HTTP-Statuscode 206 - Let's get started,1,1,2,2
+Blog,TID,/2023/07/20/ogd-made-easy-02/,OGD made easy #2 - Datenintegration und -publikation,2,2,15,15

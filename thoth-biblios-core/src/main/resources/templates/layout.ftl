@@ -1,4 +1,4 @@
-<#macro layout siteTitle siteLogo="" pageTitle="" basePath="." siteRootHref="./" searchPageHref="./search/" searchIndexUrl="./search-index.json" searchIndexScriptHref="" locale="en" docSwitcher=[] versionSwitcher=[] currentComponentId="" currentVersionStr="" currentVersion={} currentPagePath="" navigation={} breadcrumbs=[] prevPage={} nextPage={} searchQuery="" searchLanguageMode="multilingual_safe" syntaxHighlightingEnabled=true prismCustomComponentUrls=[] componentModules=[] singlePageMode=false chapterBreadcrumbEnabled=false initialChapterId="">
+<#macro layout siteTitle siteLogo="" pageTitle="" basePath="." siteRootHref="./" searchPageHref="./search/" searchIndexUrl="./search-index.json" searchIndexScriptHref="" searchPage=false locale="en" docSwitcher=[] versionSwitcher=[] currentComponentId="" currentVersionStr="" currentVersion={} currentPagePath="" navigation={} breadcrumbs=[] prevPage={} nextPage={} searchQuery="" searchLanguageMode="multilingual_safe" syntaxHighlightingEnabled=true prismCustomComponentUrls=[] componentModules=[] singlePageMode=false chapterBreadcrumbEnabled=false initialChapterId="">
 <!DOCTYPE html>
 <html lang="${locale}">
 <head>
@@ -21,10 +21,14 @@
     <link rel="stylesheet" href="${basePath}/site-assets/prism/plugins/line-numbers/prism-line-numbers.min.css">
     <link rel="stylesheet" href="${basePath}/site-assets/prism/plugins/toolbar/prism-toolbar.min.css">
     </#if>
+    <#if searchPage>
     <script src="${basePath}/site-assets/lunr.min.js" defer></script>
-    <#if searchIndexScriptHref?has_content>
+    <script src="${basePath}/site-assets/search-core.js" defer></script>
+        <#if searchIndexScriptHref?has_content>
     <script src="${searchIndexScriptHref}" defer></script>
+        </#if>
     </#if>
+    <script src="${basePath}/site-assets/navigation.js" defer></script>
     <script src="${basePath}/site-assets/search.js" defer></script>
     <#list componentModules as module>
     <script type="module" src="${module}"></script>

@@ -18,6 +18,7 @@ class FrameRendererTest {
             "siteTitle", "Portal", "locale", "de-CH", "showLogout", true
         ));
 
+        assertTrue(html.contains("<h1>Suche</h1>"));
         assertTrue(html.contains("placeholder=\"Suchen …\""));
         assertTrue(html.contains("aria-label=\"Suchbereich\""));
         assertTrue(html.contains(">Alle Dokumente</option>"));

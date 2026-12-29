@@ -1,8 +1,7 @@
 (() => {
+  const german = /^de([-_]|$)/i.test(document.documentElement.lang);
   const SEARCH_SCOPE_GLOBAL = "global";
   const SEARCH_SCOPE_ACTIVE = "active";
-  const DESKTOP_BREADCRUMB_BREAKPOINT = 768;
-  const SINGLE_PAGE_BREADCRUMB_DEPTH = 3;
   const HIGHLIGHT_EXCLUDED_TAGS = new Set([
     "SCRIPT",
     "STYLE",
@@ -17,37 +16,12 @@
     "MARK"
   ]);
 
-  function normalizeMode(rawMode) {
-    return rawMode === "english_default" ? "english_default" : "multilingual_safe";
-  }
-
-  function readSearchLanguageMode() {
-    const fromBody = document.body && document.body.dataset
-      ? document.body.dataset.searchLanguageMode
-      : "";
-    return normalizeMode((fromBody || "").trim());
-  }
-
   function readSiteRootHref() {
     const fromBody = document.body && document.body.dataset
       ? document.body.dataset.siteRootHref
       : "";
     const normalized = (fromBody || "").trim();
     return normalized || "./";
-  }
-
-  function readSearchIndexUrl() {
-    const fromBody = document.body && document.body.dataset
-      ? document.body.dataset.searchIndexUrl
-      : "";
-    const normalized = (fromBody || "").trim();
-    return normalized || "search-index.json";
-  }
-
-  function readInlineSearchIndex() {
-    return Array.isArray(window.__BIBLIOS_SEARCH_INDEX__)
-      ? window.__BIBLIOS_SEARCH_INDEX__
-      : null;
   }
 
   function normalizeSearchScope(rawScope) {
@@ -117,15 +91,9 @@
       searchState.component === context.component && searchState.version === context.version;
     scopeInput.value = matchesContext ? searchState.scope : SEARCH_SCOPE_GLOBAL;
 
-    const applyScope = () => {
-      const active = hasContext && scopeInput.value === SEARCH_SCOPE_ACTIVE;
-      componentInput.value = active ? context.component : "";
-      versionInput.value = active ? context.version : "";
-    };
-
-    applyScope();
-    scopeInput.addEventListener("change", applyScope);
-    scopeInput.form?.addEventListener("submit", applyScope);
+    // Keep the edition available when switching back from a global search.
+    componentInput.value = context.component;
+    versionInput.value = context.version;
   }
 
   function renderMessage(container, message) {
@@ -141,7 +109,7 @@
     const tokens = [];
     for (const rawToken of (query || "").split(/\s+/)) {
       const token = rawToken.trim();
-      if (!token) {
+      if (!/[\p{L}\p{N}]/u.test(token)) {
         continue;
       }
       const normalized = token.toLowerCase();
@@ -222,10 +190,6 @@
       params.push("version=" + encodeURIComponent(searchState.version));
     }
 
-    if (params.length === 0) {
-      return resolvedBaseRoute + hashPart;
-    }
-
     const joiner = resolvedBaseRoute.includes("?") ? "&" : "?";
     return resolvedBaseRoute + joiner + params.join("&") + hashPart;
   }
@@ -293,7 +257,29 @@
     return pageTitle || "Page";
   }
 
-  function createResultElement(doc, searchState, queryTokens, queryRegex) {
+  // Group only ranked, authorised hits. Map insertion order keeps the best hit first.
+  function chapterKey(doc) {
+    // Branch names can contain slashes, e.g. release/5.5.1.
+    const prefix = "/" + doc.component + "/" + doc.version + "/";
+    if (doc.kind !== "chapter" || !doc.route.startsWith(prefix) || !doc.route.includes("#")) {
+      return doc.route;
+    }
+    return JSON.stringify([doc.component, doc.route.slice(prefix.length), doc.title,
+      doc.pageTitle, doc.sectionPath, doc.content, doc.inlineCode]);
+  }
+
+  function groupChapters(results) {
+    const groups = new Map();
+    for (const doc of results) {
+      const key = chapterKey(doc);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(doc);
+    }
+    return groups.values();
+  }
+
+  function createResultElement(editions, searchState, queryTokens, queryRegex) {
+    const doc = editions[0];
     const article = document.createElement("article");
     article.className = "search-result";
 
@@ -308,8 +294,20 @@
     const meta = document.createElement("p");
     meta.className = "search-result-meta";
     const component = doc.component || "unknown";
-    const displayVersion = doc.displayVersion || doc.version || "unknown";
-    meta.textContent = component + " · " + displayVersion + " · " + describeResultContext(doc);
+    meta.textContent = component + " · ";
+    if (editions.length === 1) {
+      meta.append(doc.displayVersion || doc.version || "unknown");
+    } else {
+      for (const edition of editions) {
+        const version = document.createElement("a");
+        version.className = "version-tag";
+        version.href = buildResultHref(edition.route, searchState);
+        version.textContent = edition.displayVersion || edition.version;
+        version.setAttribute("aria-label", doc.title + " · " + version.textContent);
+        meta.appendChild(version);
+      }
+    }
+    meta.append(" · " + describeResultContext(doc));
 
     const snippet = createSnippet(doc, queryTokens);
     const teaser = document.createElement("p");
@@ -334,7 +332,7 @@
     const query = searchState.query;
 
     if (results.length === 0) {
-      renderMessage(container, 'No results for "' + query + '".');
+      renderMessage(container, german ? `Keine Ergebnisse für „${query}“.` : `No results for "${query}".`);
       return;
     }
 
@@ -343,24 +341,11 @@
 
     const list = document.createElement("div");
     list.className = "search-results-list";
-    for (const doc of results) {
-      list.appendChild(createResultElement(doc, searchState, queryTokens, queryRegex));
+    const groups = searchState.scope === SEARCH_SCOPE_ACTIVE ? results.map(doc => [doc]) : groupChapters(results);
+    for (const editions of groups) {
+      list.appendChild(createResultElement(editions, searchState, queryTokens, queryRegex));
     }
     container.appendChild(list);
-  }
-
-  function dedupeResultsByRoute(results) {
-    const deduped = [];
-    const seen = new Set();
-    for (const result of results) {
-      const route = (result && result.route ? result.route : "").trim();
-      if (!route || seen.has(route)) {
-        continue;
-      }
-      seen.add(route);
-      deduped.push(result);
-    }
-    return deduped;
   }
 
   function filterDocumentsByScope(documents, searchState) {
@@ -377,163 +362,63 @@
     });
   }
 
-  function fallbackSearch(query, documents) {
-    const normalized = query.toLowerCase();
-    const matches = documents.filter((doc) => {
-      const blob = [
-        doc.title || "",
-        doc.pageTitle || "",
-        doc.sectionPath || "",
-        String(doc.sectionLevel || ""),
-        doc.kind || "",
-        doc.component || "",
-        doc.displayVersion || "",
-        doc.version || "",
-        doc.route || "",
-        doc.content || ""
-      ].join(" ").toLowerCase();
-      return blob.includes(normalized);
+  function createSearch(documents) {
+    return window.ThothSearch.create(documents, {
+      ref: "route",
+      groupKey: chapterKey,
+      fields: { title: 8, sectionPath: 6, pageTitle: 4, component: 2, displayVersion: 2, content: 1, inlineCode: 1 },
+      english: document.body.dataset.searchLanguageMode === "english_default"
     });
-    return dedupeResultsByRoute(matches);
   }
 
-  function removePipelinesForMultilingualSafe(indexBuilder) {
-    if (window.lunr && window.lunr.stopWordFilter) {
-      indexBuilder.pipeline.remove(window.lunr.stopWordFilter);
-      indexBuilder.searchPipeline.remove(window.lunr.stopWordFilter);
-    }
-    if (window.lunr && window.lunr.stemmer) {
-      indexBuilder.pipeline.remove(window.lunr.stemmer);
-      indexBuilder.searchPipeline.remove(window.lunr.stemmer);
-    }
-  }
+  async function initSearchPage(container) {
+    const isStatic = container.dataset.staticIndex === "true";
+    const label = document.getElementById("search-query");
+    if (!parseSearchState().query) return;
 
-  function trySearch(index, query) {
+    let documents;
     try {
-      return index.search(query);
-    } catch (error) {
-      const wildcardQuery = query
-        .split(/\s+/)
-        .filter(Boolean)
-        .map((token) => token + "*")
-        .join(" ");
-
-      if (!wildcardQuery) {
-        return [];
+      documents = isStatic && window.__BIBLIOS_SEARCH_INDEX__;
+      if (!documents) {
+        const response = await fetch(document.body.dataset.searchIndexUrl,
+          isStatic ? {} : { cache: "no-store", credentials: "same-origin" });
+        if (!response.ok) throw new Error("Search index unavailable");
+        documents = await response.json();
       }
+      if (!Array.isArray(documents)) throw new Error("Invalid search index");
+    } catch {
+      renderMessage(container, german ? "Suchindex konnte nicht geladen werden." : "Search index could not be loaded.");
+      return;
+    }
 
+    let search;
+    let previousScope;
+    function update() {
+      const state = parseSearchState();
+      syncSearchFormState(state);
+      const active = state.scope === SEARCH_SCOPE_ACTIVE;
+      const edition = active ? (german ? " (diese Ausgabe)" : " (this edition)") : "";
+      if (!state.query) {
+        label.textContent = german ? "Suchbegriff eingeben." : "Enter a search term.";
+        container.replaceChildren();
+        return;
+      }
+      label.textContent = (german ? `Ergebnisse für „${state.query}“` : `Results for "${state.query}"`) + edition;
       try {
-        return index.search(wildcardQuery);
-      } catch (ignored) {
-        return [];
-      }
-    }
-  }
-
-  function lunrSearch(query, documents, mode) {
-    const docsByRef = new Map();
-    const documentsWithRef = documents.map((doc, idx) => {
-      const ref = doc.route || String(idx);
-      const enriched = {
-        _ref: ref,
-        title: doc.title || "",
-        pageTitle: doc.pageTitle || "",
-        sectionPath: doc.sectionPath || "",
-        sectionLevel: String(doc.sectionLevel || ""),
-        kind: doc.kind || "",
-        component: doc.component || "",
-        displayVersion: doc.displayVersion || doc.version || "",
-        content: doc.content || ""
-      };
-      docsByRef.set(ref, doc);
-      return enriched;
-    });
-
-    const index = window.lunr(function () {
-      this.ref("_ref");
-      this.field("title", { boost: 8 });
-      this.field("sectionPath", { boost: 6 });
-      this.field("pageTitle", { boost: 4 });
-      this.field("sectionLevel");
-      this.field("kind", { boost: 2 });
-      this.field("component", { boost: 2 });
-      this.field("displayVersion", { boost: 2 });
-      this.field("content", { boost: 1 });
-
-      if (mode === "multilingual_safe") {
-        removePipelinesForMultilingualSafe(this);
-      }
-
-      for (const doc of documentsWithRef) {
-        this.add(doc);
-      }
-    });
-
-    const results = trySearch(index, query);
-    const mapped = results.map((entry) => docsByRef.get(entry.ref)).filter(Boolean);
-    return dedupeResultsByRoute(mapped);
-  }
-
-  function initSearchPage(searchState) {
-    const resultsContainer = document.getElementById("search-results");
-    if (!resultsContainer) {
-      return;
-    }
-
-    const query = searchState.query;
-
-    const queryLabel = document.getElementById("search-query");
-    if (queryLabel) {
-      const scoped = searchState.scope === SEARCH_SCOPE_ACTIVE;
-      queryLabel.textContent = query
-        ? ('Results for "' + query + '"' + (scoped ? " (active docs version)." : "."))
-        : "Enter a search term in the header search field.";
-    }
-
-    if (!query) {
-      renderMessage(resultsContainer, "Enter a search term above.");
-      return;
-    }
-
-    const inlineDocuments = readInlineSearchIndex();
-    if (inlineDocuments) {
-      renderSearchDocuments(resultsContainer, searchState, inlineDocuments);
-      return;
-    }
-
-    fetch(readSearchIndexUrl())
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to load search index");
+        const key = active ? JSON.stringify([state.component, state.version]) : SEARCH_SCOPE_GLOBAL;
+        if (previousScope !== key) {
+          search = createSearch(filterDocumentsByScope(documents, state));
+          previousScope = key;
         }
-        return response.json();
-      })
-      .then((documents) => renderSearchDocuments(resultsContainer, searchState, documents))
-      .catch(() => {
-        renderMessage(resultsContainer, "Search index could not be loaded.");
-      });
-  }
-
-  function renderSearchDocuments(resultsContainer, searchState, documents) {
-    if (!Array.isArray(documents)) {
-      throw new Error("Invalid search index format");
-    }
-
-    const scopedDocuments = filterDocumentsByScope(documents, searchState);
-    const mode = readSearchLanguageMode();
-    let results;
-
-    if (window.lunr && typeof window.lunr === "function") {
-      try {
-        results = lunrSearch(searchState.query, scopedDocuments, mode);
+        renderResults(container, state, search(state.query));
       } catch (error) {
-        results = fallbackSearch(searchState.query, scopedDocuments);
+        console.error(error);
+        renderMessage(container, german ? "Suche konnte nicht ausgeführt werden." : "Search could not be performed.");
       }
-    } else {
-      results = fallbackSearch(searchState.query, scopedDocuments);
     }
 
-    renderResults(resultsContainer, searchState, dedupeResultsByRoute(results));
+    window.ThothSearch.bindForm(container, update, isStatic);
+    update();
   }
 
   function shouldSkipHighlightNode(textNode) {
@@ -602,398 +487,9 @@
     }
   }
 
-  function decodeHashChapterId() {
-    const hash = (window.location.hash || "").trim();
-    if (!hash || hash === "#") {
-      return "";
-    }
-    try {
-      return decodeURIComponent(hash.slice(1));
-    } catch (error) {
-      return hash.slice(1);
-    }
-  }
-
-  function syncStickyOffsets() {
-    const root = document.documentElement;
-    if (!root) {
-      return;
-    }
-
-    const header = document.querySelector(".site-header");
-    const breadcrumbs = document.querySelector(".breadcrumbs");
-    const isDesktop = window.innerWidth > DESKTOP_BREADCRUMB_BREAKPOINT;
-
-    const headerHeight = header ? header.getBoundingClientRect().height : 0;
-    const breadcrumbHeight = isDesktop && breadcrumbs
-      ? breadcrumbs.getBoundingClientRect().height
-      : 0;
-    const anchorOffset = headerHeight + breadcrumbHeight;
-
-    root.style.setProperty("--site-header-height", String(headerHeight) + "px");
-    root.style.setProperty("--breadcrumb-height", String(breadcrumbHeight) + "px");
-    root.style.setProperty("--anchor-offset", String(anchorOffset) + "px");
-  }
-
-  function readAnchorOffset() {
-    const root = document.documentElement;
-    if (!root) {
-      return 0;
-    }
-    const rawValue = window.getComputedStyle(root).getPropertyValue("--anchor-offset");
-    const parsed = Number.parseFloat(rawValue);
-    return Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
-  }
-
-  function initSinglePageChapterUi() {
-    if (!document.body || document.body.dataset.singlePageMode !== "true") {
-      return;
-    }
-
-    const chapterCurrent = document.getElementById("chapter-breadcrumb-current");
-    const chapterTrail = document.getElementById("chapter-breadcrumb-trail");
-    const navLinks = Array.from(document.querySelectorAll(".sidebar-nav .nav-link[data-chapter-id]"));
-    const collapsibleItems = Array.from(document.querySelectorAll(".sidebar-nav .nav-item.is-collapsible"));
-    const sidebarRoot = document.querySelector(".sidebar-nav > .nav-list");
-    if (!chapterCurrent || !chapterTrail || !sidebarRoot || navLinks.length === 0) {
-      return;
-    }
-
-    const chapterPathById = new Map();
-    const chapterTitleById = new Map();
-
-    function collectChapterPaths(listElement, ancestors) {
-      const items = Array.from(listElement.children).filter((child) => child.matches("li.nav-item"));
-      for (const item of items) {
-        let currentPath = ancestors;
-        const children = Array.from(item.children);
-        let chapterLink = children.find((child) => child.matches(".nav-link[data-chapter-id]"));
-        if (!chapterLink) {
-          const navEntry = children.find((child) => child.matches(".nav-entry"));
-          if (navEntry) {
-            chapterLink = navEntry.querySelector(".nav-link[data-chapter-id]");
-          }
-        }
-
-        if (chapterLink) {
-          const chapterId = (chapterLink.dataset.chapterId || "").trim();
-          const chapterTitle = (chapterLink.dataset.chapterTitle || "").trim();
-          if (chapterId && chapterTitle) {
-            currentPath = ancestors.concat([{ id: chapterId, title: chapterTitle }]);
-            if (!chapterPathById.has(chapterId)) {
-              chapterPathById.set(chapterId, currentPath);
-            }
-            if (!chapterTitleById.has(chapterId)) {
-              chapterTitleById.set(chapterId, chapterTitle);
-            }
-          }
-        }
-
-        const childLists = children.filter((child) => child.matches(".nav-list"));
-        for (const childList of childLists) {
-          collectChapterPaths(childList, currentPath);
-        }
-      }
-    }
-
-    collectChapterPaths(sidebarRoot, []);
-
-    for (const link of navLinks) {
-      const chapterId = (link.dataset.chapterId || "").trim();
-      const chapterTitle = (link.dataset.chapterTitle || "").trim();
-      if (!chapterId || !chapterTitle) {
-        continue;
-      }
-      if (!chapterTitleById.has(chapterId)) {
-        chapterTitleById.set(chapterId, chapterTitle);
-      }
-      if (!chapterPathById.has(chapterId)) {
-        chapterPathById.set(chapterId, [{ id: chapterId, title: chapterTitle }]);
-      }
-    }
-
-    if (chapterPathById.size === 0) {
-      return;
-    }
-
-    const initialChapterId = (document.body.dataset.initialChapterId || "").trim();
-    const sectionByChapterId = new Map();
-    const contentSections = Array.from(document.querySelectorAll(".doc-content [id]"));
-    for (const section of contentSections) {
-      if (!section.id || !chapterPathById.has(section.id)) {
-        continue;
-      }
-      if (!sectionByChapterId.has(section.id)) {
-        sectionByChapterId.set(section.id, section);
-      }
-    }
-
-    const chapterIdsInDocumentOrder = Array.from(sectionByChapterId.keys());
-    let activeChapterId = "";
-    let rafId = 0;
-    let viewportObserver = null;
-    let fallbackScrollHandler = null;
-
-    function findToggle(item) {
-      const entry = Array.from(item.children).find((child) => child.matches(".nav-entry"));
-      if (!entry) {
-        return null;
-      }
-      return entry.querySelector(".nav-toggle");
-    }
-
-    function findPanel(item) {
-      return Array.from(item.children)
-        .find((child) => child.matches(".nav-list[data-collapsible-panel='true']")) || null;
-    }
-
-    function setBranchExpanded(item, expanded) {
-      if (!item) {
-        return;
-      }
-      item.classList.toggle("is-expanded", expanded);
-      item.classList.toggle("is-collapsed", !expanded);
-
-      const toggle = findToggle(item);
-      if (toggle) {
-        toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
-      }
-
-      const panel = findPanel(item);
-      if (panel) {
-        panel.hidden = !expanded;
-      }
-    }
-
-    function bindCollapsibleToggles() {
-      for (const item of collapsibleItems) {
-        const toggle = findToggle(item);
-        if (!toggle) {
-          continue;
-        }
-        toggle.addEventListener("click", (event) => {
-          event.preventDefault();
-          const expanded = toggle.getAttribute("aria-expanded") === "true";
-          setBranchExpanded(item, !expanded);
-        });
-      }
-    }
-
-    const collapsibleByChapterId = new Map();
-    for (const link of navLinks) {
-      const chapterId = (link.dataset.chapterId || "").trim();
-      if (!chapterId || collapsibleByChapterId.has(chapterId)) {
-        continue;
-      }
-      const branch = link.closest("li.nav-item.is-collapsible");
-      if (branch) {
-        collapsibleByChapterId.set(chapterId, branch);
-      }
-    }
-
-    function syncExpandedBranchesForChapter(chapterId) {
-      const activeBranch = chapterId ? (collapsibleByChapterId.get(chapterId) || null) : null;
-      for (const item of collapsibleItems) {
-        setBranchExpanded(item, item === activeBranch);
-      }
-    }
-
-    function initCollapsibleState() {
-      for (const item of collapsibleItems) {
-        setBranchExpanded(item, false);
-      }
-      bindCollapsibleToggles();
-    }
-
-    function setActiveChapter(chapterId) {
-      for (const link of navLinks) {
-        if ((link.dataset.chapterId || "").trim() === chapterId) {
-          link.classList.add("active");
-        } else {
-          link.classList.remove("active");
-        }
-      }
-    }
-
-    function setChapterUi(chapterId) {
-      if (!chapterId || !chapterPathById.has(chapterId)) {
-        return;
-      }
-      syncExpandedBranchesForChapter(chapterId);
-      if (chapterId === activeChapterId) {
-        return;
-      }
-      activeChapterId = chapterId;
-      renderChapterTrail(chapterId);
-      setActiveChapter(chapterId);
-    }
-
-    function appendSeparator(container) {
-      const separator = document.createElement("span");
-      separator.className = "separator";
-      separator.textContent = "/";
-      container.appendChild(separator);
-    }
-
-    function renderChapterTrail(chapterId) {
-      const path = chapterPathById.get(chapterId) || [];
-      const visiblePath = path.length > SINGLE_PAGE_BREADCRUMB_DEPTH
-        ? path.slice(path.length - SINGLE_PAGE_BREADCRUMB_DEPTH)
-        : path;
-
-      chapterTrail.innerHTML = "";
-      if (visiblePath.length === 0) {
-        chapterCurrent.textContent = chapterTitleById.get(chapterId) || chapterCurrent.textContent;
-        chapterTrail.appendChild(chapterCurrent);
-        return;
-      }
-
-      for (let i = 0; i < visiblePath.length; i++) {
-        const chapter = visiblePath[i];
-        const isLast = i === visiblePath.length - 1;
-
-        if (i > 0) {
-          appendSeparator(chapterTrail);
-        }
-
-        if (isLast) {
-          const current = document.createElement("span");
-          current.className = "current";
-          current.id = "chapter-breadcrumb-current";
-          current.textContent = chapter.title;
-          chapterTrail.appendChild(current);
-        } else {
-          const link = document.createElement("a");
-          link.href = "#" + encodeURIComponent(chapter.id);
-          link.textContent = chapter.title;
-          chapterTrail.appendChild(link);
-        }
-      }
-    }
-
-    function chapterFromViewport() {
-      if (chapterIdsInDocumentOrder.length === 0) {
-        return "";
-      }
-      const anchorOffset = readAnchorOffset();
-      let candidate = chapterIdsInDocumentOrder[0];
-      for (const chapterId of chapterIdsInDocumentOrder) {
-        const section = sectionByChapterId.get(chapterId);
-        if (!section) {
-          continue;
-        }
-        const top = section.getBoundingClientRect().top;
-        if ((top - anchorOffset) <= 1) {
-          candidate = chapterId;
-        } else {
-          break;
-        }
-      }
-      return candidate;
-    }
-
-    function scheduleViewportSync() {
-      if (rafId !== 0) {
-        return;
-      }
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0;
-        const viewportChapterId = chapterFromViewport();
-        if (viewportChapterId) {
-          setChapterUi(viewportChapterId);
-        }
-      });
-    }
-
-    function bindViewportObserver() {
-      if (!("IntersectionObserver" in window) || chapterIdsInDocumentOrder.length === 0) {
-        return false;
-      }
-      if (viewportObserver) {
-        viewportObserver.disconnect();
-      }
-      const topMargin = Math.ceil(readAnchorOffset()) + 8;
-      viewportObserver = new IntersectionObserver(
-        () => {
-          scheduleViewportSync();
-        },
-        {
-          root: null,
-          rootMargin: "-" + String(topMargin) + "px 0px -60% 0px",
-          threshold: [0, 0.01, 0.25]
-        }
-      );
-      for (const chapterId of chapterIdsInDocumentOrder) {
-        const section = sectionByChapterId.get(chapterId);
-        if (section) {
-          viewportObserver.observe(section);
-        }
-      }
-      return true;
-    }
-
-    function ensureViewportTracking() {
-      if (fallbackScrollHandler) {
-        window.removeEventListener("scroll", fallbackScrollHandler);
-        fallbackScrollHandler = null;
-      }
-      const observerBound = bindViewportObserver();
-      if (!observerBound) {
-        fallbackScrollHandler = () => {
-          scheduleViewportSync();
-        };
-        window.addEventListener("scroll", fallbackScrollHandler, { passive: true });
-      }
-    }
-
-    function applyChapterFromLocation() {
-      const chapterIdFromHash = decodeHashChapterId();
-      if (chapterIdFromHash && chapterPathById.has(chapterIdFromHash)) {
-        setChapterUi(chapterIdFromHash);
-        return;
-      }
-      const chapterIdFromViewport = chapterFromViewport();
-      if (chapterIdFromViewport) {
-        setChapterUi(chapterIdFromViewport);
-        return;
-      }
-      const fallbackChapterId = chapterPathById.has(initialChapterId)
-        ? initialChapterId
-        : (chapterPathById.keys().next().value || "");
-      if (fallbackChapterId && chapterPathById.has(fallbackChapterId)) {
-        setChapterUi(fallbackChapterId);
-      }
-    }
-
-    initCollapsibleState();
-    ensureViewportTracking();
-    window.addEventListener("hashchange", applyChapterFromLocation);
-    window.addEventListener("resize", () => {
-      syncStickyOffsets();
-      ensureViewportTracking();
-      scheduleViewportSync();
-    });
-    applyChapterFromLocation();
-    scheduleViewportSync();
-  }
-
-  function init() {
-    const searchState = parseSearchState();
-    syncSearchFormState(searchState);
-    syncStickyOffsets();
-    // The navbar font can change whether the search fits on the first row.
-    document.fonts?.ready.then(syncStickyOffsets);
-    window.addEventListener("resize", syncStickyOffsets);
-    window.addEventListener("hashchange", syncStickyOffsets);
-    initSearchPage(searchState);
-    initSinglePageChapterUi();
-    initDocumentHighlights(searchState.query);
-    syncStickyOffsets();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  const state = parseSearchState();
+  syncSearchFormState(state);
+  const container = document.getElementById("search-results");
+  if (container) initSearchPage(container);
+  initDocumentHighlights(state.query);
 })();

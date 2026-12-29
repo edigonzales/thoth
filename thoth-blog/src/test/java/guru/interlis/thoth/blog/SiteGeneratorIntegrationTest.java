@@ -718,8 +718,9 @@ public class SiteGeneratorIntegrationTest {
         assertTrue(footer.text().contains("Written by Alice Author | #Java #AI"));
         assertTrue(footer.select("a.tag").isEmpty());
 
-        String searchJs = Files.readString(output.resolve("assets/search.js"), StandardCharsets.UTF_8);
-        assertTrue(searchJs.contains("lunrSearch"));
+        assertTrue(Files.exists(output.resolve("assets/search-core.js")));
+        assertTrue(Files.readString(output.resolve("search.html")).contains("/assets/search-core.js"));
+        assertFalse(Files.readString(output.resolve("index.html")).contains("/assets/lunr.min.js"));
 
         String codeCopyJs = Files.readString(output.resolve("assets/code-copy.js"), StandardCharsets.UTF_8);
         assertTrue(codeCopyJs.contains("bi bi-copy"));

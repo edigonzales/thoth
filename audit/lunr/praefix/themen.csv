@@ -1,0 +1,25 @@
+Suchanfrage,Dokumentation,Kapitel,Pfad innerhalb der Version,Rang vorher,Rang mit Präfixsuche
+Import,ili2db,1.2. Import in die Datenbank,#_import_in_die_datenbank,2,2
+Import,ili2db,2.2. Import-Funktionen,#_import_funktionen,1,1
+Import,ili2db,2.2.1. Fall 2.1,#_fall_2_1,3,3
+Export,ili2db,1.3. Export aus der Datenbank,#_export_aus_der_datenbank,2,2
+Export,ili2db,2.3. Export-Funktionen,#_export_funktionen,1,1
+Export,ili2db,2.3.1. Fall 3.1,#_fall_3_1,4,4
+Datenbank,ili2db,1.1. Schemaimport in die Datenbank,#_schemaimport_in_die_datenbank,3,3
+Datenbank,ili2db,1.2. Import in die Datenbank,#_import_in_die_datenbank,1,1
+Datenbank,ili2db,1.3. Export aus der Datenbank,#_export_aus_der_datenbank,2,2
+Referenzattribute,refhb,3.6.3. Referenzattribute,#_referenzattribute,2,2
+Referenzattribute,refhb,4.4.4.8. Referenzattribute,#_referenzattribute_2,3,3
+Referenzattribute,ili2db,3.2.7. Referenzattribute,#_referenzattribute,1,1
+Klassen,refhb,2.4.1. Objekte und Klassen,#_objekte_und_klassen,4,4
+Klassen,refhb,3.5.3. Klassen und Strukturen,#_klassen_und_strukturen,1,1
+Klassen,userhb,6.10.3. Strukturen und Klassen,#_strukturen_und_klassen,5,5
+Strukturen,refhb,3.5.3. Klassen und Strukturen,#_klassen_und_strukturen,4,4
+Strukturen,userhb,6.10. Wie bläst der Wind? – Strukturen,#_wie_bläst_der_wind_strukturen,5,5
+Strukturen,userhb,6.10.4. Linien sind spezielle Strukturen,#_linien_sind_spezielle_strukturen,3,3
+Objekte,refhb,2.4.1. Objekte und Klassen,#_objekte_und_klassen,2,2
+Objekte,refhb,4.2.3. Transferierbare Objekte,#_transferierbare_objekte,1,1
+Objekte,refhb,4.2.5. Codierung der Objekte,#_codierung_der_objekte,4,4
+Linien,userhb,6.9.3. Gerichtete Linien,#_gerichtete_linien,1,1
+Linien,userhb,6.10.4. Linien sind spezielle Strukturen,#_linien_sind_spezielle_strukturen,2,2
+Linien,refhb,3.8.12. Linienzüge,#_linienzüge,fehlt,3

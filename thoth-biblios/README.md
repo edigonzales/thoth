@@ -847,6 +847,49 @@ Biblios provides a client-side search experience with:
 - Global `search-index.json` covering all sources and versions
 - Lunr-based ranking in the browser
 
+The search box treats input as plain text, including CLI options, pasted titles and
+terms such as `C++`. Matching is case-insensitive. A full title
+match ranks first. If the query contains uppercase letters, the same sequence
+of words with matching capitalisation in a title or inline code ranks next,
+followed by other title phrase matches. Lunr also indexes inline code in the
+`inlineCode` field with the same weight as `content`. Each chapter contributes
+only its own text. Code inside `<pre>` remains searchable through the full
+text alone.
+Internal fields such as `kind` and `sectionLevel` are excluded from
+full-text search. Switching to global search retains the current edition for the
+next query.
+
+Multi-word searches prefer chapters containing every distinct search term.
+If none do, partial matches are ranked by coverage. Otherwise, unless a
+chapter already matches the phrase in the title or as a case-sensitive
+inline code match, one partial result can enter at rank 2. The highest-scoring
+chapter missing exactly one term must outscore every complete match and have
+at least two distinct query terms in its title (one if there is only one
+complete index entry). Only editions in the current scope and authorised
+index can appear in this result.
+
+For a single word of at least five letters, Lunr also searches the beginnings
+of title words. For example, `Linien` finds `Linienzüge`. When this adds hits
+to an existing list, the first result and everything through the last full-word
+title or inline code match keep their positions. All matching title prefixes
+follow, with single-word headings first (ignoring section numbers). Each
+result keeps its earliest position in the merged list. A search with only
+prefix matches retains Lunr's order. The same scope and access rules apply.
+
+In **All documents**, matching editions of the same chapter share one result
+when the component, path within the edition, anchor, title, page title, section
+path, text and inline code agree. The title opens the highest-ranked match.
+Each edition link opens its own chapter with the query and anchor intact.
+Grouping uses only the hits returned for the current search. Pages without
+chapter anchors and searches within **This edition** keep separate results.
+
+On a static results page, the browser reuses the in-memory Lunr index until
+the search scope changes. The authenticated portal requests a new filtered index
+from `/api/search-index` for each search. See the [server documentation](../thoth-biblios-server/README.md).
+If overriding the layout, support the `searchPage` macro argument and include
+`navigation.js` on all pages and `lunr.min.js` and `search-core.js` before
+`search.js` on search pages.
+
 ### Search Index Contents
 
 Each entry in the search index contains:

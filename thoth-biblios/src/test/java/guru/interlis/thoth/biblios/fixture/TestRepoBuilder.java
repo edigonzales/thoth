@@ -756,11 +756,20 @@ public final class TestRepoBuilder {
 
                 ==== Level Three
 
+                Use `outer` here.
+
+                [source,java]
+                ----
+                int listingOnly;
+                ----
+
                 ===== Level Four
+
+                Use `inner` here.
 
                 ====== Level Five
 
-                Nested depth content.
+                Nested depth content. `tooDeep`
                 """);
 
             git.add().addFilepattern("docs/").call();

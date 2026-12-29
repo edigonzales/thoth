@@ -1,7 +1,7 @@
 (() => {
   const messages = document.body.dataset;
   function text(key, query = "") {
-    return (messages[key] || "").replace("{query}", query);
+    return (messages[key] || "").replace("{query}", () => query);
   }
 
   function initLanguageSwitcher() {
@@ -17,7 +17,7 @@
 
   function ensureSearchInputSync(query) {
     const input = document.getElementById("search-input");
-    if (input && query) {
+    if (input) {
       input.value = query;
     }
   }
@@ -74,98 +74,59 @@
     container.appendChild(list);
   }
 
-  function fallbackSearch(query, documents) {
-    const normalized = query.toLowerCase();
-    return documents.filter((doc) => {
-      const blob = `${doc.title} ${doc.tags} ${doc.teaser} ${doc.body}`.toLowerCase();
-      return blob.includes(normalized);
+  function createSearch(documents) {
+    return window.ThothSearch.create(documents, {
+      ref: "url",
+      fields: { title: 4, tags: 2, teaser: 1, body: 1, inlineCode: 1 },
+      english: messages.multilingual !== "true" && /^en(-|$)/i.test(document.documentElement.lang)
     });
   }
 
-  function lunrSearch(query, documents) {
-    const docsByUrl = new Map();
-    documents.forEach((doc) => docsByUrl.set(doc.url, doc));
-
-    const index = window.lunr(function () {
-      if (messages.multilingual === "true" || document.documentElement.lang.startsWith("de")) {
-        this.pipeline.remove(window.lunr.stemmer, window.lunr.stopWordFilter);
-        this.searchPipeline.remove(window.lunr.stemmer);
-      }
-      this.ref("url");
-      this.field("title");
-      this.field("tags");
-      this.field("teaser");
-      this.field("body");
-      documents.forEach((doc) => this.add(doc));
-    });
-
-    let results = [];
-    try {
-      results = index.search(query);
-    } catch (error) {
-      const wildcardQuery = query
-        .split(/\s+/)
-        .filter(Boolean)
-        .map((token) => `${token}*`)
-        .join(" ");
-      if (wildcardQuery) {
-        try {
-          results = index.search(wildcardQuery);
-        } catch (ignored) {
-          results = [];
-        }
-      }
-    }
-
-    return results
-      .map((entry) => docsByUrl.get(entry.ref))
-      .filter(Boolean);
-  }
-
-  function initSearchPage() {
-    const container = document.getElementById("search-results");
-    if (!container) {
-      return;
-    }
-
+  async function initSearchPage(container) {
+    const label = document.getElementById("search-query");
+    const showQuery = query => {
+      ensureSearchInputSync(query);
+      label.textContent = query ? text("resultsFor", query) : text("enterQuery");
+    };
     const query = parseQuery();
-    ensureSearchInputSync(query);
-
-    const queryElement = document.getElementById("search-query");
-    if (queryElement) {
-      queryElement.textContent = query ? text("resultsFor", query) : text("enterQuery");
-    }
-
+    showQuery(query);
     if (!query) {
       renderMessage(container, text("enterSearchTerm"));
       return;
     }
 
-    fetch(messages.searchIndexUrl || "/assets/search-index.json")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("search-index fetch failed");
-        }
-        return response.json();
-      })
-      .then((documents) => {
-        const results = (window.lunr && typeof window.lunr === "function")
-          ? lunrSearch(query, documents)
-          : fallbackSearch(query, documents);
-        renderResults(container, query, results);
-      })
-      .catch(() => renderMessage(container, text("searchFailed")));
+    let documents;
+    let isStatic;
+    try {
+      const response = await fetch(messages.searchIndexUrl || "/assets/search-index.json");
+      // A blog behind a login proxy can mark its index as private.
+      isStatic = !/private|no-store/i.test(response.headers.get("cache-control") || "");
+      if (!response.ok) throw new Error("Search index unavailable");
+      documents = await response.json();
+      if (!Array.isArray(documents)) throw new Error("Invalid search index");
+    } catch {
+      renderMessage(container, text("searchFailed"));
+      return;
+    }
+
+    let search;
+    function update() {
+      const query = parseQuery();
+      showQuery(query);
+      try {
+        search ??= createSearch(documents);
+        if (query) renderResults(container, query, search(query));
+        else renderMessage(container, text("enterSearchTerm"));
+      } catch (error) {
+        console.error(error);
+        renderMessage(container, text("searchError"));
+      }
+    }
+    window.ThothSearch.bindForm(container, update, isStatic);
+    update();
   }
 
-  function initPage() {
-    initLanguageSwitcher();
-    initSearchPage();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initPage);
-  } else {
-    initPage();
-  }
-
+  initLanguageSwitcher();
+  const container = document.getElementById("search-results");
+  if (container) initSearchPage(container);
 })();

@@ -1,0 +1,25 @@
+Modul,Anfrage,Zielkapitel oder Artikel,Zieladresse,Rang vorher,Rang mit Präfixsuche,Treffer vorher,Treffer mit Präfixsuche
+Biblios,Laufzeit,3.11. Laufzeitparameter,/refhb/main/#_laufzeitparameter,3,3,8,8
+Biblios,Struktur,3.6.4. Strukturattribute,/refhb/main/#_strukturattribute,5,11,51,57
+Biblios,Zeichenkett,4.3.11.2. Codierung von Zeichenketten,/refhb/main/#_codierung_von_zeichenketten,fehlt,3,0,4
+Biblios,KlassenTyp,4.3.11.10. Codierung von Klassentypen,/refhb/main/#_codierung_von_klassentypen,fehlt,1,0,2
+Biblios,Grafik,4.3.10. Codierung von Grafikdefinitionen,/refhb/main/#_codierung_von_grafikdefinitionen,fehlt,4,14,16
+Biblios,Benutzer,Appendix G: Eindeutigkeit von Benutzerschlüsseln (Standard-Erweiterungsvorschlag),/refhb/main/#_eindeutigkeit_von_benutzerschlüsseln_standard_erweiterungsvorschlag,fehlt,2,10,11
+Biblios,System,2.4.1. Systemübersicht,/userhb/ili23/#_systemübersicht,fehlt,2,36,38
+Biblios,Koordinatensys,3.10.2.1. Parameter für Referenz- und Koordinatensysteme,/refhb/main/#_parameter_für_referenz_und_koordinatensysteme,fehlt,6,0,9
+Biblios,Attribut,4.3.11.11. Codierung von Attributpfadtypen,/refhb/main/#_codierung_von_attributpfadtypen,fehlt,2,67,75
+Biblios,Eindeutigkeit,6.14.3. Eindeutigkeitsbedingungen,/userhb/ili23/#_eindeutigkeitsbedingungen,11,11,13,13
+Biblios,Datentyp,3.8.5. Numerische Datentypen,/refhb/main/#_numerische_datentypen,7,9,7,9
+Biblios,Geometrietyp,6.9. Ist eine Piste eine Linie oder eine Fläche? – Geometrietypen,/userhb/ili23/#_ist_eine_piste_eine_linie_oder_eine_fläche_geometrietypen,fehlt,2,1,2
+Blog DE,Modell,INTERLIS leicht gemacht #28 - INTERLIS-Modellablagen erstellen und pflegen,/2022/07/19/interlis-leicht-gemacht-number-28/,12,12,63,63
+Blog DE,GraalV,GraalVM Polyglot Superpowers #1 - SpatioTemporal Asset Catalogs (Stac),/2022/11/14/graalvm-polyglot-superpowers-p1/,fehlt,2,0,2
+Blog DE,Webserv,ÖREB-Kataster richtig gemacht #5 - ÖREB-Webservice,/2022/05/14/oereb-kataster-richtig-gemacht-5/,fehlt,1,0,3
+Blog DE,Perform,INTERLIS leicht gemacht #36 - Mapping rules matter und weitere Performancebeobachtungen,/2023/05/14/interlis-leicht-gemacht-number-36/,fehlt,1,0,1
+Blog DE,Compli,ÖREB-Kataster richtig gemacht #8 - ÖREB-Kataster Compliance Test Suite,/2022/10/02/oereb-kataster-richtig-gemacht-8/,fehlt,1,0,3
+Blog DE,Check,INTERLIS leicht gemacht #30 - INTERLIS Repository Checker,/2022/08/interlis-leicht-gemacht-number-30/,1,1,12,12
+Blog DE,geschütz,INTERLIS leicht gemacht #25 - Geschützte Attribute,/2021/10/25/interlis-leicht-gemacht-number-25/,fehlt,1,0,1
+Blog DE,Reposi,INTERLIS leicht gemacht #30 - INTERLIS Repository Checker,/2022/08/interlis-leicht-gemacht-number-30/,fehlt,1,0,2
+Blog DE,ILIVALI,INTERLIS leicht gemacht #29 - REST-API für ilivalidator-web-service,/2022/07/24/interlis-leicht-gemacht-number-29/,fehlt,6,0,6
+Blog DE,Übersi,ÖREB-Kataster richtig gemacht #1 - Übersicht,/2022/04/17/oereb-kataster-richtig-gemacht-1/,fehlt,1,0,1
+Blog DE,Benchmark,INTERLIS leicht gemacht #27 - ilivalidator/ili2db JVM-Benchmarking,/2021/11/28/interlis-leicht-gemacht-number-27/,9,9,10,10
+Blog DE,Automatis,INTERLIS leicht gemacht #35 - Automatisierung steigern mit dem Daten-Repository,/2023/05/10/interlis-leicht-gemacht-number-35/,fehlt,2,0,2

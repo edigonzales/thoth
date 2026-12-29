@@ -1,0 +1,25 @@
+Modul,Anfrage,Zielkapitel oder Artikel,Zieladresse,Rang vorher,Rang neu,Treffer vorher,Treffer neu
+Biblios,Laufzeit,3.11. Laufzeitparameter,/refhb/main/#_laufzeitparameter,3,3,8,8
+Biblios,Struktur,3.6.4. Strukturattribute,/refhb/main/#_strukturattribute,11,3,57,57
+Biblios,Zeichenkett,4.3.11.2. Codierung von Zeichenketten,/refhb/main/#_codierung_von_zeichenketten,3,3,4,4
+Biblios,KlassenTyp,4.3.11.10. Codierung von Klassentypen,/refhb/main/#_codierung_von_klassentypen,1,1,2,2
+Biblios,Grafik,4.3.10. Codierung von Grafikdefinitionen,/refhb/main/#_codierung_von_grafikdefinitionen,4,4,16,16
+Biblios,Benutzer,Appendix G: Eindeutigkeit von Benutzerschlüsseln (Standard-Erweiterungsvorschlag),/refhb/main/#_eindeutigkeit_von_benutzerschlüsseln_standard_erweiterungsvorschlag,2,2,11,11
+Biblios,System,2.4.1. Systemübersicht,/userhb/ili23/#_systemübersicht,2,2,38,38
+Biblios,Koordinatensys,3.10.2.1. Parameter für Referenz- und Koordinatensysteme,/refhb/main/#_parameter_für_referenz_und_koordinatensysteme,6,6,9,9
+Biblios,Attribut,4.3.11.11. Codierung von Attributpfadtypen,/refhb/main/#_codierung_von_attributpfadtypen,2,3,75,75
+Biblios,Eindeutigkeit,6.14.3. Eindeutigkeitsbedingungen,/userhb/ili23/#_eindeutigkeitsbedingungen,11,11,13,13
+Biblios,Datentyp,3.8.5. Numerische Datentypen,/refhb/main/#_numerische_datentypen,9,2,9,9
+Biblios,Geometrietyp,6.9. Ist eine Piste eine Linie oder eine Fläche? – Geometrietypen,/userhb/ili23/#_ist_eine_piste_eine_linie_oder_eine_fläche_geometrietypen,2,2,2,2
+Blog,Modell,INTERLIS leicht gemacht #28 - INTERLIS-Modellablagen erstellen und pflegen,/2022/07/19/interlis-leicht-gemacht-number-28/,12,12,63,63
+Blog,GraalV,GraalVM Polyglot Superpowers #1 - SpatioTemporal Asset Catalogs (Stac),/2022/11/14/graalvm-polyglot-superpowers-p1/,2,2,2,2
+Blog,Webserv,ÖREB-Kataster richtig gemacht #5 - ÖREB-Webservice,/2022/05/14/oereb-kataster-richtig-gemacht-5/,1,1,3,3
+Blog,Perform,INTERLIS leicht gemacht #36 - Mapping rules matter und weitere Performancebeobachtungen,/2023/05/14/interlis-leicht-gemacht-number-36/,1,1,1,1
+Blog,Compli,ÖREB-Kataster richtig gemacht #8 - ÖREB-Kataster Compliance Test Suite,/2022/10/02/oereb-kataster-richtig-gemacht-8/,1,1,3,3
+Blog,Check,INTERLIS leicht gemacht #30 - INTERLIS Repository Checker,/2022/08/interlis-leicht-gemacht-number-30/,1,1,12,12
+Blog,geschütz,INTERLIS leicht gemacht #25 - Geschützte Attribute,/2021/10/25/interlis-leicht-gemacht-number-25/,1,1,1,1
+Blog,Reposi,INTERLIS leicht gemacht #30 - INTERLIS Repository Checker,/2022/08/interlis-leicht-gemacht-number-30/,1,1,2,2
+Blog,ILIVALI,INTERLIS leicht gemacht #29 - REST-API für ilivalidator-web-service,/2022/07/24/interlis-leicht-gemacht-number-29/,6,6,6,6
+Blog,Übersi,ÖREB-Kataster richtig gemacht #1 - Übersicht,/2022/04/17/oereb-kataster-richtig-gemacht-1/,1,1,1,1
+Blog,Benchmark,INTERLIS leicht gemacht #27 - ilivalidator/ili2db JVM-Benchmarking,/2021/11/28/interlis-leicht-gemacht-number-27/,9,9,10,10
+Blog,Automatis,INTERLIS leicht gemacht #35 - Automatisierung steigern mit dem Daten-Repository,/2023/05/10/interlis-leicht-gemacht-number-35/,2,2,2,2

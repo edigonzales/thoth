@@ -40,6 +40,15 @@ The package contains:
 | `files/...` | every servable file (theme, images, attachments, PDF/DOCX) |
 | `search-index.json` | internal search data (never served directly) |
 
+The portal loads only `/api/search-index` for searches. Each request checks
+the current identity and returns only authorised sources with
+`Cache-Control: private, no-store`. The browser builds Lunr from that response.
+The `inlineCode` field follows the access policy of its source. Older packages
+without this field remain searchable with an empty inline code field.
+Keep the package outside any static web root. When upgrading, regenerate the
+package and deploy it with the matching server so that the templates and
+`site-assets/search-core.js`, `navigation.js` and `search.js` are in sync.
+
 ## 2. Run the server
 
 JVM as a plain Java application (recommended for local development; needs Java 25):

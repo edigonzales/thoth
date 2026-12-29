@@ -13,6 +13,13 @@ public record SearchIndexEntry(
     String sectionPath,
     int sectionLevel,
     String route,
-    String content
+    String content,
+    String inlineCode
 ) {
+    public SearchIndexEntry {
+        // Packages built before inline code was indexed have no such field.
+        if (inlineCode == null) {
+            inlineCode = "";
+        }
+    }
 }

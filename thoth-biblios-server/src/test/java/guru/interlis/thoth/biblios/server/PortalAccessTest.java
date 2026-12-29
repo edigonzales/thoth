@@ -114,10 +114,40 @@ class PortalAccessTest {
     }
 
     @Test
+    void portalSearchUsesOnlyTheFilteredEndpoint() throws Exception {
+        mockMvc.perform(get("/search/").with(groupMember()))
+            .andExpect(status().isOk())
+            .andExpect(content().string(containsString("data-search-index-url=\"/api/search-index\"")))
+            .andExpect(content().string(containsString("data-static-index=\"false\"")))
+            .andExpect(content().string(containsString("/site-assets/search-core.js")))
+            .andExpect(content().string(not(containsString("search-index.js"))));
+        for (String path : List.of("/search-index.json", "/search-index.js")) {
+            mockMvc.perform(get(path).with(groupMember())).andExpect(status().isNotFound());
+        }
+    }
+
+    @Test
+    void searchIndexExcludesProtectedEntriesWithoutGroupOrAfterExpiry() throws Exception {
+        mockMvc.perform(get("/api/search-index").with(authenticatedWithoutGroup()))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.length()").value(1))
+            .andExpect(jsonPath("$[0].component").value("public-docs"))
+            .andExpect(content().string(not(containsString("InternalInlineMarker"))));
+        mockMvc.perform(get("/api/search-index").with(groupMember())
+                .sessionAttr(PortalSession.AUTHENTICATED_AT_ATTRIBUTE, System.currentTimeMillis() - 7_200_000L))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.length()").value(1))
+            .andExpect(jsonPath("$[0].component").value("public-docs"))
+            .andExpect(content().string(not(containsString("InternalInlineMarker"))));
+    }
+
+    @Test
     void searchIndexIsFilteredForAnonymousVisitors() throws Exception {
         mockMvc.perform(get("/api/search-index"))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.length()").value(1))
+            .andExpect(jsonPath("$[0].inlineCode").value(""))
+            .andExpect(content().string(not(containsString("InternalInlineMarker"))))
             .andExpect(content().string(containsString("public searchable content")))
             .andExpect(content().string(not(containsString("internal searchable content"))));
     }
@@ -126,7 +156,9 @@ class PortalAccessTest {
     void searchIndexContainsProtectedEntriesForGroupMembers() throws Exception {
         mockMvc.perform(get("/api/search-index").with(groupMember()))
             .andExpect(status().isOk())
+            .andExpect(header().string("Cache-Control", "private, no-store"))
             .andExpect(jsonPath("$.length()").value(2))
+            .andExpect(jsonPath("$[1].inlineCode").value("InternalInlineMarker"))
             .andExpect(content().string(containsString("internal searchable content")));
     }
 

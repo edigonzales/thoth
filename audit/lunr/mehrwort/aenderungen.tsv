@@ -1,0 +1,7 @@
+ID	Anfrage	Zugriff	Anzahl vorher	Anzahl neu	Neu auf Platz 2	Aus den Top 3 verdrängt
+BiT10	Kreisbogen definieren	Vollzugriff	1	2	3.8.12.2. Linienzug mit Strecken und Kreisbogen als vordefinierte Kurvenstücke	–
+BlN11	REST-API ilivalidator	Eingeschränkt	1	2	GeoAdmin API Plugin für QGIS	–
+BlT11	Wie prüfe ich eine Modellablage?	Vollzugriff	1	2	INTERLIS leicht gemacht #19 - Modellablage automatisieren	–
+BlT12	Wie kann ich INTERLIS in QGIS validieren?	Vollzugriff	3	4	INTERLIS leicht gemacht #24 - Ilivalidator in/mit QGIS	ÖREB-Kataster richtig gemacht (und einfacher) #3 - ÖREB-Gretljobs
+BlT15	PostGIS Koordinaten transformieren	Vollzugriff	1	2	Bezugsrahmenwechsel: PostGIS to the rescue	–
+BlT15	PostGIS Koordinaten transformieren	Eingeschränkt	1	2	Bezugsrahmenwechsel: PostGIS to the rescue	–

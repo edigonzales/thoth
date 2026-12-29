@@ -30,6 +30,7 @@ public final class UiText {
             Map.entry("noResults", german ? "Keine Ergebnisse für \"{query}\"." : "No results for \"{query}\"."),
             Map.entry("enterQuery", german ? "Suchbegriff in das Suchfeld eingeben." : "Enter a query in the search field."),
             Map.entry("enterSearchTerm", german ? "Oben einen Suchbegriff eingeben." : "Enter a search term above."),
+            Map.entry("searchError", german ? "Suche konnte nicht ausgeführt werden." : "Search could not be performed."),
             Map.entry("searchFailed", german ? "Suchindex konnte nicht geladen werden." : "Search index could not be loaded."),
             Map.entry("expandedImage", german ? "Vergrößertes Beitragsbild" : "Expanded post image"),
             Map.entry("closeImage", german ? "Bild schließen" : "Close image"),

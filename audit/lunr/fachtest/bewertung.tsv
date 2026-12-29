@@ -1,0 +1,25 @@
+ID	Anfrage	Vollzugriff 1	Vollzugriff 2	Vollzugriff 3	Begründung in Rangfolge	Eingeschränkt 1	Eingeschränkt 2	Eingeschränkt 3	Begründung für abweichende Treffer
+BiT01	Zeichen	2	2	1	Zeichenvorrat der Sprache und XML-Codierung direkt erklärt. Stringliterale behandeln den Sonderfall von Escape-Sequenzen.	0	0	0	Substring-Beispiel und zwei Ausgaben zur maximalen Textlänge erklären keinen Zeichenvorrat.
+BiT02	Koordinaten	2	2	2	Referenzsystem als räumlicher Bezug, Dimensionen des Datentyps und Beispiele für Bezugssysteme.	2	2	2	Höhe als dritte Dimension, WGS84-Beispiel und Grundlagen zu Koordinatentypen.
+BiT03	Linien	2	2	2	Richtung einer Piste, POLYLINE als geordnete Struktur und Geometrie der Kurvenstücke direkt im Unterabschnitt.	2	2	1	Rang 3 behandelt ergänzend die Bindung von Stützpunkten an Masten.
+BiT04	Vererbung	2	1	2	Sprachprinzip und Beispiel der Bergbahnen erklären die Modellierung. Die Datenbankabbildung auf Rang 2 setzt sie voraus.	1	2	2	Abbildungsstrategien und zwei Fassungen des Bergbahnbeispiels. Die Fassungen liefern kaum zusätzliche Vielfalt.
+BiT05	TEXT MTEXT	2	0	1	Das erste Kapitel nennt Zeilenumbrüche und Tabulatoren. Die SQL-Typen zeigen den Unterschied nicht. XML-NormalizedString gegenüber XML-String gibt einen Hinweis.	0	0	–	SQL-Abbildung und Spaltenmetadaten ohne Erklärung der erlaubten Zeichen.
+BiT06	Klasse Struktur	0	2	0	Tabellenmetadaten und Dateiverknüpfung beantworten die Frage nicht. Die Sprachdefinition grenzt auf Rang 2 die OID-Regeln ab.	0	0	2	Das Benutzerhandbuch vergleicht auf Rang 3 ausdrücklich Strukturen und Objektklassen.
+BiT07	ili2db Schemaimport	2	2	2	Konkrete Aufrufe direkt unter der Überschrift, Ablauf im Überblick und Beispiel mit Meta-Konfiguration.	2	2	2	Unverändert.
+BiT08	YAML Mapping	2	1	1	Die Referenz zeigt unmittelbar die Gesamtstruktur mit version, job und mapping. Teilbeispiel zu Eingaben und Formatvergleich helfen ergänzend.	2	1	1	Unverändert.
+BiT09	fehlerhafte Daten importieren	2	–	–	Ein Treffer genügt. Er erklärt --disableValidation und die Anforderungen an das Datenbankschema.	2	–	–	Unverändert.
+BiT10	Kreisbogen definieren	1	–	–	Das Kapitel Sichten ordnet Kreisbogen als Segment ein. Weder Deklaration mit ARCS noch passendes Modellbeispiel.	1	0	0	Vordefinierte Kreisbogenstücke werden erwähnt. BagSpec und Enum-Tabellen behandeln andere Aufgaben.
+BiT11	Wie definiere ich eine Aufzählung?	2	1	2	Konkrete Definition mit Tag, Woche und Monat. Die Übertragung erklärt nur die Wertdarstellung. Rang 3 liefert die Sprachregel.	2	0	1	Zeitdauerbeispiel bleibt. Planungsgespräch ohne Definition. Pistenfarben illustrieren Werte ohne Syntax.
+BiT12	Wie prüfe ich ein Mapping?	1	0	2	Referenz-Mapping nennt mögliche Typfehler. Das Planungsgespräch hilft nicht. Erstes Mapping zeigt den Befehl validate-mapping.	1	0	1	Rang 3 nennt die Editorvalidierung, zeigt aber keinen Prüfablauf.
+BlT01	ÖREB	2	2	2	Proxy mit Grundstücksabfrage, Datenbankschema und Lasttest des Webdienstes.	2	2	2	Unverändert.
+BlT02	DuckDB	2	2	2	Verteilte Abfragen, Parquet über HTTP und Datenintegration mit GRETL.	2	2	2	Rang 3 zeigt die Verarbeitung von Steuerdaten mit DuckDB.
+BlT03	ilivalidator	2	2	2	QGIS-Integration, Prüfkonfiguration und JVM-Leistungsvergleich.	2	2	1	Hop-Plugin und Prüfung vor dem ÖREB-Import. Der dritte Beitrag nennt die Prüfung von Transferdateien nur als Möglichkeit.
+BlT04	Bezugsrahmenwechsel	2	2	2	LiDAR-Transformation und zwei Beiträge zur Umsetzung mit ST_Fineltra. Die letzten zwei vertiefen dasselbe Verfahren.	2	2	2	Unverändert.
+BlT05	INTERLIS Python	2	2	2	Compiler in Python, Anbindung über ctypes und Installation des Validators als Python-Paket.	0	0	0	STAC, die Sprachliste von GraalVM und ein GeoServer-Testskript zeigen keine konkrete INTERLIS-Anwendung mit Python.
+BlT06	QGIS Server	2	2	2	Vergleich mit MapServer, Rasterformate im Betrieb und Wiederholung des Vergleichs mit FCGI.	2	2	2	Unverändert.
+BlT07	GeoServer GetFeatureInfo	2	2	–	Konfigurationsmöglichkeiten der Objektabfrage und Ausgabe mit Freemarker-Templates.	2	2	–	Unverändert.
+BlT08	Apache Hop ili2db	2	0	1	Das erste Plugin-Beispiel erklärt den Import. Kreisbögen verwenden nur Code aus ili2db. Der dritte Beitrag nennt unterstützte Datenbanken.	2	0	0	Der neue dritte Beitrag handelt vom Validator und erwähnt ili2db nur einleitend.
+BlT09	Shapefiles validieren	2	0	1	GRETL-Validator mit Beispiel. Der Gradle-Beitrag prüft ITF. Die Modelltransformation verweist auf die Möglichkeit der Shape-Prüfung.	0	–	–	Es bleibt die Prüfung eines anderen Dateiformats.
+BlT10	Höhenkurven glätten	2	–	–	Der Beitrag erklärt die Vorverarbeitung des Geländemodells für ruhigere Höhenkurven.	2	–	–	Unverändert.
+BlT11	Wie prüfe ich eine Modellablage?	2	–	–	Repository Checker erklärt die Prüfungen von ilimodels.xml und ilisite.xml.	0	1	0	ÖREB-Endpunkte und Geometrieprüfungen sind fachfremd. Der Model Finder erklärt nur das Lesen der Ablagen.
+BlT12	Wie kann ich INTERLIS in QGIS validieren?	0	0	0	Modellablage, tägliche Prüfung mit Gradle und ÖREB-Import. Kein Treffer startet die Prüfung aus QGIS oder wertet dort Fehler aus.	0	0	–	Gradle und ÖREB-Import bleiben.

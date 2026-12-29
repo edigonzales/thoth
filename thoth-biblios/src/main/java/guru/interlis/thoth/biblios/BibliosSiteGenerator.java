@@ -790,6 +790,7 @@ public final class BibliosSiteGenerator implements AutoCloseable {
                 .append("\"sectionPath\":\"").append(escapeJson(entry.sectionPath())).append("\",")
                 .append("\"sectionLevel\":").append(entry.sectionLevel()).append(",")
                 .append("\"route\":\"").append(escapeJson(entry.route())).append("\",")
+                .append("\"inlineCode\":\"").append(escapeJson(entry.inlineCode())).append("\",")
                 .append("\"content\":\"").append(escapeJson(entry.content())).append("\"")
                 .append("}");
         }
@@ -825,7 +826,8 @@ public final class BibliosSiteGenerator implements AutoCloseable {
                 chapterTitle = pageTitle;
             }
             String chapterPath = sectionPath(chapter, pageTitle);
-            String chapterContent = sectionOwnContent(chapter, level);
+            Element ownSection = sectionWithoutSubsections(chapter, level);
+            String chapterContent = normalizeWhitespace(ownSection.text());
             if (chapterContent.isBlank()) {
                 continue;
             }
@@ -839,6 +841,7 @@ public final class BibliosSiteGenerator implements AutoCloseable {
                 chapterPath,
                 level,
                 page.route() + "#" + chapterId,
+                inlineCode(ownSection),
                 chapterContent
             ));
         }
@@ -847,7 +850,7 @@ public final class BibliosSiteGenerator implements AutoCloseable {
             return entries;
         }
 
-        String pageContent = normalizeWhitespace(body != null ? body.text() : "");
+        String pageContent = normalizeWhitespace(body.text());
         entries.add(new SearchIndexEntry(
             component.id(),
             version.version(),
@@ -858,6 +861,7 @@ public final class BibliosSiteGenerator implements AutoCloseable {
             pageTitle,
             0,
             page.route(),
+            inlineCode(body),
             pageContent
         ));
         return entries;
@@ -921,10 +925,11 @@ public final class BibliosSiteGenerator implements AutoCloseable {
         return String.join(" > ", path);
     }
 
-    private String sectionOwnContent(Element section, int sectionLevel) {
-        if (section == null) {
-            return "";
-        }
+    private String inlineCode(Element element) {
+        return normalizeWhitespace(element.select("code:not(pre code)").text());
+    }
+
+    private Element sectionWithoutSubsections(Element section, int sectionLevel) {
         Element clone = section.clone();
         for (Element nested : clone.select("div[class~=\\bsect[1-6]\\b]")) {
             int nestedLevel = sectionLevel(nested);
@@ -932,7 +937,7 @@ public final class BibliosSiteGenerator implements AutoCloseable {
                 nested.remove();
             }
         }
-        return normalizeWhitespace(clone.text());
+        return clone;
     }
 
     private int sectionLevel(Element element) {
@@ -979,7 +984,9 @@ public final class BibliosSiteGenerator implements AutoCloseable {
         copyAsset(assetsDest, "fonts/IBMPlexSansVariable/IBM Plex Sans Var-Italic.woff2");
         copyAsset(assetsDest, "styles.css");
         copyAsset(assetsDest, "lunr.min.js");
+        copyAsset(assetsDest, "search-core.js");
         copyAsset(assetsDest, "search.js");
+        copyAsset(assetsDest, "navigation.js");
         if (view.syntaxHighlightingEnabled()) {
             copyAsset(assetsDest, "prism-overrides.css");
             copyPrismAssets(assetsDest);
@@ -1156,6 +1163,7 @@ public final class BibliosSiteGenerator implements AutoCloseable {
         String sectionPath,
         int sectionLevel,
         String route,
+        String inlineCode,
         String content
     ) {
     }
